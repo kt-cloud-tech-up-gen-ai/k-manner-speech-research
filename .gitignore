@@ -4,12 +4,11 @@
 __pycache__/
 *.py[cod]
 
-benchmark/.hf-cache/
-benchmark/data/raw/
-benchmark/runs/
-data/raw/
-data/downloads/
-data/manifests/
+research/**/.hf-cache/
+research/**/runs/
+datasets/raw/
+datasets/downloads/
+datasets/manifests/
 
 *.wav
 *.zip

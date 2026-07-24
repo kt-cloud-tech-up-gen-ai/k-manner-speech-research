@@ -205,19 +205,19 @@ Hi,KIA 순위에는 합치지 않는다.
 ## 10. 재현 산출물
 
 - 실행 계획: `korean-emotion-model-benchmark-plan-20260723.md`
-- full public input: `benchmark/data/hikia/full.input.json`
+- full public input: `artifacts/inputs/hikia/full.input.json`
 - private gold: 라이선스·로컬 경로 보호를 위해 미포함. 최종 result의 prediction row에
   채점에 사용한 gold와 opaque ID가 포함됨
-- smoke leaderboard: `benchmark/results/hikia/smoke-leaderboard.json`
+- smoke leaderboard: `artifacts/results/hikia/smoke-leaderboard.json`
 - 64개 baseline/optimized leaderboard: `development64-leaderboard.json`,
   `development64-optimized-leaderboard.json`
-- final Fable/Sol baseline/optimized: `benchmark/results/hikia/final-*.json`
-- paired bootstrap: `benchmark/results/hikia/paired-*.json`
-- 단일 요청 latency: `benchmark/results/hikia/latency-single3-summary.json`
-- HF 결과: `benchmark/results/hikia/hf-*.json`,
-  `benchmark/results/aihub286/jungjongho-ser-5class-n100.json`
-- 평가 코드와 테스트: `benchmark/src/poc/emotion_bench/`,
-  `benchmark/tests/test_emotion_bench.py`
+- final Fable/Sol baseline/optimized: `artifacts/results/hikia/final-*.json`
+- paired bootstrap: `artifacts/results/hikia/paired-*.json`
+- 단일 요청 latency: `artifacts/results/hikia/latency-single3-summary.json`
+- HF 결과: `artifacts/results/hikia/hf-*.json`,
+  `artifacts/results/aihub286/jungjongho-ser-5class-n100.json`
+- 평가 코드와 테스트: `src/poc/emotion_bench/`,
+  `tests/test_emotion_bench.py`
 
 ## 11. 공식 문서 기준
 

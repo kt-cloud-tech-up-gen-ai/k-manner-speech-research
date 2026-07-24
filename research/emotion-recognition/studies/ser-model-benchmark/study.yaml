@@ -1,0 +1,16 @@
+id: ser-model-benchmark
+title: 한국어 억양·감정 모델 벤치마크
+topic: emotion-recognition
+status: completed
+documented_at: "2026-07-23"
+questions:
+  - 한국어 음성 감정 인식에서 비교 후보들의 정확도, 일반화 성능과 지연은 어떠한가?
+datasets:
+  - Hi_KIA
+  - AIHub_Emotional_Speech_TTS
+protocols:
+  - protocol/evaluation-plan.md
+outputs:
+  - reports/final-report.md
+  - artifacts/inputs
+  - artifacts/results

@@ -1,0 +1,10 @@
+id: prosody-emotion-dataset-survey
+title: 한국어 억양별 감정 분석 모델 평가 데이터셋 조사
+topic: emotion-recognition
+status: completed
+documented_at: "2026-07-23"
+questions:
+  - 한국어 억양·감정 모델을 평가하기에 적합한 데이터셋은 무엇인가?
+datasets: []
+outputs:
+  - report.md

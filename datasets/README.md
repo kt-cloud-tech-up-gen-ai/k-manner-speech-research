@@ -3,6 +3,12 @@
 이 디렉터리는 한국어 억양·감정 평가 데이터의 출처, 이용 조건과 무결성 정보만
 보관한다. 원본 음성과 배포 제한이 있는 row-level manifest는 포함하지 않는다.
 
+전체 후보와 접근 상태는 [`registry.tsv`](registry.tsv)를 기준으로 관리한다.
+실제로 수집한 주요 데이터셋은 별도 문서에서 사용 조건과 체크섬을 설명한다.
+
+- [`hikia/`](hikia/)
+- [`aihub-286/`](aihub-286/)
+
 ## 평가에 사용한 데이터
 
 ### Hi,KIA
@@ -12,8 +18,9 @@
 - 원본 WAV/주석: 488개
 - 완전 중복 1개 제거 후 실제 평가: 487개
 - 조건: 8화자 leave-one-speaker-out
-- 공개 파생 입력: `benchmark/data/hikia/`
-- 원본 WAV 체크섬: `checksums/hi_kia_wav_sha256.txt`
+- 공개 파생 입력:
+  `../research/emotion-recognition/studies/ser-model-benchmark/artifacts/inputs/hikia/`
+- 원본 WAV 체크섬: `hikia/checksums/wav-sha256.txt`
 
 ### AI-Hub 286 감정 음성합성 데이터셋
 
@@ -28,4 +35,4 @@
 - Daje Korean TTS: 전체 합성 120개 중 감정·억양 대상 50개이나 subtype당 1개이고
   라이선스 표기가 불명확해 정식 순위에서 제외
 
-전체 후보의 출처와 상태는 `manifest.tsv`를 참고한다.
+전체 후보의 출처와 상태는 `registry.tsv`를 참고한다.

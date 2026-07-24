@@ -1,0 +1,10 @@
+id: contextual-delivery-appropriateness
+title: 맥락 기반 억양·전달 태도 적절성 평가
+topic: pragmatic-appropriateness
+status: completed
+documented_at: "2026-07-22"
+questions:
+  - 억양과 전달 태도의 맥락 적절성을 어떤 축과 절차로 평가할 수 있는가?
+datasets: []
+outputs:
+  - report.md

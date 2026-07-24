@@ -1,0 +1,9 @@
+id: <study-id>
+title: <연구 제목>
+topic: <topic-id>
+status: idea
+documented_at: "YYYY-MM-DD"
+questions:
+  - <연구 질문>
+datasets: []
+outputs: []
