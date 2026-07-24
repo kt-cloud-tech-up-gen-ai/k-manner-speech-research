@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "measurement": {
+    "batch_size": 1,
+    "concurrency": 1,
+    "n_items": 3,
+    "scope": "end-to-end CLI process startup through schema-valid prediction",
+    "input": "contract16-optimized first three opaque items"
+  },
+  "results": [
+    {
+      "candidate": {
+        "provider": "claude",
+        "model": "fable",
+        "canonical_model": "claude-fable-5",
+        "effort": "low"
+      },
+      "successes": 3,
+      "latency_sec": [7.511208, 4.834032, 4.82995],
+      "mean_sec": 5.725063,
+      "p50_sec": 4.834032,
+      "p95_sec": 7.24349,
+      "mean_reported_cost_usd": 0.055066
+    },
+    {
+      "candidate": {
+        "provider": "codex",
+        "model": "gpt-5.6-sol",
+        "effort": "medium"
+      },
+      "successes": 3,
+      "latency_sec": [8.41529, 5.605844, 4.550484],
+      "mean_sec": 6.190539,
+      "p50_sec": 5.605844,
+      "p95_sec": 8.134345,
+      "mean_api_equivalent_cost_usd": 0.102255
+    }
+  ],
+  "caveat": "n=3 is a diagnostic latency sample and is not used to declare a speed winner"
+}

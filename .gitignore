@@ -1,0 +1,16 @@
+.DS_Store
+.venv/
+.pytest_cache/
+__pycache__/
+*.py[cod]
+
+benchmark/.hf-cache/
+benchmark/data/raw/
+benchmark/runs/
+data/raw/
+data/downloads/
+data/manifests/
+
+*.wav
+*.zip
+*.npz

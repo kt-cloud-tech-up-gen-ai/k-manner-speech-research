@@ -1,0 +1,2157 @@
+{
+  "ranking_rule": "macro_f1 desc, accuracy desc, mean latency asc",
+  "results": [
+    {
+      "bootstrap": {
+        "accuracy_95ci": [
+          0.5,
+          0.6875
+        ],
+        "macro_f1_95ci": [
+          0.403247,
+          0.664346
+        ],
+        "n_boot": 200,
+        "n_clusters": 4,
+        "unit": "speaker"
+      },
+      "candidate": {
+        "effort": "medium",
+        "model": "gpt-5.6-sol",
+        "provider": "codex"
+      },
+      "item_set_sha256": "ab9256861d30db02de0cf36809fee9909efa6e767166760952b2992a04582524",
+      "latency_per_item_effective": {
+        "max_sec": 1.540488,
+        "mean_sec": 1.540488,
+        "n": 16,
+        "p50_sec": 1.540488,
+        "p95_sec": 1.540488
+      },
+      "latency_per_request": {
+        "max_sec": 24.647809,
+        "mean_sec": 24.647809,
+        "n": 1,
+        "p50_sec": 24.647809,
+        "p95_sec": 24.647809
+      },
+      "metrics": {
+        "accuracy": 0.5625,
+        "balanced_accuracy": 0.5625,
+        "confusion_matrix": {
+          "labels": [
+            "angry",
+            "happy",
+            "neutral",
+            "sad"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              2,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              2,
+              1,
+              0
+            ],
+            [
+              1,
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              3
+            ]
+          ]
+        },
+        "invalid_count": 0,
+        "invalid_rate": 0.0,
+        "macro_f1": 0.5625,
+        "n": 16,
+        "per_class": {
+          "angry": {
+            "f1": 0.5,
+            "precision": 0.5,
+            "recall": 0.5,
+            "support": 4
+          },
+          "happy": {
+            "f1": 0.5,
+            "precision": 0.5,
+            "recall": 0.5,
+            "support": 4
+          },
+          "neutral": {
+            "f1": 0.5,
+            "precision": 0.5,
+            "recall": 0.5,
+            "support": 4
+          },
+          "sad": {
+            "f1": 0.75,
+            "precision": 0.75,
+            "recall": 0.75,
+            "support": 4
+          }
+        },
+        "weighted_f1": 0.5625
+      },
+      "prediction_path": "runs/emotion_bench/hikia/smoke/codex-gpt-5.6-sol-medium.json",
+      "reliability": {
+        "final_failure_batches": 0,
+        "first_attempt_failure_batches": 0,
+        "n_batches": 1
+      },
+      "usage": {
+        "cached_input_tokens": 0,
+        "canonical_models": [],
+        "input_tokens": 24501,
+        "output_tokens": 948,
+        "reasoning_output_tokens": 675,
+        "reported_cost_usd": 0.0
+      }
+    },
+    {
+      "bootstrap": {
+        "accuracy_95ci": [
+          0.5,
+          0.6875
+        ],
+        "macro_f1_95ci": [
+          0.486364,
+          0.619318
+        ],
+        "n_boot": 200,
+        "n_clusters": 4,
+        "unit": "speaker"
+      },
+      "candidate": {
+        "effort": "low",
+        "model": "fable",
+        "provider": "claude"
+      },
+      "item_set_sha256": "ab9256861d30db02de0cf36809fee9909efa6e767166760952b2992a04582524",
+      "latency_per_item_effective": {
+        "max_sec": 1.031707,
+        "mean_sec": 1.031707,
+        "n": 16,
+        "p50_sec": 1.031707,
+        "p95_sec": 1.031707
+      },
+      "latency_per_request": {
+        "max_sec": 16.507305,
+        "mean_sec": 16.507305,
+        "n": 1,
+        "p50_sec": 16.507305,
+        "p95_sec": 16.507305
+      },
+      "metrics": {
+        "accuracy": 0.5625,
+        "balanced_accuracy": 0.5625,
+        "confusion_matrix": {
+          "labels": [
+            "angry",
+            "happy",
+            "neutral",
+            "sad"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              3,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              3
+            ]
+          ]
+        },
+        "invalid_count": 0,
+        "invalid_rate": 0.0,
+        "macro_f1": 0.55754,
+        "n": 16,
+        "per_class": {
+          "angry": {
+            "f1": 0.75,
+            "precision": 0.75,
+            "recall": 0.75,
+            "support": 4
+          },
+          "happy": {
+            "f1": 0.285714,
+            "precision": 0.333333,
+            "recall": 0.25,
+            "support": 4
+          },
+          "neutral": {
+            "f1": 0.444444,
+            "precision": 0.4,
+            "recall": 0.5,
+            "support": 4
+          },
+          "sad": {
+            "f1": 0.75,
+            "precision": 0.75,
+            "recall": 0.75,
+            "support": 4
+          }
+        },
+        "weighted_f1": 0.55754
+      },
+      "prediction_path": "runs/emotion_bench/hikia/smoke/claude-fable-low.json",
+      "reliability": {
+        "final_failure_batches": 0,
+        "first_attempt_failure_batches": 0,
+        "n_batches": 1
+      },
+      "usage": {
+        "cached_input_tokens": 0,
+        "canonical_models": [
+          "claude-fable-5",
+          "claude-haiku-4-5"
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_output_tokens": 0,
+        "reported_cost_usd": 0.220228
+      }
+    },
+    {
+      "bootstrap": {
+        "accuracy_95ci": [
+          0.5,
+          0.6875
+        ],
+        "macro_f1_95ci": [
+          0.486364,
+          0.619318
+        ],
+        "n_boot": 200,
+        "n_clusters": 4,
+        "unit": "speaker"
+      },
+      "candidate": {
+        "effort": "high",
+        "model": "gpt-5.6-sol",
+        "provider": "codex"
+      },
+      "item_set_sha256": "ab9256861d30db02de0cf36809fee9909efa6e767166760952b2992a04582524",
+      "latency_per_item_effective": {
+        "max_sec": 1.306673,
+        "mean_sec": 1.306673,
+        "n": 16,
+        "p50_sec": 1.306673,
+        "p95_sec": 1.306673
+      },
+      "latency_per_request": {
+        "max_sec": 20.906764,
+        "mean_sec": 20.906764,
+        "n": 1,
+        "p50_sec": 20.906764,
+        "p95_sec": 20.906764
+      },
+      "metrics": {
+        "accuracy": 0.5625,
+        "balanced_accuracy": 0.5625,
+        "confusion_matrix": {
+          "labels": [
+            "angry",
+            "happy",
+            "neutral",
+            "sad"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              3,
+              1,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              3
+            ]
+          ]
+        },
+        "invalid_count": 0,
+        "invalid_rate": 0.0,
+        "macro_f1": 0.55754,
+        "n": 16,
+        "per_class": {
+          "angry": {
+            "f1": 0.75,
+            "precision": 0.75,
+            "recall": 0.75,
+            "support": 4
+          },
+          "happy": {
+            "f1": 0.285714,
+            "precision": 0.333333,
+            "recall": 0.25,
+            "support": 4
+          },
+          "neutral": {
+            "f1": 0.444444,
+            "precision": 0.4,
+            "recall": 0.5,
+            "support": 4
+          },
+          "sad": {
+            "f1": 0.75,
+            "precision": 0.75,
+            "recall": 0.75,
+            "support": 4
+          }
+        },
+        "weighted_f1": 0.55754
+      },
+      "prediction_path": "runs/emotion_bench/hikia/smoke/codex-gpt-5.6-sol-high.json",
+      "reliability": {
+        "final_failure_batches": 0,
+        "first_attempt_failure_batches": 0,
+        "n_batches": 1
+      },
+      "usage": {
+        "cached_input_tokens": 0,
+        "canonical_models": [],
+        "input_tokens": 22516,
+        "output_tokens": 928,
+        "reasoning_output_tokens": 655,
+        "reported_cost_usd": 0.0
+      }
+    },
+    {
+      "bootstrap": {
+        "accuracy_95ci": [
+          0.3125,
+          0.75
+        ],
+        "macro_f1_95ci": [
+          0.265152,
+          0.741667
+        ],
+        "n_boot": 200,
+        "n_clusters": 4,
+        "unit": "speaker"
+      },
+      "candidate": {
+        "effort": "low",
+        "model": "gpt-5.6-luna",
+        "provider": "codex"
+      },
+      "item_set_sha256": "ab9256861d30db02de0cf36809fee9909efa6e767166760952b2992a04582524",
+      "latency_per_item_effective": {
+        "max_sec": 1.036497,
+        "mean_sec": 1.036497,
+        "n": 16,
+        "p50_sec": 1.036497,
+        "p95_sec": 1.036497
+      },
+      "latency_per_request": {
+        "max_sec": 16.583959,
+        "mean_sec": 16.583959,
+        "n": 1,
+        "p50_sec": 16.583959,
+        "p95_sec": 16.583959
+      },
+      "metrics": {
+        "accuracy": 0.5625,
+        "balanced_accuracy": 0.5625,
+        "confusion_matrix": {
+          "labels": [
+            "angry",
+            "happy",
+            "neutral",
+            "sad"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              2,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              3
+            ]
+          ]
+        },
+        "invalid_count": 0,
+        "invalid_rate": 0.0,
+        "macro_f1": 0.545833,
+        "n": 16,
+        "per_class": {
+          "angry": {
+            "f1": 0.5,
+            "precision": 0.5,
+            "recall": 0.5,
+            "support": 4
+          },
+          "happy": {
+            "f1": 0.333333,
+            "precision": 0.5,
+            "recall": 0.25,
+            "support": 4
+          },
+          "neutral": {
+            "f1": 0.6,
+            "precision": 0.5,
+            "recall": 0.75,
+            "support": 4
+          },
+          "sad": {
+            "f1": 0.75,
+            "precision": 0.75,
+            "recall": 0.75,
+            "support": 4
+          }
+        },
+        "weighted_f1": 0.545833
+      },
+      "prediction_path": "runs/emotion_bench/hikia/smoke/codex-gpt-5.6-luna-low.json",
+      "reliability": {
+        "final_failure_batches": 0,
+        "first_attempt_failure_batches": 0,
+        "n_batches": 1
+      },
+      "usage": {
+        "cached_input_tokens": 0,
+        "canonical_models": [],
+        "input_tokens": 20739,
+        "output_tokens": 677,
+        "reasoning_output_tokens": 404,
+        "reported_cost_usd": 0.0
+      }
+    },
+    {
+      "bootstrap": {
+        "accuracy_95ci": [
+          0.3125,
+          0.625
+        ],
+        "macro_f1_95ci": [
+          0.298864,
+          0.616667
+        ],
+        "n_boot": 200,
+        "n_clusters": 4,
+        "unit": "speaker"
+      },
+      "candidate": {
+        "effort": "medium",
+        "model": "fable",
+        "provider": "claude"
+      },
+      "item_set_sha256": "ab9256861d30db02de0cf36809fee9909efa6e767166760952b2992a04582524",
+      "latency_per_item_effective": {
+        "max_sec": 1.39996,
+        "mean_sec": 1.39996,
+        "n": 16,
+        "p50_sec": 1.39996,
+        "p95_sec": 1.39996
+      },
+      "latency_per_request": {
+        "max_sec": 22.399361,
+        "mean_sec": 22.399361,
+        "n": 1,
+        "p50_sec": 22.399361,
+        "p95_sec": 22.399361
+      },
+      "metrics": {
+        "accuracy": 0.5,
+        "balanced_accuracy": 0.5,
+        "confusion_matrix": {
+          "labels": [
+            "angry",
+            "happy",
+            "neutral",
+            "sad"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              2,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              3
+            ]
+          ]
+        },
+        "invalid_count": 0,
+        "invalid_rate": 0.0,
+        "macro_f1": 0.492063,
+        "n": 16,
+        "per_class": {
+          "angry": {
+            "f1": 0.571429,
+            "precision": 0.666667,
+            "recall": 0.5,
+            "support": 4
+          },
+          "happy": {
+            "f1": 0.285714,
+            "precision": 0.333333,
+            "recall": 0.25,
+            "support": 4
+          },
+          "neutral": {
+            "f1": 0.444444,
+            "precision": 0.4,
+            "recall": 0.5,
+            "support": 4
+          },
+          "sad": {
+            "f1": 0.666667,
+            "precision": 0.6,
+            "recall": 0.75,
+            "support": 4
+          }
+        },
+        "weighted_f1": 0.492063
+      },
+      "prediction_path": "runs/emotion_bench/hikia/smoke/claude-fable-medium.json",
+      "reliability": {
+        "final_failure_batches": 0,
+        "first_attempt_failure_batches": 0,
+        "n_batches": 1
+      },
+      "usage": {
+        "cached_input_tokens": 0,
+        "canonical_models": [
+          "claude-fable-5",
+          "claude-haiku-4-5"
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_output_tokens": 0,
+        "reported_cost_usd": 0.244428
+      }
+    },
+    {
+      "bootstrap": {
+        "accuracy_95ci": [
+          0.3125,
+          0.625
+        ],
+        "macro_f1_95ci": [
+          0.269643,
+          0.616667
+        ],
+        "n_boot": 200,
+        "n_clusters": 4,
+        "unit": "speaker"
+      },
+      "candidate": {
+        "effort": "high",
+        "model": "fable",
+        "provider": "claude"
+      },
+      "item_set_sha256": "ab9256861d30db02de0cf36809fee9909efa6e767166760952b2992a04582524",
+      "latency_per_item_effective": {
+        "max_sec": 2.432923,
+        "mean_sec": 2.432923,
+        "n": 16,
+        "p50_sec": 2.432923,
+        "p95_sec": 2.432923
+      },
+      "latency_per_request": {
+        "max_sec": 38.92677,
+        "mean_sec": 38.92677,
+        "n": 1,
+        "p50_sec": 38.92677,
+        "p95_sec": 38.92677
+      },
+      "metrics": {
+        "accuracy": 0.5,
+        "balanced_accuracy": 0.5,
+        "confusion_matrix": {
+          "labels": [
+            "angry",
+            "happy",
+            "neutral",
+            "sad"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              2,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              1,
+              2,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              3
+            ]
+          ]
+        },
+        "invalid_count": 0,
+        "invalid_rate": 0.0,
+        "macro_f1": 0.489286,
+        "n": 16,
+        "per_class": {
+          "angry": {
+            "f1": 0.571429,
+            "precision": 0.666667,
+            "recall": 0.5,
+            "support": 4
+          },
+          "happy": {
+            "f1": 0.285714,
+            "precision": 0.333333,
+            "recall": 0.25,
+            "support": 4
+          },
+          "neutral": {
+            "f1": 0.5,
+            "precision": 0.5,
+            "recall": 0.5,
+            "support": 4
+          },
+          "sad": {
+            "f1": 0.6,
+            "precision": 0.5,
+            "recall": 0.75,
+            "support": 4
+          }
+        },
+        "weighted_f1": 0.489286
+      },
+      "prediction_path": "runs/emotion_bench/hikia/smoke/claude-fable-high.json",
+      "reliability": {
+        "final_failure_batches": 0,
+        "first_attempt_failure_batches": 0,
+        "n_batches": 1
+      },
+      "usage": {
+        "cached_input_tokens": 0,
+        "canonical_models": [
+          "claude-fable-5",
+          "claude-haiku-4-5"
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_output_tokens": 0,
+        "reported_cost_usd": 0.312128
+      }
+    },
+    {
+      "bootstrap": {
+        "accuracy_95ci": [
+          0.3125,
+          0.626563
+        ],
+        "macro_f1_95ci": [
+          0.237374,
+          0.626042
+        ],
+        "n_boot": 200,
+        "n_clusters": 4,
+        "unit": "speaker"
+      },
+      "candidate": {
+        "effort": "medium",
+        "model": "gpt-5.6-terra",
+        "provider": "codex"
+      },
+      "item_set_sha256": "ab9256861d30db02de0cf36809fee9909efa6e767166760952b2992a04582524",
+      "latency_per_item_effective": {
+        "max_sec": 0.975691,
+        "mean_sec": 0.975691,
+        "n": 16,
+        "p50_sec": 0.975691,
+        "p95_sec": 0.975691
+      },
+      "latency_per_request": {
+        "max_sec": 15.61106,
+        "mean_sec": 15.61106,
+        "n": 1,
+        "p50_sec": 15.61106,
+        "p95_sec": 15.61106
+      },
+      "metrics": {
+        "accuracy": 0.5,
+        "balanced_accuracy": 0.5,
+        "confusion_matrix": {
+          "labels": [
+            "angry",
+            "happy",
+            "neutral",
+            "sad"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              1,
+              3,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              3
+            ]
+          ]
+        },
+        "invalid_count": 0,
+        "invalid_rate": 0.0,
+        "macro_f1": 0.478626,
+        "n": 16,
+        "per_class": {
+          "angry": {
+            "f1": 0.333333,
+            "precision": 0.5,
+            "recall": 0.25,
+            "support": 4
+          },
+          "happy": {
+            "f1": 0.285714,
+            "precision": 0.333333,
+            "recall": 0.25,
+            "support": 4
+          },
+          "neutral": {
+            "f1": 0.545455,
+            "precision": 0.428571,
+            "recall": 0.75,
+            "support": 4
+          },
+          "sad": {
+            "f1": 0.75,
+            "precision": 0.75,
+            "recall": 0.75,
+            "support": 4
+          }
+        },
+        "weighted_f1": 0.478626
+      },
+      "prediction_path": "runs/emotion_bench/hikia/smoke/codex-gpt-5.6-terra-medium.json",
+      "reliability": {
+        "final_failure_batches": 0,
+        "first_attempt_failure_batches": 0,
+        "n_batches": 1
+      },
+      "usage": {
+        "cached_input_tokens": 0,
+        "canonical_models": [],
+        "input_tokens": 19943,
+        "output_tokens": 532,
+        "reasoning_output_tokens": 261,
+        "reported_cost_usd": 0.0
+      }
+    },
+    {
+      "bootstrap": {
+        "accuracy_95ci": [
+          0.25,
+          0.625
+        ],
+        "macro_f1_95ci": [
+          0.236364,
+          0.616667
+        ],
+        "n_boot": 200,
+        "n_clusters": 4,
+        "unit": "speaker"
+      },
+      "candidate": {
+        "effort": "low",
+        "model": "gpt-5.6-sol",
+        "provider": "codex"
+      },
+      "item_set_sha256": "ab9256861d30db02de0cf36809fee9909efa6e767166760952b2992a04582524",
+      "latency_per_item_effective": {
+        "max_sec": 1.32398,
+        "mean_sec": 1.32398,
+        "n": 16,
+        "p50_sec": 1.32398,
+        "p95_sec": 1.32398
+      },
+      "latency_per_request": {
+        "max_sec": 21.183685,
+        "mean_sec": 21.183685,
+        "n": 1,
+        "p50_sec": 21.183685,
+        "p95_sec": 21.183685
+      },
+      "metrics": {
+        "accuracy": 0.4375,
+        "balanced_accuracy": 0.4375,
+        "confusion_matrix": {
+          "labels": [
+            "angry",
+            "happy",
+            "neutral",
+            "sad"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              2,
+              2,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              3
+            ]
+          ]
+        },
+        "invalid_count": 0,
+        "invalid_rate": 0.0,
+        "macro_f1": 0.4375,
+        "n": 16,
+        "per_class": {
+          "angry": {
+            "f1": 0.5,
+            "precision": 0.5,
+            "recall": 0.5,
+            "support": 4
+          },
+          "happy": {
+            "f1": 0.25,
+            "precision": 0.25,
+            "recall": 0.25,
+            "support": 4
+          },
+          "neutral": {
+            "f1": 0.25,
+            "precision": 0.25,
+            "recall": 0.25,
+            "support": 4
+          },
+          "sad": {
+            "f1": 0.75,
+            "precision": 0.75,
+            "recall": 0.75,
+            "support": 4
+          }
+        },
+        "weighted_f1": 0.4375
+      },
+      "prediction_path": "runs/emotion_bench/hikia/smoke/codex-gpt-5.6-sol-low.json",
+      "reliability": {
+        "final_failure_batches": 0,
+        "first_attempt_failure_batches": 0,
+        "n_batches": 1
+      },
+      "usage": {
+        "cached_input_tokens": 0,
+        "canonical_models": [],
+        "input_tokens": 24503,
+        "output_tokens": 894,
+        "reasoning_output_tokens": 621,
+        "reported_cost_usd": 0.0
+      }
+    },
+    {
+      "bootstrap": {
+        "accuracy_95ci": [
+          0.3125,
+          0.5
+        ],
+        "macro_f1_95ci": [
+          0.333333,
+          0.516667
+        ],
+        "n_boot": 200,
+        "n_clusters": 4,
+        "unit": "speaker"
+      },
+      "candidate": {
+        "effort": "high",
+        "model": "gpt-5.6-luna",
+        "provider": "codex"
+      },
+      "item_set_sha256": "ab9256861d30db02de0cf36809fee9909efa6e767166760952b2992a04582524",
+      "latency_per_item_effective": {
+        "max_sec": 5.684869,
+        "mean_sec": 5.684869,
+        "n": 16,
+        "p50_sec": 5.684869,
+        "p95_sec": 5.684869
+      },
+      "latency_per_request": {
+        "max_sec": 90.957908,
+        "mean_sec": 90.957908,
+        "n": 1,
+        "p50_sec": 90.957908,
+        "p95_sec": 90.957908
+      },
+      "metrics": {
+        "accuracy": 0.4375,
+        "balanced_accuracy": 0.4375,
+        "confusion_matrix": {
+          "labels": [
+            "angry",
+            "happy",
+            "neutral",
+            "sad"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              2,
+              2,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              3
+            ]
+          ]
+        },
+        "invalid_count": 0,
+        "invalid_rate": 0.0,
+        "macro_f1": 0.4375,
+        "n": 16,
+        "per_class": {
+          "angry": {
+            "f1": 0.5,
+            "precision": 0.5,
+            "recall": 0.5,
+            "support": 4
+          },
+          "happy": {
+            "f1": 0.25,
+            "precision": 0.25,
+            "recall": 0.25,
+            "support": 4
+          },
+          "neutral": {
+            "f1": 0.25,
+            "precision": 0.25,
+            "recall": 0.25,
+            "support": 4
+          },
+          "sad": {
+            "f1": 0.75,
+            "precision": 0.75,
+            "recall": 0.75,
+            "support": 4
+          }
+        },
+        "weighted_f1": 0.4375
+      },
+      "prediction_path": "runs/emotion_bench/hikia/smoke/codex-gpt-5.6-luna-high.json",
+      "reliability": {
+        "final_failure_batches": 0,
+        "first_attempt_failure_batches": 0,
+        "n_batches": 1
+      },
+      "usage": {
+        "cached_input_tokens": 0,
+        "canonical_models": [],
+        "input_tokens": 20737,
+        "output_tokens": 4821,
+        "reasoning_output_tokens": 4548,
+        "reported_cost_usd": 0.0
+      }
+    },
+    {
+      "bootstrap": {
+        "accuracy_95ci": [
+          0.3125,
+          0.5
+        ],
+        "macro_f1_95ci": [
+          0.237374,
+          0.516667
+        ],
+        "n_boot": 200,
+        "n_clusters": 4,
+        "unit": "speaker"
+      },
+      "candidate": {
+        "effort": "medium",
+        "model": "sonnet",
+        "provider": "claude"
+      },
+      "item_set_sha256": "ab9256861d30db02de0cf36809fee9909efa6e767166760952b2992a04582524",
+      "latency_per_item_effective": {
+        "max_sec": 2.079599,
+        "mean_sec": 2.079599,
+        "n": 16,
+        "p50_sec": 2.079599,
+        "p95_sec": 2.079599
+      },
+      "latency_per_request": {
+        "max_sec": 33.273576,
+        "mean_sec": 33.273576,
+        "n": 1,
+        "p50_sec": 33.273576,
+        "p95_sec": 33.273576
+      },
+      "metrics": {
+        "accuracy": 0.4375,
+        "balanced_accuracy": 0.4375,
+        "confusion_matrix": {
+          "labels": [
+            "angry",
+            "happy",
+            "neutral",
+            "sad"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              2,
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              3
+            ]
+          ]
+        },
+        "invalid_count": 0,
+        "invalid_rate": 0.0,
+        "macro_f1": 0.425595,
+        "n": 16,
+        "per_class": {
+          "angry": {
+            "f1": 0.5,
+            "precision": 0.5,
+            "recall": 0.5,
+            "support": 4
+          },
+          "happy": {
+            "f1": 0.285714,
+            "precision": 0.333333,
+            "recall": 0.25,
+            "support": 4
+          },
+          "neutral": {
+            "f1": 0.25,
+            "precision": 0.25,
+            "recall": 0.25,
+            "support": 4
+          },
+          "sad": {
+            "f1": 0.666667,
+            "precision": 0.6,
+            "recall": 0.75,
+            "support": 4
+          }
+        },
+        "weighted_f1": 0.425595
+      },
+      "prediction_path": "runs/emotion_bench/hikia/smoke/claude-sonnet-medium.json",
+      "reliability": {
+        "final_failure_batches": 0,
+        "first_attempt_failure_batches": 0,
+        "n_batches": 1
+      },
+      "usage": {
+        "cached_input_tokens": 0,
+        "canonical_models": [
+          "claude-haiku-4-5",
+          "claude-sonnet-5"
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_output_tokens": 0,
+        "reported_cost_usd": 0.099176
+      }
+    },
+    {
+      "bootstrap": {
+        "accuracy_95ci": [
+          0.25,
+          0.625
+        ],
+        "macro_f1_95ci": [
+          0.191919,
+          0.575
+        ],
+        "n_boot": 200,
+        "n_clusters": 4,
+        "unit": "speaker"
+      },
+      "candidate": {
+        "effort": "high",
+        "model": "sonnet",
+        "provider": "claude"
+      },
+      "item_set_sha256": "ab9256861d30db02de0cf36809fee9909efa6e767166760952b2992a04582524",
+      "latency_per_item_effective": {
+        "max_sec": 12.268856,
+        "mean_sec": 12.268856,
+        "n": 16,
+        "p50_sec": 12.268856,
+        "p95_sec": 12.268856
+      },
+      "latency_per_request": {
+        "max_sec": 196.301702,
+        "mean_sec": 196.301702,
+        "n": 1,
+        "p50_sec": 196.301702,
+        "p95_sec": 196.301702
+      },
+      "metrics": {
+        "accuracy": 0.4375,
+        "balanced_accuracy": 0.4375,
+        "confusion_matrix": {
+          "labels": [
+            "angry",
+            "happy",
+            "neutral",
+            "sad"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              1,
+              2,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              3
+            ]
+          ]
+        },
+        "invalid_count": 0,
+        "invalid_rate": 0.0,
+        "macro_f1": 0.423611,
+        "n": 16,
+        "per_class": {
+          "angry": {
+            "f1": 0.333333,
+            "precision": 0.5,
+            "recall": 0.25,
+            "support": 4
+          },
+          "happy": {
+            "f1": 0.25,
+            "precision": 0.25,
+            "recall": 0.25,
+            "support": 4
+          },
+          "neutral": {
+            "f1": 0.444444,
+            "precision": 0.4,
+            "recall": 0.5,
+            "support": 4
+          },
+          "sad": {
+            "f1": 0.666667,
+            "precision": 0.6,
+            "recall": 0.75,
+            "support": 4
+          }
+        },
+        "weighted_f1": 0.423611
+      },
+      "prediction_path": "runs/emotion_bench/hikia/smoke/claude-sonnet-high.json",
+      "reliability": {
+        "final_failure_batches": 0,
+        "first_attempt_failure_batches": 0,
+        "n_batches": 1
+      },
+      "usage": {
+        "cached_input_tokens": 0,
+        "canonical_models": [
+          "claude-haiku-4-5",
+          "claude-opus-4-8",
+          "claude-sonnet-5"
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_output_tokens": 0,
+        "reported_cost_usd": 0.46805
+      }
+    },
+    {
+      "bootstrap": {
+        "accuracy_95ci": [
+          0.125,
+          0.6875
+        ],
+        "macro_f1_95ci": [
+          0.10101,
+          0.622222
+        ],
+        "n_boot": 200,
+        "n_clusters": 4,
+        "unit": "speaker"
+      },
+      "candidate": {
+        "effort": "medium",
+        "model": "gpt-5.6-luna",
+        "provider": "codex"
+      },
+      "item_set_sha256": "ab9256861d30db02de0cf36809fee9909efa6e767166760952b2992a04582524",
+      "latency_per_item_effective": {
+        "max_sec": 1.14651,
+        "mean_sec": 1.14651,
+        "n": 16,
+        "p50_sec": 1.14651,
+        "p95_sec": 1.14651
+      },
+      "latency_per_request": {
+        "max_sec": 18.344166,
+        "mean_sec": 18.344166,
+        "n": 1,
+        "p50_sec": 18.344166,
+        "p95_sec": 18.344166
+      },
+      "metrics": {
+        "accuracy": 0.4375,
+        "balanced_accuracy": 0.4375,
+        "confusion_matrix": {
+          "labels": [
+            "angry",
+            "happy",
+            "neutral",
+            "sad"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              1,
+              1,
+              0,
+              2
+            ],
+            [
+              1,
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              0,
+              2,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              3
+            ]
+          ]
+        },
+        "invalid_count": 0,
+        "invalid_rate": 0.0,
+        "macro_f1": 0.415873,
+        "n": 16,
+        "per_class": {
+          "angry": {
+            "f1": 0.285714,
+            "precision": 0.333333,
+            "recall": 0.25,
+            "support": 4
+          },
+          "happy": {
+            "f1": 0.333333,
+            "precision": 0.5,
+            "recall": 0.25,
+            "support": 4
+          },
+          "neutral": {
+            "f1": 0.444444,
+            "precision": 0.4,
+            "recall": 0.5,
+            "support": 4
+          },
+          "sad": {
+            "f1": 0.6,
+            "precision": 0.5,
+            "recall": 0.75,
+            "support": 4
+          }
+        },
+        "weighted_f1": 0.415873
+      },
+      "prediction_path": "runs/emotion_bench/hikia/smoke/codex-gpt-5.6-luna-medium.json",
+      "reliability": {
+        "final_failure_batches": 0,
+        "first_attempt_failure_batches": 0,
+        "n_batches": 1
+      },
+      "usage": {
+        "cached_input_tokens": 0,
+        "canonical_models": [],
+        "input_tokens": 18752,
+        "output_tokens": 788,
+        "reasoning_output_tokens": 516,
+        "reported_cost_usd": 0.0
+      }
+    },
+    {
+      "bootstrap": {
+        "accuracy_95ci": [
+          0.25,
+          0.5
+        ],
+        "macro_f1_95ci": [
+          0.181818,
+          0.516667
+        ],
+        "n_boot": 200,
+        "n_clusters": 4,
+        "unit": "speaker"
+      },
+      "candidate": {
+        "effort": "low",
+        "model": "gpt-5.6-terra",
+        "provider": "codex"
+      },
+      "item_set_sha256": "ab9256861d30db02de0cf36809fee9909efa6e767166760952b2992a04582524",
+      "latency_per_item_effective": {
+        "max_sec": 0.72238,
+        "mean_sec": 0.72238,
+        "n": 16,
+        "p50_sec": 0.72238,
+        "p95_sec": 0.72238
+      },
+      "latency_per_request": {
+        "max_sec": 11.558076,
+        "mean_sec": 11.558076,
+        "n": 1,
+        "p50_sec": 11.558076,
+        "p95_sec": 11.558076
+      },
+      "metrics": {
+        "accuracy": 0.375,
+        "balanced_accuracy": 0.375,
+        "confusion_matrix": {
+          "labels": [
+            "angry",
+            "happy",
+            "neutral",
+            "sad"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              1,
+              2,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              2,
+              0
+            ],
+            [
+              2,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              3
+            ]
+          ]
+        },
+        "invalid_count": 0,
+        "invalid_rate": 0.0,
+        "macro_f1": 0.375,
+        "n": 16,
+        "per_class": {
+          "angry": {
+            "f1": 0.25,
+            "precision": 0.25,
+            "recall": 0.25,
+            "support": 4
+          },
+          "happy": {
+            "f1": 0.25,
+            "precision": 0.25,
+            "recall": 0.25,
+            "support": 4
+          },
+          "neutral": {
+            "f1": 0.25,
+            "precision": 0.25,
+            "recall": 0.25,
+            "support": 4
+          },
+          "sad": {
+            "f1": 0.75,
+            "precision": 0.75,
+            "recall": 0.75,
+            "support": 4
+          }
+        },
+        "weighted_f1": 0.375
+      },
+      "prediction_path": "runs/emotion_bench/hikia/smoke/codex-gpt-5.6-terra-low.json",
+      "reliability": {
+        "final_failure_batches": 0,
+        "first_attempt_failure_batches": 0,
+        "n_batches": 1
+      },
+      "usage": {
+        "cached_input_tokens": 0,
+        "canonical_models": [],
+        "input_tokens": 19941,
+        "output_tokens": 467,
+        "reasoning_output_tokens": 194,
+        "reported_cost_usd": 0.0
+      }
+    },
+    {
+      "bootstrap": {
+        "accuracy_95ci": [
+          0.125,
+          0.5
+        ],
+        "macro_f1_95ci": [
+          0.155556,
+          0.516667
+        ],
+        "n_boot": 200,
+        "n_clusters": 4,
+        "unit": "speaker"
+      },
+      "candidate": {
+        "effort": "high",
+        "model": "opus",
+        "provider": "claude"
+      },
+      "item_set_sha256": "ab9256861d30db02de0cf36809fee9909efa6e767166760952b2992a04582524",
+      "latency_per_item_effective": {
+        "max_sec": 5.618735,
+        "mean_sec": 5.618735,
+        "n": 16,
+        "p50_sec": 5.618735,
+        "p95_sec": 5.618735
+      },
+      "latency_per_request": {
+        "max_sec": 89.899753,
+        "mean_sec": 89.899753,
+        "n": 1,
+        "p50_sec": 89.899753,
+        "p95_sec": 89.899753
+      },
+      "metrics": {
+        "accuracy": 0.375,
+        "balanced_accuracy": 0.375,
+        "confusion_matrix": {
+          "labels": [
+            "angry",
+            "happy",
+            "neutral",
+            "sad"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              2,
+              2,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              2,
+              2
+            ]
+          ]
+        },
+        "invalid_count": 0,
+        "invalid_rate": 0.0,
+        "macro_f1": 0.375,
+        "n": 16,
+        "per_class": {
+          "angry": {
+            "f1": 0.5,
+            "precision": 0.5,
+            "recall": 0.5,
+            "support": 4
+          },
+          "happy": {
+            "f1": 0.25,
+            "precision": 0.25,
+            "recall": 0.25,
+            "support": 4
+          },
+          "neutral": {
+            "f1": 0.25,
+            "precision": 0.25,
+            "recall": 0.25,
+            "support": 4
+          },
+          "sad": {
+            "f1": 0.5,
+            "precision": 0.5,
+            "recall": 0.5,
+            "support": 4
+          }
+        },
+        "weighted_f1": 0.375
+      },
+      "prediction_path": "runs/emotion_bench/hikia/smoke/claude-opus-high.json",
+      "reliability": {
+        "final_failure_batches": 0,
+        "first_attempt_failure_batches": 0,
+        "n_batches": 1
+      },
+      "usage": {
+        "cached_input_tokens": 0,
+        "canonical_models": [
+          "claude-haiku-4-5",
+          "claude-opus-4-8"
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_output_tokens": 0,
+        "reported_cost_usd": 0.324652
+      }
+    },
+    {
+      "bootstrap": {
+        "accuracy_95ci": [
+          0.25,
+          0.5
+        ],
+        "macro_f1_95ci": [
+          0.181818,
+          0.516667
+        ],
+        "n_boot": 200,
+        "n_clusters": 4,
+        "unit": "speaker"
+      },
+      "candidate": {
+        "effort": "low",
+        "model": "sonnet",
+        "provider": "claude"
+      },
+      "item_set_sha256": "ab9256861d30db02de0cf36809fee9909efa6e767166760952b2992a04582524",
+      "latency_per_item_effective": {
+        "max_sec": 1.416321,
+        "mean_sec": 1.416321,
+        "n": 16,
+        "p50_sec": 1.416321,
+        "p95_sec": 1.416321
+      },
+      "latency_per_request": {
+        "max_sec": 22.661138,
+        "mean_sec": 22.661138,
+        "n": 1,
+        "p50_sec": 22.661138,
+        "p95_sec": 22.661138
+      },
+      "metrics": {
+        "accuracy": 0.375,
+        "balanced_accuracy": 0.375,
+        "confusion_matrix": {
+          "labels": [
+            "angry",
+            "happy",
+            "neutral",
+            "sad"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              1,
+              2,
+              0,
+              1
+            ],
+            [
+              1,
+              1,
+              2,
+              0
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              1,
+              3
+            ]
+          ]
+        },
+        "invalid_count": 0,
+        "invalid_rate": 0.0,
+        "macro_f1": 0.363095,
+        "n": 16,
+        "per_class": {
+          "angry": {
+            "f1": 0.285714,
+            "precision": 0.333333,
+            "recall": 0.25,
+            "support": 4
+          },
+          "happy": {
+            "f1": 0.25,
+            "precision": 0.25,
+            "recall": 0.25,
+            "support": 4
+          },
+          "neutral": {
+            "f1": 0.25,
+            "precision": 0.25,
+            "recall": 0.25,
+            "support": 4
+          },
+          "sad": {
+            "f1": 0.666667,
+            "precision": 0.6,
+            "recall": 0.75,
+            "support": 4
+          }
+        },
+        "weighted_f1": 0.363095
+      },
+      "prediction_path": "runs/emotion_bench/hikia/smoke/claude-sonnet-low.json",
+      "reliability": {
+        "final_failure_batches": 0,
+        "first_attempt_failure_batches": 0,
+        "n_batches": 1
+      },
+      "usage": {
+        "cached_input_tokens": 0,
+        "canonical_models": [
+          "claude-haiku-4-5",
+          "claude-sonnet-5"
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_output_tokens": 0,
+        "reported_cost_usd": 0.088661
+      }
+    },
+    {
+      "bootstrap": {
+        "accuracy_95ci": [
+          0.25,
+          0.5
+        ],
+        "macro_f1_95ci": [
+          0.229167,
+          0.40404
+        ],
+        "n_boot": 200,
+        "n_clusters": 4,
+        "unit": "speaker"
+      },
+      "candidate": {
+        "effort": "high",
+        "model": "gpt-5.6-terra",
+        "provider": "codex"
+      },
+      "item_set_sha256": "ab9256861d30db02de0cf36809fee9909efa6e767166760952b2992a04582524",
+      "latency_per_item_effective": {
+        "max_sec": 0.941626,
+        "mean_sec": 0.941626,
+        "n": 16,
+        "p50_sec": 0.941626,
+        "p95_sec": 0.941626
+      },
+      "latency_per_request": {
+        "max_sec": 15.066023,
+        "mean_sec": 15.066023,
+        "n": 1,
+        "p50_sec": 15.066023,
+        "p95_sec": 15.066023
+      },
+      "metrics": {
+        "accuracy": 0.375,
+        "balanced_accuracy": 0.375,
+        "confusion_matrix": {
+          "labels": [
+            "angry",
+            "happy",
+            "neutral",
+            "sad"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              1,
+              1,
+              0,
+              2
+            ],
+            [
+              1,
+              0,
+              3,
+              0
+            ],
+            [
+              1,
+              1,
+              2,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              3
+            ]
+          ]
+        },
+        "invalid_count": 0,
+        "invalid_rate": 0.0,
+        "macro_f1": 0.338095,
+        "n": 16,
+        "per_class": {
+          "angry": {
+            "f1": 0.285714,
+            "precision": 0.333333,
+            "recall": 0.25,
+            "support": 4
+          },
+          "happy": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 4
+          },
+          "neutral": {
+            "f1": 0.4,
+            "precision": 0.333333,
+            "recall": 0.5,
+            "support": 4
+          },
+          "sad": {
+            "f1": 0.666667,
+            "precision": 0.6,
+            "recall": 0.75,
+            "support": 4
+          }
+        },
+        "weighted_f1": 0.338095
+      },
+      "prediction_path": "runs/emotion_bench/hikia/smoke/codex-gpt-5.6-terra-high.json",
+      "reliability": {
+        "final_failure_batches": 0,
+        "first_attempt_failure_batches": 0,
+        "n_batches": 1
+      },
+      "usage": {
+        "cached_input_tokens": 0,
+        "canonical_models": [],
+        "input_tokens": 21930,
+        "output_tokens": 609,
+        "reasoning_output_tokens": 337,
+        "reported_cost_usd": 0.0
+      }
+    },
+    {
+      "bootstrap": {
+        "accuracy_95ci": [
+          0.25,
+          0.4375
+        ],
+        "macro_f1_95ci": [
+          0.166667,
+          0.44366
+        ],
+        "n_boot": 200,
+        "n_clusters": 4,
+        "unit": "speaker"
+      },
+      "candidate": {
+        "effort": "low",
+        "model": "opus",
+        "provider": "claude"
+      },
+      "item_set_sha256": "ab9256861d30db02de0cf36809fee9909efa6e767166760952b2992a04582524",
+      "latency_per_item_effective": {
+        "max_sec": 0.729792,
+        "mean_sec": 0.729792,
+        "n": 16,
+        "p50_sec": 0.729792,
+        "p95_sec": 0.729792
+      },
+      "latency_per_request": {
+        "max_sec": 11.676672,
+        "mean_sec": 11.676672,
+        "n": 1,
+        "p50_sec": 11.676672,
+        "p95_sec": 11.676672
+      },
+      "metrics": {
+        "accuracy": 0.3125,
+        "balanced_accuracy": 0.3125,
+        "confusion_matrix": {
+          "labels": [
+            "angry",
+            "happy",
+            "neutral",
+            "sad"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              0,
+              0,
+              2,
+              2
+            ]
+          ]
+        },
+        "invalid_count": 0,
+        "invalid_rate": 0.0,
+        "macro_f1": 0.309524,
+        "n": 16,
+        "per_class": {
+          "angry": {
+            "f1": 0.285714,
+            "precision": 0.333333,
+            "recall": 0.25,
+            "support": 4
+          },
+          "happy": {
+            "f1": 0.285714,
+            "precision": 0.333333,
+            "recall": 0.25,
+            "support": 4
+          },
+          "neutral": {
+            "f1": 0.222222,
+            "precision": 0.2,
+            "recall": 0.25,
+            "support": 4
+          },
+          "sad": {
+            "f1": 0.444444,
+            "precision": 0.4,
+            "recall": 0.5,
+            "support": 4
+          }
+        },
+        "weighted_f1": 0.309524
+      },
+      "prediction_path": "runs/emotion_bench/hikia/smoke/claude-opus-low.json",
+      "reliability": {
+        "final_failure_batches": 0,
+        "first_attempt_failure_batches": 0,
+        "n_batches": 1
+      },
+      "usage": {
+        "cached_input_tokens": 0,
+        "canonical_models": [
+          "claude-haiku-4-5",
+          "claude-opus-4-8"
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_output_tokens": 0,
+        "reported_cost_usd": 0.109593
+      }
+    },
+    {
+      "bootstrap": {
+        "accuracy_95ci": [
+          0.25,
+          0.4375
+        ],
+        "macro_f1_95ci": [
+          0.196429,
+          0.375
+        ],
+        "n_boot": 200,
+        "n_clusters": 4,
+        "unit": "speaker"
+      },
+      "candidate": {
+        "effort": "medium",
+        "model": "opus",
+        "provider": "claude"
+      },
+      "item_set_sha256": "ab9256861d30db02de0cf36809fee9909efa6e767166760952b2992a04582524",
+      "latency_per_item_effective": {
+        "max_sec": 5.699581,
+        "mean_sec": 5.699581,
+        "n": 16,
+        "p50_sec": 5.699581,
+        "p95_sec": 5.699581
+      },
+      "latency_per_request": {
+        "max_sec": 91.193289,
+        "mean_sec": 91.193289,
+        "n": 1,
+        "p50_sec": 91.193289,
+        "p95_sec": 91.193289
+      },
+      "metrics": {
+        "accuracy": 0.3125,
+        "balanced_accuracy": 0.3125,
+        "confusion_matrix": {
+          "labels": [
+            "angry",
+            "happy",
+            "neutral",
+            "sad"
+          ],
+          "rows_gold_cols_pred": [
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            [
+              1,
+              0,
+              3,
+              0
+            ],
+            [
+              0,
+              1,
+              2,
+              1
+            ],
+            [
+              0,
+              0,
+              2,
+              2
+            ]
+          ]
+        },
+        "invalid_count": 0,
+        "invalid_rate": 0.0,
+        "macro_f1": 0.291667,
+        "n": 16,
+        "per_class": {
+          "angry": {
+            "f1": 0.333333,
+            "precision": 0.5,
+            "recall": 0.25,
+            "support": 4
+          },
+          "happy": {
+            "f1": 0.0,
+            "precision": 0.0,
+            "recall": 0.0,
+            "support": 4
+          },
+          "neutral": {
+            "f1": 0.333333,
+            "precision": 0.25,
+            "recall": 0.5,
+            "support": 4
+          },
+          "sad": {
+            "f1": 0.5,
+            "precision": 0.5,
+            "recall": 0.5,
+            "support": 4
+          }
+        },
+        "weighted_f1": 0.291667
+      },
+      "prediction_path": "runs/emotion_bench/hikia/smoke/claude-opus-medium.json",
+      "reliability": {
+        "final_failure_batches": 0,
+        "first_attempt_failure_batches": 0,
+        "n_batches": 1
+      },
+      "usage": {
+        "cached_input_tokens": 0,
+        "canonical_models": [
+          "claude-haiku-4-5",
+          "claude-opus-4-8"
+        ],
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_output_tokens": 0,
+        "reported_cost_usd": 0.325381
+      }
+    }
+  ]
+}

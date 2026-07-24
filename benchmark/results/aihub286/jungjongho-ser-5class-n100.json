@@ -1,0 +1,622 @@
+{
+  "candidate": {
+    "mode": "zero-shot-audio-classification",
+    "model": "jungjongho/wav2vec2-xlsr-korean-speech-emotion-recognition",
+    "provider": "huggingface",
+    "revision": "c9d0e4a8eaa1613129c50d7a42ab569c94c46b85"
+  },
+  "cold_load_sec": 1.967334,
+  "dataset": {
+    "n": 100,
+    "name": "AIHub_286",
+    "per_class": 20,
+    "scope": "single professional female actor; 5 label-compatible emotions",
+    "seed": 42,
+    "unique_transcripts": 100
+  },
+  "latency": {
+    "max_sec": 12.688902,
+    "mean_sec": 2.354626,
+    "n": 100,
+    "p50_sec": 1.863683,
+    "p95_sec": 4.85774
+  },
+  "legacy_classification_head_loaded": true,
+  "metrics": {
+    "accuracy": 0.34,
+    "balanced_accuracy": 0.34,
+    "confusion_matrix": {
+      "labels": [
+        "anger",
+        "fear",
+        "happiness",
+        "sadness",
+        "surprise"
+      ],
+      "rows_gold_cols_pred": [
+        [
+          1,
+          0,
+          19,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          13,
+          6,
+          1
+        ],
+        [
+          0,
+          0,
+          20,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          5,
+          13,
+          0
+        ],
+        [
+          2,
+          0,
+          18,
+          0,
+          0
+        ]
+      ]
+    },
+    "invalid_count": 0,
+    "invalid_rate": 0.0,
+    "macro_f1": 0.234935,
+    "n": 100,
+    "per_class": {
+      "anger": {
+        "f1": 0.086957,
+        "precision": 0.333333,
+        "recall": 0.05,
+        "support": 20
+      },
+      "fear": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 20
+      },
+      "happiness": {
+        "f1": 0.421053,
+        "precision": 0.266667,
+        "recall": 1.0,
+        "support": 20
+      },
+      "sadness": {
+        "f1": 0.666667,
+        "precision": 0.684211,
+        "recall": 0.65,
+        "support": 20
+      },
+      "surprise": {
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "support": 20
+      }
+    },
+    "weighted_f1": 0.234935
+  },
+  "model_id2label": {
+    "0": "기쁨",
+    "1": "당황",
+    "2": "분노",
+    "3": "불안",
+    "4": "슬픔"
+  },
+  "predictions": [
+    {
+      "gold": "fear",
+      "opaque_id": "a286_cb9ed89b413c",
+      "pred": "happiness"
+    },
+    {
+      "gold": "fear",
+      "opaque_id": "a286_2814f3b8ed1c",
+      "pred": "happiness"
+    },
+    {
+      "gold": "fear",
+      "opaque_id": "a286_97f002bfea4c",
+      "pred": "happiness"
+    },
+    {
+      "gold": "anger",
+      "opaque_id": "a286_1f52a4188c89",
+      "pred": "happiness"
+    },
+    {
+      "gold": "surprise",
+      "opaque_id": "a286_281792cfa5ee",
+      "pred": "happiness"
+    },
+    {
+      "gold": "surprise",
+      "opaque_id": "a286_79ccaf4298ea",
+      "pred": "happiness"
+    },
+    {
+      "gold": "happiness",
+      "opaque_id": "a286_c7a8ce068395",
+      "pred": "happiness"
+    },
+    {
+      "gold": "surprise",
+      "opaque_id": "a286_8f29df682d9d",
+      "pred": "happiness"
+    },
+    {
+      "gold": "surprise",
+      "opaque_id": "a286_a971cf052781",
+      "pred": "happiness"
+    },
+    {
+      "gold": "happiness",
+      "opaque_id": "a286_86424e26a5d5",
+      "pred": "happiness"
+    },
+    {
+      "gold": "fear",
+      "opaque_id": "a286_4f9e7841ef29",
+      "pred": "sadness"
+    },
+    {
+      "gold": "anger",
+      "opaque_id": "a286_e2c224e2aca7",
+      "pred": "happiness"
+    },
+    {
+      "gold": "happiness",
+      "opaque_id": "a286_411fe958d279",
+      "pred": "happiness"
+    },
+    {
+      "gold": "sadness",
+      "opaque_id": "a286_c578fb748625",
+      "pred": "sadness"
+    },
+    {
+      "gold": "anger",
+      "opaque_id": "a286_a36d7680f444",
+      "pred": "happiness"
+    },
+    {
+      "gold": "fear",
+      "opaque_id": "a286_81bb4f9bcc38",
+      "pred": "sadness"
+    },
+    {
+      "gold": "happiness",
+      "opaque_id": "a286_e5b81ebb7a16",
+      "pred": "happiness"
+    },
+    {
+      "gold": "fear",
+      "opaque_id": "a286_2a8545d3c233",
+      "pred": "happiness"
+    },
+    {
+      "gold": "surprise",
+      "opaque_id": "a286_334684d5281d",
+      "pred": "happiness"
+    },
+    {
+      "gold": "anger",
+      "opaque_id": "a286_927bb8e68220",
+      "pred": "happiness"
+    },
+    {
+      "gold": "happiness",
+      "opaque_id": "a286_ace341197a05",
+      "pred": "happiness"
+    },
+    {
+      "gold": "sadness",
+      "opaque_id": "a286_9b56deb57f8d",
+      "pred": "sadness"
+    },
+    {
+      "gold": "sadness",
+      "opaque_id": "a286_6509c08effe2",
+      "pred": "sadness"
+    },
+    {
+      "gold": "sadness",
+      "opaque_id": "a286_9cedd1de55da",
+      "pred": "sadness"
+    },
+    {
+      "gold": "fear",
+      "opaque_id": "a286_b8a2555af352",
+      "pred": "happiness"
+    },
+    {
+      "gold": "anger",
+      "opaque_id": "a286_55fb72c0525f",
+      "pred": "happiness"
+    },
+    {
+      "gold": "fear",
+      "opaque_id": "a286_94b6302fa273",
+      "pred": "sadness"
+    },
+    {
+      "gold": "happiness",
+      "opaque_id": "a286_aa04a8e01d7d",
+      "pred": "happiness"
+    },
+    {
+      "gold": "surprise",
+      "opaque_id": "a286_2443d8b4f688",
+      "pred": "happiness"
+    },
+    {
+      "gold": "happiness",
+      "opaque_id": "a286_64df93bd3d72",
+      "pred": "happiness"
+    },
+    {
+      "gold": "fear",
+      "opaque_id": "a286_7edf444cf8b2",
+      "pred": "happiness"
+    },
+    {
+      "gold": "surprise",
+      "opaque_id": "a286_ed9a609dce60",
+      "pred": "happiness"
+    },
+    {
+      "gold": "fear",
+      "opaque_id": "a286_aa098f4f056c",
+      "pred": "happiness"
+    },
+    {
+      "gold": "sadness",
+      "opaque_id": "a286_2270c31dcc80",
+      "pred": "happiness"
+    },
+    {
+      "gold": "happiness",
+      "opaque_id": "a286_7b074961bc54",
+      "pred": "happiness"
+    },
+    {
+      "gold": "anger",
+      "opaque_id": "a286_db85c8760d77",
+      "pred": "happiness"
+    },
+    {
+      "gold": "surprise",
+      "opaque_id": "a286_5c0d7cf731be",
+      "pred": "anger"
+    },
+    {
+      "gold": "happiness",
+      "opaque_id": "a286_7a0c7f2fe7ec",
+      "pred": "happiness"
+    },
+    {
+      "gold": "anger",
+      "opaque_id": "a286_5fa8beb66597",
+      "pred": "happiness"
+    },
+    {
+      "gold": "anger",
+      "opaque_id": "a286_f96a3e8afc1a",
+      "pred": "happiness"
+    },
+    {
+      "gold": "happiness",
+      "opaque_id": "a286_17daca7305a0",
+      "pred": "happiness"
+    },
+    {
+      "gold": "anger",
+      "opaque_id": "a286_ecc49daedddf",
+      "pred": "happiness"
+    },
+    {
+      "gold": "happiness",
+      "opaque_id": "a286_a304a68f5b9f",
+      "pred": "happiness"
+    },
+    {
+      "gold": "anger",
+      "opaque_id": "a286_76a9605ba56b",
+      "pred": "happiness"
+    },
+    {
+      "gold": "fear",
+      "opaque_id": "a286_1f432c936c41",
+      "pred": "sadness"
+    },
+    {
+      "gold": "fear",
+      "opaque_id": "a286_7a42ef07f649",
+      "pred": "happiness"
+    },
+    {
+      "gold": "happiness",
+      "opaque_id": "a286_fb9bdc696d66",
+      "pred": "happiness"
+    },
+    {
+      "gold": "surprise",
+      "opaque_id": "a286_e3851443d8e7",
+      "pred": "happiness"
+    },
+    {
+      "gold": "fear",
+      "opaque_id": "a286_854658270b28",
+      "pred": "happiness"
+    },
+    {
+      "gold": "happiness",
+      "opaque_id": "a286_6a6028f159bb",
+      "pred": "happiness"
+    },
+    {
+      "gold": "happiness",
+      "opaque_id": "a286_bebccb291534",
+      "pred": "happiness"
+    },
+    {
+      "gold": "surprise",
+      "opaque_id": "a286_f9faf2196792",
+      "pred": "happiness"
+    },
+    {
+      "gold": "fear",
+      "opaque_id": "a286_8c342220c8d9",
+      "pred": "surprise"
+    },
+    {
+      "gold": "sadness",
+      "opaque_id": "a286_9d0101ef3a91",
+      "pred": "sadness"
+    },
+    {
+      "gold": "anger",
+      "opaque_id": "a286_7826fae9d066",
+      "pred": "happiness"
+    },
+    {
+      "gold": "happiness",
+      "opaque_id": "a286_852caae96a51",
+      "pred": "happiness"
+    },
+    {
+      "gold": "surprise",
+      "opaque_id": "a286_ccf91a1a6850",
+      "pred": "happiness"
+    },
+    {
+      "gold": "anger",
+      "opaque_id": "a286_be3f98ee80c7",
+      "pred": "happiness"
+    },
+    {
+      "gold": "happiness",
+      "opaque_id": "a286_1988f0a6a9eb",
+      "pred": "happiness"
+    },
+    {
+      "gold": "anger",
+      "opaque_id": "a286_d1f40b301a13",
+      "pred": "happiness"
+    },
+    {
+      "gold": "sadness",
+      "opaque_id": "a286_60329b81c093",
+      "pred": "sadness"
+    },
+    {
+      "gold": "surprise",
+      "opaque_id": "a286_7edb5873b3c1",
+      "pred": "happiness"
+    },
+    {
+      "gold": "surprise",
+      "opaque_id": "a286_420a49e2ca3a",
+      "pred": "happiness"
+    },
+    {
+      "gold": "sadness",
+      "opaque_id": "a286_5f1aee9af5e2",
+      "pred": "sadness"
+    },
+    {
+      "gold": "sadness",
+      "opaque_id": "a286_d3630bedb9cb",
+      "pred": "happiness"
+    },
+    {
+      "gold": "happiness",
+      "opaque_id": "a286_f81884a6d33b",
+      "pred": "happiness"
+    },
+    {
+      "gold": "surprise",
+      "opaque_id": "a286_28c55cc55a21",
+      "pred": "happiness"
+    },
+    {
+      "gold": "happiness",
+      "opaque_id": "a286_417a30cd5d9d",
+      "pred": "happiness"
+    },
+    {
+      "gold": "happiness",
+      "opaque_id": "a286_9844fe14039a",
+      "pred": "happiness"
+    },
+    {
+      "gold": "sadness",
+      "opaque_id": "a286_abc8363ddf14",
+      "pred": "sadness"
+    },
+    {
+      "gold": "anger",
+      "opaque_id": "a286_d45028a24d8e",
+      "pred": "happiness"
+    },
+    {
+      "gold": "anger",
+      "opaque_id": "a286_3856bab29fb5",
+      "pred": "happiness"
+    },
+    {
+      "gold": "sadness",
+      "opaque_id": "a286_8aaf9a24726e",
+      "pred": "sadness"
+    },
+    {
+      "gold": "anger",
+      "opaque_id": "a286_8a0617983585",
+      "pred": "happiness"
+    },
+    {
+      "gold": "happiness",
+      "opaque_id": "a286_2bbdc3c99bc6",
+      "pred": "happiness"
+    },
+    {
+      "gold": "anger",
+      "opaque_id": "a286_97a6aa25c026",
+      "pred": "happiness"
+    },
+    {
+      "gold": "fear",
+      "opaque_id": "a286_a2e7ec917a47",
+      "pred": "happiness"
+    },
+    {
+      "gold": "surprise",
+      "opaque_id": "a286_df2d5e0835f9",
+      "pred": "happiness"
+    },
+    {
+      "gold": "anger",
+      "opaque_id": "a286_50b983cc4d57",
+      "pred": "happiness"
+    },
+    {
+      "gold": "anger",
+      "opaque_id": "a286_dcbb03e52bbf",
+      "pred": "happiness"
+    },
+    {
+      "gold": "sadness",
+      "opaque_id": "a286_f5f00966e1e8",
+      "pred": "happiness"
+    },
+    {
+      "gold": "surprise",
+      "opaque_id": "a286_21d06ff07905",
+      "pred": "happiness"
+    },
+    {
+      "gold": "anger",
+      "opaque_id": "a286_8c545581cfa1",
+      "pred": "anger"
+    },
+    {
+      "gold": "sadness",
+      "opaque_id": "a286_ddcfd5fdc0e8",
+      "pred": "sadness"
+    },
+    {
+      "gold": "sadness",
+      "opaque_id": "a286_5a37b6bea5ba",
+      "pred": "sadness"
+    },
+    {
+      "gold": "fear",
+      "opaque_id": "a286_f97ee612bf95",
+      "pred": "happiness"
+    },
+    {
+      "gold": "sadness",
+      "opaque_id": "a286_b9624782cfa8",
+      "pred": "happiness"
+    },
+    {
+      "gold": "surprise",
+      "opaque_id": "a286_9e52aea6acdd",
+      "pred": "happiness"
+    },
+    {
+      "gold": "sadness",
+      "opaque_id": "a286_c75f5da53582",
+      "pred": "fear"
+    },
+    {
+      "gold": "fear",
+      "opaque_id": "a286_3231cef2e6cb",
+      "pred": "sadness"
+    },
+    {
+      "gold": "surprise",
+      "opaque_id": "a286_433de5008e02",
+      "pred": "happiness"
+    },
+    {
+      "gold": "surprise",
+      "opaque_id": "a286_f110fe60af72",
+      "pred": "happiness"
+    },
+    {
+      "gold": "sadness",
+      "opaque_id": "a286_5278fd670afc",
+      "pred": "happiness"
+    },
+    {
+      "gold": "sadness",
+      "opaque_id": "a286_c96bd4b98147",
+      "pred": "sadness"
+    },
+    {
+      "gold": "fear",
+      "opaque_id": "a286_6faad8de95a1",
+      "pred": "sadness"
+    },
+    {
+      "gold": "sadness",
+      "opaque_id": "a286_55d71b0d3490",
+      "pred": "fear"
+    },
+    {
+      "gold": "surprise",
+      "opaque_id": "a286_66f0a29ac482",
+      "pred": "anger"
+    },
+    {
+      "gold": "sadness",
+      "opaque_id": "a286_39265c8f415e",
+      "pred": "sadness"
+    },
+    {
+      "gold": "fear",
+      "opaque_id": "a286_37cc14e2fff0",
+      "pred": "happiness"
+    },
+    {
+      "gold": "fear",
+      "opaque_id": "a286_8266933014c8",
+      "pred": "happiness"
+    }
+  ],
+  "training_data_contamination_risk": "unknown; model card does not identify training data"
+}

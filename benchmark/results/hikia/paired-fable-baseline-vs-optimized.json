@@ -1,0 +1,30 @@
+{
+  "a": {
+    "effort": "low",
+    "model": "fable",
+    "provider": "claude"
+  },
+  "b": {
+    "effort": "low",
+    "model": "fable",
+    "provider": "claude"
+  },
+  "delta_accuracy_95ci": [
+    -0.004115,
+    0.121704
+  ],
+  "delta_macro_f1_95ci": [
+    -0.003337,
+    0.120547
+  ],
+  "n_items": 487,
+  "n_speakers": 8,
+  "point": {
+    "accuracy_a": 0.603696,
+    "accuracy_b": 0.655031,
+    "delta_accuracy_b_minus_a": 0.051335,
+    "delta_macro_f1_b_minus_a": 0.052175,
+    "macro_f1_a": 0.596602,
+    "macro_f1_b": 0.648777
+  }
+}
