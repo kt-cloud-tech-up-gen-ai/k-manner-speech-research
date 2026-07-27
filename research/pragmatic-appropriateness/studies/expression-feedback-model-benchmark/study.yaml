@@ -1,0 +1,19 @@
+id: expression-feedback-model-benchmark
+title: 한국어 표현 피드백 모델 5종 벤치마크
+topic: pragmatic-appropriateness
+status: completed
+documented_at: "2026-07-27"
+questions:
+  - 잘못된 문장을 놓치지 않으면서 정상 문장의 과잉 교정을 최소화하는 모델은 무엇인가?
+  - 판정 정확도, 피드백 품질과 응답시간을 함께 고려한 후속 검증 후보는 무엇인가?
+datasets: []
+outputs:
+  - README.md
+  - full_evaluation_report.md
+  - full_model_metrics.csv
+  - full_model_comparison.csv
+  - full_detailed_results.csv
+  - evaluation_dataset.csv
+  - confusion_matrices_counts.png
+  - confusion_matrices_normalized.png
+
