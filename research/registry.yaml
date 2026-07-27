@@ -1,4 +1,5 @@
 version: 1
+
 studies:
   - id: prosody-emotion-dataset-survey
     topic: emotion-recognition
@@ -23,3 +24,11 @@ studies:
     documented_at: "2026-07-22"
     path: pragmatic-appropriateness/studies/contextual-delivery-appropriateness
     primary_output: pragmatic-appropriateness/studies/contextual-delivery-appropriateness/report.md
+
+  - id: expression-feedback-model-benchmark
+    topic: pragmatic-appropriateness
+    title: 한국어 표현 피드백 모델 5종 벤치마크
+    status: completed
+    documented_at: "2026-07-27"
+    path: pragmatic-appropriateness/studies/expression-feedback-model-benchmark
+    primary_output: pragmatic-appropriateness/studies/expression-feedback-model-benchmark/full_evaluation_report.md
