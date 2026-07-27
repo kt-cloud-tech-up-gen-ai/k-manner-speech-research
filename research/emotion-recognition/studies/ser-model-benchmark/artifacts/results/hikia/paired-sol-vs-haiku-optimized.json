@@ -1,0 +1,30 @@
+{
+  "a": {
+    "effort": "medium",
+    "model": "gpt-5.6-sol",
+    "provider": "codex"
+  },
+  "b": {
+    "effort": "low",
+    "model": "haiku",
+    "provider": "claude"
+  },
+  "delta_accuracy_95ci": [
+    -0.004016,
+    0.082789
+  ],
+  "delta_macro_f1_95ci": [
+    -0.017204,
+    0.074602
+  ],
+  "n_items": 487,
+  "n_speakers": 8,
+  "point": {
+    "accuracy_a": 0.648871,
+    "accuracy_b": 0.683778,
+    "delta_accuracy_b_minus_a": 0.034908,
+    "delta_macro_f1_b_minus_a": 0.02763,
+    "macro_f1_a": 0.644652,
+    "macro_f1_b": 0.672283
+  }
+}

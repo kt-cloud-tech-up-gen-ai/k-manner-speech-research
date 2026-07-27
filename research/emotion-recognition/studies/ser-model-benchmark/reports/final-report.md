@@ -1,6 +1,7 @@
 # 한국어 억양·감정 모델 벤치마크 결과
 
 - 평가일: 2026-07-23
+- 추가 hosted 모델 평가일: 2026-07-24
 - 정확도·개선 연구 실행 구간: 15:38–16:44 KST, 66분 이상
 - 주 평가: Hi,KIA 중복 제거 487개, 8화자 leave-one-speaker-out
 - 주 지표: macro-F1, 보조 지표: accuracy, weighted-F1, balanced accuracy
@@ -8,28 +9,30 @@
 
 ## 1. 결론
 
-Hi,KIA 공통 음향표현 트랙에서 eligible hosted model의 최고 점추정은
-`Claude Fable 5 / low + 음향 prototype`이다.
+2026-07-24 확대 평가를 반영하면 Hi,KIA 공통 음향표현 트랙 hosted model의
+최고 점추정은 `Claude Haiku 4.5 / low + 음향 prototype`이다.
 
-- accuracy 0.6550
-- macro-F1 0.6488
-- weighted-F1 0.6542
-- balanced accuracy 0.6523
+- accuracy 0.6838
+- macro-F1 0.6723
+- weighted-F1 0.6774
+- balanced accuracy 0.6767
 - invalid 0/487
 
-`Codex GPT-5.6 Sol / medium + 음향 prototype`은 accuracy 0.6489,
-macro-F1 0.6447로 Fable과 실질적으로 동률이다. paired speaker bootstrap의
-Fable-Sol macro-F1 차이는 +0.0041, 95% CI `[-0.0321, 0.0404]`이므로
-한 모델이 더 정확하다고 결론내릴 수 없다.
+`Claude Opus 4.8 / high + 음향 prototype`은 accuracy 0.6735,
+macro-F1 0.6682로 Haiku와 실질적으로 동률이다. paired speaker bootstrap의
+Haiku-Opus macro-F1 차이는 +0.0041, 95% CI `[-0.0365, 0.0461]`이므로
+한 모델이 더 정확하다고 결론내릴 수 없다. 기존 Fable과 Sol 대비 Haiku의
+점추정도 높았지만 각각의 paired 95% CI가 0을 포함했다.
 
 비용까지 포함한 권고는 다르다.
 
 1. 운영 기본안: 음향 특징 class-weighted logistic regression
    (accuracy 0.6776, macro-F1 0.6725)
 2. hosted fallback 또는 설명 가능한 재판정: GPT-5.6 Sol / medium + prototype
-3. hosted 품질 점추정 최우선: Claude Fable 5 / low + prototype
+3. hosted 품질 점추정 최우선: Claude Haiku 4.5 / low + prototype
+4. hosted 품질과 latency 절충: Claude Fable 5 / low + prototype
 
-로컬 선형 기준선은 hosted 두 후보보다 정확했고 추론도 훨씬 빠르다. 따라서
+로컬 선형 기준선은 Haiku와 macro-F1이 사실상 같고 추론은 훨씬 빠르다. 따라서
 hosted LLM을 모든 발화에 호출하기보다, 선형 모델의 낮은 신뢰도 표본만 LLM에
 보내는 cascade가 가장 가성비 있는 다음 단계다.
 
@@ -167,6 +170,83 @@ Fable도 단건 평균 $0.0551 대비 batch 약 $0.0142/건이었다. 두 모델
 2.966/2.421/2.552초, 평균 0.00543초/item이었다. logistic head 자체 평균
 0.000006초를 합쳐도 hosted 호출보다 세 자릿수 이상 빠르다.
 
+### 7.1 로컬 추론 컴퓨터 사양
+
+로컬 모델의 실측 환경은 Apple M1 Pro 8-core CPU, 32 GB unified memory를 탑재한
+MacBook Pro였으며 모든 결과는 GPU를 사용하지 않은 CPU 추론이다. 아래 최소·권장
+사양은 짧은 단건 음성, batch size 1을 기준으로 모델 가중치와 실행 오버헤드에서
+산정한 운영 추정치다. 별도 하드웨어별 벤치마크 결과가 아니므로 처리량 보장은 아니다.
+
+| 모델 | 활성 파라미터 | 최소 사양 | 권장 사양 | GPU | 모델 저장공간 | M1 Pro CPU 실측 |
+|---|---:|---|---|---|---:|---:|
+| Acoustic logistic regression | 108 | 2-core CPU, RAM 2 GB | 4-core CPU, RAM 4 GB | 불필요 | 1 MB 미만 | 전체 파이프라인 5.43 ms/item; head 0.006 ms/item |
+| Korean Wav2Vec2 frozen embedding + logistic head | 94,374,788 | 현대적 4-core CPU, RAM 8 GB | 8-core CPU, RAM 16 GB | 선택; 사용 시 VRAM 4 GB 이상 | 약 378 MB | warm 평균 75.7 ms/item, p95 82.1 ms |
+| Korean Wav2Vec2 embedding + acoustic fusion | 94,374,892 | 현대적 4-core CPU, RAM 8 GB | 8-core CPU, RAM 16 GB | 선택; 사용 시 VRAM 4 GB 이상 | 약 378 MB | encoder 75.7 ms/item; 전체는 acoustic 추출 포함 약 76–81 ms/item 추정 |
+| Jungjongho XLSR Korean SER | 316,493,445 | 4-core CPU, RAM 8 GB | 8-core CPU, RAM 16 GB | 실시간·동시 처리 시 VRAM 6 GB 이상 권장 | 약 1.27 GB | 평균 2.355 s/item, p95 4.858 s |
+
+Acoustic logistic regression의 모델 파일 자체는 매우 작고 실제 설치 용량은
+Python, NumPy, scikit-learn, Praat-Parselmouth 환경이 지배한다. Wav2Vec2 계열의
+FP32 가중치 메모리는 base/fusion 약 360 MiB, XLSR 약 1.18 GiB지만, PyTorch와
+중간 activation을 고려해 표의 RAM 여유를 권장한다. 음성이 길거나 batch를 키우면
+특히 Transformer attention의 메모리와 지연이 증가한다.
+
+Fusion 결과는 저장된 embedding을 재사용했으므로 75.7 ms는 encoder 구간 실측이다.
+온라인 전체 파이프라인의 76–81 ms는 acoustic 파이프라인 5.43 ms를 더한 근사이며
+별도 종단 측정값은 아니다. Wav2Vec2 base의 최초 `cold_load_sec=413.322`에는
+체크포인트 다운로드가 포함되어 정상적인 재시작 로딩 시간으로 해석하지 않는다.
+
+Claude Fable과 Codex Sol을 포함한 hosted 후보는 로컬 CLI에서 요청했지만 모델
+추론은 공급자 서버에서 수행됐으므로 로컬 모델 사양 표에서 제외한다.
+
+### 7.2 추가 hosted 모델 평가 (2026-07-24)
+
+초기 final에 포함되지 않았던 Terra, Luna, Opus 4.8, Sonnet 5, Haiku 4.5를
+동일한 Hi,KIA 487개 LOSO prototype 조건으로 추가 평가했다. 기존 smoke에서 가장
+나았던 effort를 사용해 Terra는 medium, Luna는 low, Opus는 high, Sonnet은 low로
+고정했다. 기존 후보표에 없던 Haiku는 low로 실행했다.
+
+| 후보 | accuracy | macro-F1 | weighted-F1 | balanced acc. | macro-F1 95% CI | invalid |
+|---|---:|---:|---:|---:|---:|---:|
+| Claude Haiku 4.5 / low | **0.6838** | **0.6723** | **0.6774** | **0.6767** | [0.6073, 0.7441] | 0 |
+| Claude Opus 4.8 / high | 0.6735 | 0.6682 | 0.6741 | 0.6677 | [0.6166, 0.7266] | 0 |
+| Codex Terra / medium | 0.6324 | 0.6261 | 0.6328 | 0.6268 | [0.5588, 0.6912] | 0 |
+| Claude Sonnet 5 / low | 0.6304 | 0.6211 | 0.6303 | 0.6227 | [0.5665, 0.6863] | 0 |
+| Codex Luna / low | 0.5770 | 0.5631 | 0.5694 | 0.5726 | [0.4960, 0.6337] | 0 |
+
+Haiku는 hosted 후보 중 최고 점추정이지만 단독 우승으로 볼 수 없다. paired speaker
+bootstrap에서 Haiku-Opus macro-F1 차이는 +0.0041, 95% CI
+`[-0.0365, 0.0461]`이었다. Haiku-Fable은 +0.0235
+`[-0.0351, 0.0834]`, Haiku-Sol은 +0.0276 `[-0.0172, 0.0746]`로 모두
+0을 포함했다. Haiku의 macro-F1 0.6723은 로컬 logistic regression 0.6725와
+점추정상 사실상 같지만, logistic regression은 평균 5.43 ms/item으로 훨씬 빠르다.
+
+단건 응답속도는 기존과 같은 optimized 입력 앞 3개를 batch size 1,
+concurrency 1로 순차 측정했다.
+
+| 후보 | 3회 실측 (초) | 평균 | p50 | p95 | 성공 |
+|---|---|---:|---:|---:|---:|
+| Codex Luna / low | 7.647 / 6.022 / 6.033 | **6.567** | 6.033 | 7.486 | 3/3 |
+| Codex Terra / medium | 6.504 / 5.441 / 8.487 | 6.811 | 6.504 | 8.289 | 3/3 |
+| Claude Sonnet 5 / low | 11.836 / 6.263 / 4.732 | 7.610 | 6.263 | 11.279 | 3/3 |
+| Claude Opus 4.8 / high | 15.623 / 11.329 / 30.839 | 19.264 | 15.623 | 29.317 | 3/3 |
+| Claude Haiku 4.5 / low | 171.648 / 32.158 / 91.077 | 98.294 | 91.077 | 163.591 | 3/3 |
+
+`n=3`이므로 미세한 속도 순위를 확정할 수는 없지만, 이번 측정에서 Haiku의 tail은
+다른 후보보다 명백히 컸다. Haiku는 품질 점추정이 가장 높았으나 단건 latency가
+매우 불안정해 품질-지연 Pareto 우위는 아니다.
+
+정확도 병렬 run에서 Opus/high는 8개 fold 중 4개가 두 차례 600초 timeout됐다.
+실패 artifact를 보존한 뒤 동시성 1로 M1/M3/M4를
+525.18/554.67/693.97초에 회복했다. F8 단일 70개 재실행은 788.53초 뒤 ID
+2개를 누락해 invalid였고, 35개씩 두 batch(530.14/378.78초)로 다시 실행해 최종
+invalid를 0으로 만들었다. 따라서 Opus의 최종 F1은 유효하지만 batch latency는
+다른 후보와 동일 조건 비교가 아니며, 큰 batch의 timeout·누락 위험이 확인됐다.
+
+Claude Code telemetry에는 요청 모델 외 보조 canonical model이 함께 기록됐다.
+Haiku와 Opus 실행에는 `claude-haiku-4-5`와 `claude-opus-4-8`, Sonnet 실행에는
+여기에 `claude-sonnet-5`도 관측됐다. 따라서 이 결과는 순수 API 모델 단독 성능이
+아니라 Claude Code CLI system prompt와 내부 보조 모델을 포함한 시스템 벤치마크다.
+
 ## 8. 보조 HF emotion checkpoint 진단
 
 `jungjongho/wav2vec2-xlsr-korean-speech-emotion-recognition`은 config가
@@ -212,8 +292,12 @@ Hi,KIA 순위에는 합치지 않는다.
 - 64개 baseline/optimized leaderboard: `development64-leaderboard.json`,
   `development64-optimized-leaderboard.json`
 - final Fable/Sol baseline/optimized: `artifacts/results/hikia/final-*.json`
+- 추가 final Terra/Luna/Opus/Sonnet/Haiku:
+  `artifacts/results/hikia/final-optimized-*.json`
 - paired bootstrap: `artifacts/results/hikia/paired-*.json`
 - 단일 요청 latency: `artifacts/results/hikia/latency-single3-summary.json`
+- 추가 단일 요청 latency:
+  `artifacts/results/hikia/latency-single3-expanded-summary.json`
 - HF 결과: `artifacts/results/hikia/hf-*.json`,
   `artifacts/results/aihub286/jungjongho-ser-5class-n100.json`
 - 평가 코드와 테스트: `src/poc/emotion_bench/`,

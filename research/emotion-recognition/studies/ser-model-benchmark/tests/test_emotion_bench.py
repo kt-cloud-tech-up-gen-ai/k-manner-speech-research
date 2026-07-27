@@ -1,3 +1,7 @@
+import json
+import subprocess
+import sys
+
 from poc.emotion_bench.metrics import (
     classification_report,
     latency_report,
@@ -59,3 +63,67 @@ def test_aihub_tsv_selection_uses_tab_delimiter(tmp_path):
     )
     rows = select_balanced_unique(path, per_class=1, seed=42)
     assert {row["emotion"] for row in rows} == set(labels)
+
+
+def test_combine_folds_can_reuse_gold_from_final_result(tmp_path):
+    labels = ("angry", "happy", "neutral", "sad")
+    reference_rows = []
+    pred_root = tmp_path / "pred"
+    for speaker in ("F1", "M1"):
+        predictions = []
+        for index, label in enumerate(labels):
+            item_id = f"{speaker}-{index}"
+            reference_rows.append(
+                {"id": item_id, "speaker": speaker, "gold": label, "pred": label}
+            )
+            predictions.append({"id": item_id, "label": label})
+        speaker_dir = pred_root / speaker
+        speaker_dir.mkdir(parents=True)
+        (speaker_dir / "candidate.json").write_text(
+            json.dumps(
+                {
+                    "candidate": {
+                        "provider": "test",
+                        "model": "test-model",
+                        "effort": "low",
+                    },
+                    "item_set_sha256": speaker,
+                    "batches": [
+                        {
+                            "n_items": 4,
+                            "latency_sec": 1.0,
+                            "latency_sec_per_item_effective": 0.25,
+                            "predictions": predictions,
+                        }
+                    ],
+                }
+            ),
+            encoding="utf-8",
+        )
+    reference_path = tmp_path / "reference.json"
+    reference_path.write_text(
+        json.dumps({"predictions": reference_rows}),
+        encoding="utf-8",
+    )
+    out_path = tmp_path / "combined.json"
+    subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "poc.emotion_bench.combine_folds",
+            "--pred-dir",
+            str(pred_root),
+            "--gold-reference",
+            str(reference_path),
+            "--candidate-slug",
+            "candidate",
+            "--out",
+            str(out_path),
+        ],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    result = json.loads(out_path.read_text(encoding="utf-8"))
+    assert result["n_folds"] == 2
+    assert result["metrics"]["macro_f1"] == 1.0

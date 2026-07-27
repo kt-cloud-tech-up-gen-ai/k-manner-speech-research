@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "measurement": {
+    "batch_size": 1,
+    "concurrency": 1,
+    "n_items": 3,
+    "scope": "end-to-end CLI process startup through schema-valid prediction",
+    "input": "contract16-optimized first three opaque items"
+  },
+  "results": [
+    {
+      "candidate": {
+        "provider": "codex",
+        "model": "gpt-5.6-terra",
+        "effort": "medium"
+      },
+      "successes": 3,
+      "first_attempt_successes": 3,
+      "latency_sec": [
+        6.504149,
+        5.440536,
+        8.48713
+      ],
+      "mean_sec": 6.810605,
+      "p50_sec": 6.504149,
+      "p95_sec": 8.288832,
+      "max_sec": 8.48713
+    },
+    {
+      "candidate": {
+        "provider": "codex",
+        "model": "gpt-5.6-luna",
+        "effort": "low"
+      },
+      "successes": 3,
+      "first_attempt_successes": 3,
+      "latency_sec": [
+        7.646843,
+        6.021728,
+        6.03346
+      ],
+      "mean_sec": 6.567344,
+      "p50_sec": 6.03346,
+      "p95_sec": 7.485505,
+      "max_sec": 7.646843
+    },
+    {
+      "candidate": {
+        "provider": "claude",
+        "model": "opus",
+        "canonical_model": "claude-opus-4-8",
+        "effort": "high"
+      },
+      "successes": 3,
+      "first_attempt_successes": 3,
+      "latency_sec": [
+        15.622558,
+        11.329162,
+        30.83915
+      ],
+      "mean_sec": 19.263623,
+      "p50_sec": 15.622558,
+      "p95_sec": 29.317491,
+      "max_sec": 30.83915
+    },
+    {
+      "candidate": {
+        "provider": "claude",
+        "model": "sonnet",
+        "canonical_model": "claude-sonnet-5",
+        "effort": "low"
+      },
+      "successes": 3,
+      "first_attempt_successes": 3,
+      "latency_sec": [
+        11.836432,
+        6.262517,
+        4.732449
+      ],
+      "mean_sec": 7.610466,
+      "p50_sec": 6.262517,
+      "p95_sec": 11.279041,
+      "max_sec": 11.836432
+    },
+    {
+      "candidate": {
+        "provider": "claude",
+        "model": "haiku",
+        "canonical_model": "claude-haiku-4-5",
+        "effort": "low"
+      },
+      "successes": 3,
+      "first_attempt_successes": 3,
+      "latency_sec": [
+        171.647789,
+        32.158413,
+        91.076768
+      ],
+      "mean_sec": 98.294323,
+      "p50_sec": 91.076768,
+      "p95_sec": 163.590687,
+      "max_sec": 171.647789
+    }
+  ],
+  "caveats": [
+    "n=3 is a diagnostic latency sample and is not used to declare a speed winner",
+    "Claude Code telemetry can include auxiliary canonical models in addition to the requested alias, so these are CLI-system rather than pure API-model measurements"
+  ]
+}

@@ -1,0 +1,3036 @@
+{
+  "bootstrap": {
+    "accuracy_95ci": [
+      0.510645,
+      0.651583
+    ],
+    "macro_f1_95ci": [
+      0.495983,
+      0.633662
+    ],
+    "n_boot": 2000,
+    "n_clusters": 8,
+    "unit": "speaker"
+  },
+  "candidate": {
+    "effort": "low",
+    "model": "gpt-5.6-luna",
+    "provider": "codex"
+  },
+  "latency_per_fold_request": {
+    "max_sec": 43.713015,
+    "mean_sec": 37.226399,
+    "n": 8,
+    "p50_sec": 39.362662,
+    "p95_sec": 43.470411
+  },
+  "latency_per_item_effective": {
+    "max_sec": 0.708697,
+    "mean_sec": 0.611522,
+    "n": 487,
+    "p50_sec": 0.614569,
+    "p95_sec": 0.708697
+  },
+  "metrics": {
+    "accuracy": 0.577002,
+    "balanced_accuracy": 0.572556,
+    "confusion_matrix": {
+      "labels": [
+        "angry",
+        "happy",
+        "neutral",
+        "sad"
+      ],
+      "rows_gold_cols_pred": [
+        [
+          65,
+          27,
+          1,
+          13
+        ],
+        [
+          53,
+          64,
+          10,
+          2
+        ],
+        [
+          27,
+          19,
+          43,
+          30
+        ],
+        [
+          5,
+          7,
+          12,
+          109
+        ]
+      ]
+    },
+    "invalid_count": 0,
+    "invalid_rate": 0.0,
+    "macro_f1": 0.563146,
+    "n": 487,
+    "per_class": {
+      "angry": {
+        "f1": 0.507812,
+        "precision": 0.433333,
+        "recall": 0.613208,
+        "support": 106
+      },
+      "happy": {
+        "f1": 0.520325,
+        "precision": 0.547009,
+        "recall": 0.496124,
+        "support": 129
+      },
+      "neutral": {
+        "f1": 0.464865,
+        "precision": 0.651515,
+        "recall": 0.361345,
+        "support": 119
+      },
+      "sad": {
+        "f1": 0.759582,
+        "precision": 0.707792,
+        "recall": 0.819549,
+        "support": 133
+      }
+    },
+    "weighted_f1": 0.569391
+  },
+  "n_folds": 8,
+  "predictions": [
+    {
+      "gold": "neutral",
+      "id": "hk_05c7507a8dca",
+      "pred": "angry",
+      "speaker": "F5"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_090078c13f13",
+      "pred": "neutral",
+      "speaker": "F5"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_11e7be36aca1",
+      "pred": "neutral",
+      "speaker": "F5"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_135a71905521",
+      "pred": "happy",
+      "speaker": "F5"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_1932477b8774",
+      "pred": "sad",
+      "speaker": "F5"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_1c3ded6f8aea",
+      "pred": "happy",
+      "speaker": "F5"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_2115cde6f7ab",
+      "pred": "sad",
+      "speaker": "F5"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_23fb4101ccc8",
+      "pred": "sad",
+      "speaker": "F5"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_2a6fef37ad92",
+      "pred": "sad",
+      "speaker": "F5"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_2c36f2c51cf7",
+      "pred": "happy",
+      "speaker": "F5"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_2f3596bfb8bd",
+      "pred": "angry",
+      "speaker": "F5"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_311557c8e603",
+      "pred": "happy",
+      "speaker": "F5"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_3396a90fe3c1",
+      "pred": "happy",
+      "speaker": "F5"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_3838e8afb601",
+      "pred": "happy",
+      "speaker": "F5"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_38b8e3ec24bb",
+      "pred": "sad",
+      "speaker": "F5"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_38f135119141",
+      "pred": "angry",
+      "speaker": "F5"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_3926b9d41523",
+      "pred": "sad",
+      "speaker": "F5"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_3affeb178c62",
+      "pred": "angry",
+      "speaker": "F5"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_53c57c73f07a",
+      "pred": "angry",
+      "speaker": "F5"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_595540e3087f",
+      "pred": "sad",
+      "speaker": "F5"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_5ec083a6595c",
+      "pred": "sad",
+      "speaker": "F5"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_69caea652fb1",
+      "pred": "angry",
+      "speaker": "F5"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_69f4132497f7",
+      "pred": "sad",
+      "speaker": "F5"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_6e6764ed03fd",
+      "pred": "angry",
+      "speaker": "F5"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_87a0389a34c7",
+      "pred": "happy",
+      "speaker": "F5"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_89c53d1e9e5b",
+      "pred": "angry",
+      "speaker": "F5"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_95304b3986b2",
+      "pred": "angry",
+      "speaker": "F5"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_a216734df22a",
+      "pred": "angry",
+      "speaker": "F5"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_a95224e9ebdc",
+      "pred": "happy",
+      "speaker": "F5"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_aaf46608f886",
+      "pred": "happy",
+      "speaker": "F5"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_aee02ecd9421",
+      "pred": "sad",
+      "speaker": "F5"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_b032fb36c3a5",
+      "pred": "angry",
+      "speaker": "F5"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_b877f639c702",
+      "pred": "happy",
+      "speaker": "F5"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_b98f357a6a6b",
+      "pred": "happy",
+      "speaker": "F5"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_c8043001b523",
+      "pred": "happy",
+      "speaker": "F5"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_cb47a85caec9",
+      "pred": "angry",
+      "speaker": "F5"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_ce7ba7c9c733",
+      "pred": "neutral",
+      "speaker": "F5"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_cece76edd159",
+      "pred": "sad",
+      "speaker": "F5"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_d382f0a991c0",
+      "pred": "angry",
+      "speaker": "F5"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_d86eb88c07d2",
+      "pred": "happy",
+      "speaker": "F5"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_d8dcd0aa00e2",
+      "pred": "happy",
+      "speaker": "F5"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_df49199abe48",
+      "pred": "happy",
+      "speaker": "F5"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_e280729eba55",
+      "pred": "happy",
+      "speaker": "F5"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_e9c53fb15e06",
+      "pred": "sad",
+      "speaker": "F5"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_ed61f2043e98",
+      "pred": "happy",
+      "speaker": "F5"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_f2dbff1528e2",
+      "pred": "angry",
+      "speaker": "F5"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_fdc0f448e630",
+      "pred": "happy",
+      "speaker": "F5"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_0baf3cc1a055",
+      "pred": "neutral",
+      "speaker": "F6"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_0d861eaa19f0",
+      "pred": "happy",
+      "speaker": "F6"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_131c2dee8557",
+      "pred": "angry",
+      "speaker": "F6"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_153f2a81757d",
+      "pred": "angry",
+      "speaker": "F6"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_17f8411712cf",
+      "pred": "angry",
+      "speaker": "F6"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_1d1229221031",
+      "pred": "neutral",
+      "speaker": "F6"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_1ea857c2e0cb",
+      "pred": "sad",
+      "speaker": "F6"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_20d34d5818e6",
+      "pred": "neutral",
+      "speaker": "F6"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_2c4f6a35f21c",
+      "pred": "sad",
+      "speaker": "F6"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_2f5e14c8c304",
+      "pred": "angry",
+      "speaker": "F6"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_3099780b272d",
+      "pred": "sad",
+      "speaker": "F6"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_36a0e4fe723f",
+      "pred": "angry",
+      "speaker": "F6"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_3ba6f83ce857",
+      "pred": "happy",
+      "speaker": "F6"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_3e21e3b5e0ee",
+      "pred": "happy",
+      "speaker": "F6"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_460db6ec7290",
+      "pred": "sad",
+      "speaker": "F6"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_49d6dfe574ea",
+      "pred": "angry",
+      "speaker": "F6"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_4e37b821b86f",
+      "pred": "angry",
+      "speaker": "F6"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_502d16332488",
+      "pred": "angry",
+      "speaker": "F6"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_52457bc09acc",
+      "pred": "angry",
+      "speaker": "F6"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_52de76fa8d11",
+      "pred": "sad",
+      "speaker": "F6"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_542c087538ea",
+      "pred": "sad",
+      "speaker": "F6"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_58a2c6b73435",
+      "pred": "happy",
+      "speaker": "F6"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_59511249d9a8",
+      "pred": "sad",
+      "speaker": "F6"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_5cdce9209f59",
+      "pred": "sad",
+      "speaker": "F6"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_5e58252f8ac4",
+      "pred": "happy",
+      "speaker": "F6"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_628f612aae67",
+      "pred": "angry",
+      "speaker": "F6"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_6731b4f8ee66",
+      "pred": "happy",
+      "speaker": "F6"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_6f9e02aadf8b",
+      "pred": "angry",
+      "speaker": "F6"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_75af4e84660c",
+      "pred": "angry",
+      "speaker": "F6"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_7b2ab4bc263e",
+      "pred": "sad",
+      "speaker": "F6"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_7b6564f872cc",
+      "pred": "sad",
+      "speaker": "F6"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_7dbe4793b702",
+      "pred": "happy",
+      "speaker": "F6"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_916fddef2007",
+      "pred": "angry",
+      "speaker": "F6"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_935a9806f329",
+      "pred": "sad",
+      "speaker": "F6"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_94424a6e4c7f",
+      "pred": "angry",
+      "speaker": "F6"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_977ffc642741",
+      "pred": "sad",
+      "speaker": "F6"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_986e88430f61",
+      "pred": "happy",
+      "speaker": "F6"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_9c3097647cdc",
+      "pred": "sad",
+      "speaker": "F6"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_a4ad6a106f5f",
+      "pred": "angry",
+      "speaker": "F6"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_a603f9c6065f",
+      "pred": "angry",
+      "speaker": "F6"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_ad06164760a1",
+      "pred": "sad",
+      "speaker": "F6"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_b23def4015e0",
+      "pred": "happy",
+      "speaker": "F6"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_b4d9da6a795b",
+      "pred": "sad",
+      "speaker": "F6"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_b6d2122d2689",
+      "pred": "sad",
+      "speaker": "F6"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_bbcd51a40796",
+      "pred": "neutral",
+      "speaker": "F6"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_bbf446a03bff",
+      "pred": "angry",
+      "speaker": "F6"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_be9273dcb42c",
+      "pred": "neutral",
+      "speaker": "F6"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_bfd569775794",
+      "pred": "sad",
+      "speaker": "F6"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_bfdafa40a4f4",
+      "pred": "angry",
+      "speaker": "F6"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_c4a2d5643e90",
+      "pred": "happy",
+      "speaker": "F6"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_c82f9dabe391",
+      "pred": "sad",
+      "speaker": "F6"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_cd44f154813e",
+      "pred": "neutral",
+      "speaker": "F6"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_d195e5ba1117",
+      "pred": "angry",
+      "speaker": "F6"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_d4439f4bf11a",
+      "pred": "sad",
+      "speaker": "F6"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_d4dde39d8213",
+      "pred": "sad",
+      "speaker": "F6"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_d536b95e8785",
+      "pred": "happy",
+      "speaker": "F6"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_db66468011e7",
+      "pred": "neutral",
+      "speaker": "F6"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_dd44d30d8c62",
+      "pred": "angry",
+      "speaker": "F6"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_e2b2251712a8",
+      "pred": "sad",
+      "speaker": "F6"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_f021043b3f48",
+      "pred": "angry",
+      "speaker": "F6"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_f3adbf7dfac6",
+      "pred": "happy",
+      "speaker": "F6"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_f50c3b559e2f",
+      "pred": "sad",
+      "speaker": "F6"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_f579a978c650",
+      "pred": "sad",
+      "speaker": "F6"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_f6a21cd66bcd",
+      "pred": "sad",
+      "speaker": "F6"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_fb55be86122c",
+      "pred": "sad",
+      "speaker": "F6"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_fb7c84afc434",
+      "pred": "angry",
+      "speaker": "F6"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_fee9336e8c2a",
+      "pred": "angry",
+      "speaker": "F6"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_0b63d89c73d3",
+      "pred": "happy",
+      "speaker": "F7"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_0de1b135f468",
+      "pred": "happy",
+      "speaker": "F7"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_119e2543d821",
+      "pred": "happy",
+      "speaker": "F7"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_17263044a16c",
+      "pred": "angry",
+      "speaker": "F7"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_17c766e4b55d",
+      "pred": "angry",
+      "speaker": "F7"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_1debdc76b773",
+      "pred": "sad",
+      "speaker": "F7"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_2066bb37edba",
+      "pred": "sad",
+      "speaker": "F7"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_282466f13816",
+      "pred": "happy",
+      "speaker": "F7"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_2e86a775f27a",
+      "pred": "angry",
+      "speaker": "F7"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_31b549818c2b",
+      "pred": "sad",
+      "speaker": "F7"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_378512c02570",
+      "pred": "angry",
+      "speaker": "F7"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_390a337695ac",
+      "pred": "happy",
+      "speaker": "F7"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_42486e051139",
+      "pred": "happy",
+      "speaker": "F7"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_43c6cbd60853",
+      "pred": "happy",
+      "speaker": "F7"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_4f60b0a8ea86",
+      "pred": "sad",
+      "speaker": "F7"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_50c446a07c3d",
+      "pred": "happy",
+      "speaker": "F7"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_52ecbd429fa1",
+      "pred": "happy",
+      "speaker": "F7"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_556b320543b7",
+      "pred": "happy",
+      "speaker": "F7"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_600d16c38b86",
+      "pred": "angry",
+      "speaker": "F7"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_691adf6388d6",
+      "pred": "angry",
+      "speaker": "F7"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_6a8c53e4bfb3",
+      "pred": "angry",
+      "speaker": "F7"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_6fdc744f3c77",
+      "pred": "neutral",
+      "speaker": "F7"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_728591a769b8",
+      "pred": "sad",
+      "speaker": "F7"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_7e2d28342deb",
+      "pred": "neutral",
+      "speaker": "F7"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_7f4b0c18b93b",
+      "pred": "neutral",
+      "speaker": "F7"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_836166e35249",
+      "pred": "happy",
+      "speaker": "F7"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_83ac6ac1563e",
+      "pred": "neutral",
+      "speaker": "F7"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_848435fbdebb",
+      "pred": "angry",
+      "speaker": "F7"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_90d00406ab77",
+      "pred": "sad",
+      "speaker": "F7"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_9d2331c48b47",
+      "pred": "happy",
+      "speaker": "F7"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_a30964f5cda0",
+      "pred": "angry",
+      "speaker": "F7"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_a4cf49ed7419",
+      "pred": "sad",
+      "speaker": "F7"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_a5a57a14bd7c",
+      "pred": "sad",
+      "speaker": "F7"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_aa9caacca5fc",
+      "pred": "sad",
+      "speaker": "F7"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_aafb2f6c8a9c",
+      "pred": "neutral",
+      "speaker": "F7"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_ab0944530c60",
+      "pred": "sad",
+      "speaker": "F7"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_adf7f0d7c952",
+      "pred": "sad",
+      "speaker": "F7"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_aede5fab5575",
+      "pred": "angry",
+      "speaker": "F7"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_b3a139395fb6",
+      "pred": "happy",
+      "speaker": "F7"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_b3fb51b35b42",
+      "pred": "happy",
+      "speaker": "F7"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_b5766275a3dc",
+      "pred": "sad",
+      "speaker": "F7"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_b7fd95c45d8c",
+      "pred": "angry",
+      "speaker": "F7"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_be5094b36a3f",
+      "pred": "neutral",
+      "speaker": "F7"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_c16b6d8c3600",
+      "pred": "sad",
+      "speaker": "F7"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_c1a6c0780431",
+      "pred": "happy",
+      "speaker": "F7"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_c1b15e6981b8",
+      "pred": "sad",
+      "speaker": "F7"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_c26728f97002",
+      "pred": "sad",
+      "speaker": "F7"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_cac88888f86b",
+      "pred": "happy",
+      "speaker": "F7"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_cc2e68f2d00a",
+      "pred": "angry",
+      "speaker": "F7"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_d7626611a4b7",
+      "pred": "sad",
+      "speaker": "F7"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_e0c04f3f0f89",
+      "pred": "sad",
+      "speaker": "F7"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_e32e6b467318",
+      "pred": "happy",
+      "speaker": "F7"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_e452d8568f7f",
+      "pred": "angry",
+      "speaker": "F7"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_e613524e1e4a",
+      "pred": "angry",
+      "speaker": "F7"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_e9ee3bc6a1ca",
+      "pred": "angry",
+      "speaker": "F7"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_f38a231a716c",
+      "pred": "sad",
+      "speaker": "F7"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_f438bc716b19",
+      "pred": "angry",
+      "speaker": "F7"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_f874092e2a2e",
+      "pred": "neutral",
+      "speaker": "F7"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_fad6b9ea203a",
+      "pred": "sad",
+      "speaker": "F7"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_fc194ee1f225",
+      "pred": "happy",
+      "speaker": "F7"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_fdffc013a6bf",
+      "pred": "angry",
+      "speaker": "F7"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_fe2886d92362",
+      "pred": "neutral",
+      "speaker": "F7"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_00dac8691dce",
+      "pred": "angry",
+      "speaker": "F8"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_074ddc09c139",
+      "pred": "angry",
+      "speaker": "F8"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_07794e5954ea",
+      "pred": "sad",
+      "speaker": "F8"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_0b140ee41566",
+      "pred": "angry",
+      "speaker": "F8"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_0cc99dee6d55",
+      "pred": "sad",
+      "speaker": "F8"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_17a2928ab221",
+      "pred": "angry",
+      "speaker": "F8"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_1b609721e744",
+      "pred": "happy",
+      "speaker": "F8"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_1c0358081173",
+      "pred": "angry",
+      "speaker": "F8"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_1c4c3ce10fce",
+      "pred": "angry",
+      "speaker": "F8"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_1e0c2a8783d6",
+      "pred": "sad",
+      "speaker": "F8"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_2053cec5ee3b",
+      "pred": "happy",
+      "speaker": "F8"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_2329c93010dd",
+      "pred": "happy",
+      "speaker": "F8"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_281cc1fd5096",
+      "pred": "sad",
+      "speaker": "F8"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_2960702839fc",
+      "pred": "sad",
+      "speaker": "F8"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_2aee7a1497ff",
+      "pred": "sad",
+      "speaker": "F8"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_2e67e5ffa5cf",
+      "pred": "happy",
+      "speaker": "F8"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_30925f46d860",
+      "pred": "neutral",
+      "speaker": "F8"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_3c327b761f92",
+      "pred": "sad",
+      "speaker": "F8"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_4a471bf3c205",
+      "pred": "sad",
+      "speaker": "F8"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_4b7d5cf171a2",
+      "pred": "happy",
+      "speaker": "F8"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_56ffca1f698e",
+      "pred": "angry",
+      "speaker": "F8"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_586518293ab4",
+      "pred": "sad",
+      "speaker": "F8"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_5cc478346d60",
+      "pred": "angry",
+      "speaker": "F8"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_6129ecfe9dc0",
+      "pred": "angry",
+      "speaker": "F8"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_64333362038e",
+      "pred": "sad",
+      "speaker": "F8"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_6c425568192f",
+      "pred": "angry",
+      "speaker": "F8"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_6f476c537f95",
+      "pred": "neutral",
+      "speaker": "F8"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_6fc9083556a7",
+      "pred": "angry",
+      "speaker": "F8"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_700881d739da",
+      "pred": "angry",
+      "speaker": "F8"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_732c6f3c63de",
+      "pred": "neutral",
+      "speaker": "F8"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_757ee5a90845",
+      "pred": "angry",
+      "speaker": "F8"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_7c5aef87ff0f",
+      "pred": "angry",
+      "speaker": "F8"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_7e0812713f06",
+      "pred": "angry",
+      "speaker": "F8"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_7eab6588f7fd",
+      "pred": "angry",
+      "speaker": "F8"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_7f6e08266d84",
+      "pred": "angry",
+      "speaker": "F8"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_83d2ebe08873",
+      "pred": "angry",
+      "speaker": "F8"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_87ea6f15d932",
+      "pred": "sad",
+      "speaker": "F8"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_882762c3727c",
+      "pred": "sad",
+      "speaker": "F8"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_88b4fcfc49a3",
+      "pred": "sad",
+      "speaker": "F8"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_89b0c589c28d",
+      "pred": "sad",
+      "speaker": "F8"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_98d83067d184",
+      "pred": "angry",
+      "speaker": "F8"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_9c1f273575bf",
+      "pred": "angry",
+      "speaker": "F8"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_a3f183ca1e14",
+      "pred": "sad",
+      "speaker": "F8"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_aab548b00ec9",
+      "pred": "sad",
+      "speaker": "F8"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_b2aa504981cf",
+      "pred": "angry",
+      "speaker": "F8"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_b420eb5c2226",
+      "pred": "angry",
+      "speaker": "F8"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_b620ea8515b5",
+      "pred": "sad",
+      "speaker": "F8"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_b8cb50374303",
+      "pred": "angry",
+      "speaker": "F8"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_b9b28c775206",
+      "pred": "happy",
+      "speaker": "F8"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_be35e84ceb30",
+      "pred": "angry",
+      "speaker": "F8"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_c7850b0aeda5",
+      "pred": "sad",
+      "speaker": "F8"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_cf5a44e47cc9",
+      "pred": "sad",
+      "speaker": "F8"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_d031b48117b9",
+      "pred": "angry",
+      "speaker": "F8"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_d38b6c9aaf7c",
+      "pred": "sad",
+      "speaker": "F8"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_d5ac38ee78f1",
+      "pred": "neutral",
+      "speaker": "F8"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_dc385c21ea3b",
+      "pred": "sad",
+      "speaker": "F8"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_dfdbed54c9e1",
+      "pred": "angry",
+      "speaker": "F8"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_e02ffa824f28",
+      "pred": "angry",
+      "speaker": "F8"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_e09049146898",
+      "pred": "angry",
+      "speaker": "F8"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_e35a291fbfca",
+      "pred": "happy",
+      "speaker": "F8"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_ea7d5005d6c6",
+      "pred": "happy",
+      "speaker": "F8"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_eb6a2764c291",
+      "pred": "angry",
+      "speaker": "F8"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_ebd7656ec6f5",
+      "pred": "sad",
+      "speaker": "F8"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_ecfeff125893",
+      "pred": "angry",
+      "speaker": "F8"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_f2237b127fa6",
+      "pred": "neutral",
+      "speaker": "F8"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_f54f2e19f574",
+      "pred": "angry",
+      "speaker": "F8"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_fb8a5694196d",
+      "pred": "neutral",
+      "speaker": "F8"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_fda2d33bac2e",
+      "pred": "angry",
+      "speaker": "F8"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_fda43eba13e0",
+      "pred": "happy",
+      "speaker": "F8"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_ff14044cc2d3",
+      "pred": "happy",
+      "speaker": "F8"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_069d4c8ba622",
+      "pred": "angry",
+      "speaker": "M1"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_0781486af697",
+      "pred": "happy",
+      "speaker": "M1"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_0b502e0b22fa",
+      "pred": "angry",
+      "speaker": "M1"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_0b83e5183bf5",
+      "pred": "neutral",
+      "speaker": "M1"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_14058fd89854",
+      "pred": "sad",
+      "speaker": "M1"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_172c958f35a3",
+      "pred": "happy",
+      "speaker": "M1"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_1f5c0c1ab5b6",
+      "pred": "sad",
+      "speaker": "M1"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_24102ccc4bfc",
+      "pred": "happy",
+      "speaker": "M1"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_304ed71d7a83",
+      "pred": "sad",
+      "speaker": "M1"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_309156652a37",
+      "pred": "sad",
+      "speaker": "M1"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_4120c1198652",
+      "pred": "happy",
+      "speaker": "M1"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_4362a9d25940",
+      "pred": "angry",
+      "speaker": "M1"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_44fde051b784",
+      "pred": "happy",
+      "speaker": "M1"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_47ef10b4e618",
+      "pred": "sad",
+      "speaker": "M1"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_488477a5c1dd",
+      "pred": "neutral",
+      "speaker": "M1"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_492340b4f6cc",
+      "pred": "happy",
+      "speaker": "M1"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_4e4c6518fd4b",
+      "pred": "happy",
+      "speaker": "M1"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_54fc3c297ece",
+      "pred": "angry",
+      "speaker": "M1"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_552e84bf685e",
+      "pred": "angry",
+      "speaker": "M1"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_5659bc42501e",
+      "pred": "sad",
+      "speaker": "M1"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_62949f8d511d",
+      "pred": "sad",
+      "speaker": "M1"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_65c68b67163e",
+      "pred": "angry",
+      "speaker": "M1"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_6ea4b4deda12",
+      "pred": "neutral",
+      "speaker": "M1"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_70c1cdd17385",
+      "pred": "angry",
+      "speaker": "M1"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_70dfcb514682",
+      "pred": "neutral",
+      "speaker": "M1"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_7690c9cd5260",
+      "pred": "happy",
+      "speaker": "M1"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_77ce309156ed",
+      "pred": "happy",
+      "speaker": "M1"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_77f462f44fcc",
+      "pred": "neutral",
+      "speaker": "M1"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_79a8871ee81a",
+      "pred": "angry",
+      "speaker": "M1"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_7a8ca8e21619",
+      "pred": "neutral",
+      "speaker": "M1"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_7ba0b5e1c3e3",
+      "pred": "sad",
+      "speaker": "M1"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_7d203341966b",
+      "pred": "sad",
+      "speaker": "M1"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_827dbed89e0f",
+      "pred": "happy",
+      "speaker": "M1"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_89e565280088",
+      "pred": "sad",
+      "speaker": "M1"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_8bd96caf19fe",
+      "pred": "neutral",
+      "speaker": "M1"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_8c94796ec405",
+      "pred": "angry",
+      "speaker": "M1"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_920710ec9cbd",
+      "pred": "happy",
+      "speaker": "M1"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_afc5a1deec59",
+      "pred": "sad",
+      "speaker": "M1"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_b2e59d9c73db",
+      "pred": "happy",
+      "speaker": "M1"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_bb2424774741",
+      "pred": "sad",
+      "speaker": "M1"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_bccea3948c7f",
+      "pred": "happy",
+      "speaker": "M1"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_bf6c738ee2b4",
+      "pred": "neutral",
+      "speaker": "M1"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_bf77015d6ecd",
+      "pred": "neutral",
+      "speaker": "M1"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_bfc299aa8f6e",
+      "pred": "neutral",
+      "speaker": "M1"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_cba906a2831a",
+      "pred": "sad",
+      "speaker": "M1"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_cc3b41a9bb5a",
+      "pred": "sad",
+      "speaker": "M1"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_d1ad3b2e6d18",
+      "pred": "neutral",
+      "speaker": "M1"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_d8c5a9543a94",
+      "pred": "happy",
+      "speaker": "M1"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_da1d5fcecc77",
+      "pred": "neutral",
+      "speaker": "M1"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_de44e1f06de4",
+      "pred": "angry",
+      "speaker": "M1"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_de686c46a22c",
+      "pred": "angry",
+      "speaker": "M1"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_e1080ff883a8",
+      "pred": "sad",
+      "speaker": "M1"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_eb426355a0dd",
+      "pred": "angry",
+      "speaker": "M1"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_f71ac2525895",
+      "pred": "sad",
+      "speaker": "M1"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_fb6bb20c1538",
+      "pred": "neutral",
+      "speaker": "M1"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_fd0b9927be6e",
+      "pred": "angry",
+      "speaker": "M1"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_0036af836674",
+      "pred": "neutral",
+      "speaker": "M2"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_08b985abd039",
+      "pred": "angry",
+      "speaker": "M2"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_0b2e194644f6",
+      "pred": "happy",
+      "speaker": "M2"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_1bf9ec6a461d",
+      "pred": "sad",
+      "speaker": "M2"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_269764b780aa",
+      "pred": "happy",
+      "speaker": "M2"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_3c781dc91248",
+      "pred": "happy",
+      "speaker": "M2"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_49c33b511efc",
+      "pred": "sad",
+      "speaker": "M2"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_4de67112e2c4",
+      "pred": "happy",
+      "speaker": "M2"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_51e0bb46fcd0",
+      "pred": "neutral",
+      "speaker": "M2"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_527b1f86f468",
+      "pred": "angry",
+      "speaker": "M2"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_53363e2ea576",
+      "pred": "sad",
+      "speaker": "M2"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_5362bc161c55",
+      "pred": "sad",
+      "speaker": "M2"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_553ae49df6d8",
+      "pred": "angry",
+      "speaker": "M2"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_69ba2a5b2eae",
+      "pred": "angry",
+      "speaker": "M2"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_6b7bee36e7a7",
+      "pred": "sad",
+      "speaker": "M2"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_6d9dccc62ec3",
+      "pred": "angry",
+      "speaker": "M2"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_6df757a19045",
+      "pred": "neutral",
+      "speaker": "M2"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_6e01310a0be1",
+      "pred": "neutral",
+      "speaker": "M2"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_71a41c280818",
+      "pred": "happy",
+      "speaker": "M2"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_75ba580177f0",
+      "pred": "neutral",
+      "speaker": "M2"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_75e34a5fcd3b",
+      "pred": "neutral",
+      "speaker": "M2"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_78ee4739c8e5",
+      "pred": "angry",
+      "speaker": "M2"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_7aa922b9c50d",
+      "pred": "neutral",
+      "speaker": "M2"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_8c51cfcd1766",
+      "pred": "sad",
+      "speaker": "M2"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_991a8c08b932",
+      "pred": "angry",
+      "speaker": "M2"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_9ef27e5328fd",
+      "pred": "happy",
+      "speaker": "M2"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_a3ab5b0c32de",
+      "pred": "sad",
+      "speaker": "M2"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_a4871a0221dc",
+      "pred": "sad",
+      "speaker": "M2"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_a6c698a12f83",
+      "pred": "angry",
+      "speaker": "M2"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_ae81d4097a49",
+      "pred": "sad",
+      "speaker": "M2"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_af191681ebaa",
+      "pred": "angry",
+      "speaker": "M2"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_af8b92910e48",
+      "pred": "angry",
+      "speaker": "M2"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_b1736ad864ba",
+      "pred": "happy",
+      "speaker": "M2"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_b641416abeff",
+      "pred": "sad",
+      "speaker": "M2"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_b7ead2d9da97",
+      "pred": "happy",
+      "speaker": "M2"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_bd1b6cc0b3e3",
+      "pred": "angry",
+      "speaker": "M2"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_c284e7306ba1",
+      "pred": "angry",
+      "speaker": "M2"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_c74a60008d75",
+      "pred": "angry",
+      "speaker": "M2"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_cb51d6478b4c",
+      "pred": "angry",
+      "speaker": "M2"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_cd79a092c6fd",
+      "pred": "happy",
+      "speaker": "M2"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_cdf009009af5",
+      "pred": "sad",
+      "speaker": "M2"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_ce85417dafe1",
+      "pred": "angry",
+      "speaker": "M2"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_d11726e0ff80",
+      "pred": "angry",
+      "speaker": "M2"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_d165146cdd8c",
+      "pred": "angry",
+      "speaker": "M2"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_d2e87c3ed14f",
+      "pred": "neutral",
+      "speaker": "M2"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_d4b3e403ca36",
+      "pred": "neutral",
+      "speaker": "M2"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_d9e8b2f2f3fb",
+      "pred": "neutral",
+      "speaker": "M2"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_dc2187a16b5b",
+      "pred": "sad",
+      "speaker": "M2"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_dce1545d1322",
+      "pred": "angry",
+      "speaker": "M2"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_e253bd71c3be",
+      "pred": "sad",
+      "speaker": "M2"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_e5a4a08b90e2",
+      "pred": "sad",
+      "speaker": "M2"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_eb37b5e78087",
+      "pred": "sad",
+      "speaker": "M2"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_eb9c5d8d8025",
+      "pred": "happy",
+      "speaker": "M2"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_f0cb0585951a",
+      "pred": "happy",
+      "speaker": "M2"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_f0f3881d8208",
+      "pred": "happy",
+      "speaker": "M2"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_f2eb9bcb9d5e",
+      "pred": "sad",
+      "speaker": "M2"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_f5479c11f6f2",
+      "pred": "sad",
+      "speaker": "M2"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_f920d5732ada",
+      "pred": "sad",
+      "speaker": "M2"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_fcc1e1af7816",
+      "pred": "sad",
+      "speaker": "M2"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_00e8ace54f8c",
+      "pred": "sad",
+      "speaker": "M3"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_0328817e510f",
+      "pred": "neutral",
+      "speaker": "M3"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_0588d73ce086",
+      "pred": "angry",
+      "speaker": "M3"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_08313fdeae6e",
+      "pred": "happy",
+      "speaker": "M3"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_0e6444b31772",
+      "pred": "sad",
+      "speaker": "M3"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_10cc47c51094",
+      "pred": "neutral",
+      "speaker": "M3"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_11b55a280ed0",
+      "pred": "angry",
+      "speaker": "M3"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_130b6a95385d",
+      "pred": "happy",
+      "speaker": "M3"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_181ab7f4866c",
+      "pred": "happy",
+      "speaker": "M3"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_1899ab90e5c7",
+      "pred": "happy",
+      "speaker": "M3"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_1a16741d8586",
+      "pred": "sad",
+      "speaker": "M3"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_1ad27c7db3e0",
+      "pred": "angry",
+      "speaker": "M3"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_1fdf548e0b15",
+      "pred": "sad",
+      "speaker": "M3"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_240bd24ecad5",
+      "pred": "sad",
+      "speaker": "M3"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_251fdfca8f5d",
+      "pred": "neutral",
+      "speaker": "M3"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_2c85afa30153",
+      "pred": "sad",
+      "speaker": "M3"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_2f19569fa4bb",
+      "pred": "happy",
+      "speaker": "M3"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_3260c3387d5d",
+      "pred": "sad",
+      "speaker": "M3"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_34651135e0c9",
+      "pred": "happy",
+      "speaker": "M3"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_401739228c97",
+      "pred": "happy",
+      "speaker": "M3"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_412f0ba882e3",
+      "pred": "angry",
+      "speaker": "M3"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_41ad5c6199fb",
+      "pred": "sad",
+      "speaker": "M3"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_46a137cc3db4",
+      "pred": "angry",
+      "speaker": "M3"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_46f86b53e7be",
+      "pred": "angry",
+      "speaker": "M3"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_5485e480762c",
+      "pred": "angry",
+      "speaker": "M3"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_5760491b945c",
+      "pred": "sad",
+      "speaker": "M3"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_5c551911b150",
+      "pred": "sad",
+      "speaker": "M3"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_5d42fa0ff8fe",
+      "pred": "sad",
+      "speaker": "M3"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_62175f724ca3",
+      "pred": "angry",
+      "speaker": "M3"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_6e9b99cf5aad",
+      "pred": "sad",
+      "speaker": "M3"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_75140a1a46cf",
+      "pred": "angry",
+      "speaker": "M3"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_832580b0a2cb",
+      "pred": "happy",
+      "speaker": "M3"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_8a89562ba364",
+      "pred": "sad",
+      "speaker": "M3"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_8dd38ea97ee1",
+      "pred": "happy",
+      "speaker": "M3"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_9025a6cf890f",
+      "pred": "angry",
+      "speaker": "M3"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_921bef1df332",
+      "pred": "sad",
+      "speaker": "M3"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_9a91ed120815",
+      "pred": "sad",
+      "speaker": "M3"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_9dc361758116",
+      "pred": "neutral",
+      "speaker": "M3"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_a22c597db4af",
+      "pred": "happy",
+      "speaker": "M3"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_a7cbd8aaa768",
+      "pred": "happy",
+      "speaker": "M3"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_aa2c461b8a02",
+      "pred": "neutral",
+      "speaker": "M3"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_b503ed8436ff",
+      "pred": "happy",
+      "speaker": "M3"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_bae11e12c41a",
+      "pred": "happy",
+      "speaker": "M3"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_be719fa3d523",
+      "pred": "angry",
+      "speaker": "M3"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_c1c41bc30941",
+      "pred": "sad",
+      "speaker": "M3"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_c4dfaf4da411",
+      "pred": "angry",
+      "speaker": "M3"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_c68367c92f58",
+      "pred": "sad",
+      "speaker": "M3"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_cb72f5af0a95",
+      "pred": "angry",
+      "speaker": "M3"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_cbb976177d0e",
+      "pred": "sad",
+      "speaker": "M3"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_cc566dcc7c20",
+      "pred": "happy",
+      "speaker": "M3"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_d27b10e2054e",
+      "pred": "angry",
+      "speaker": "M3"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_d95ded278577",
+      "pred": "neutral",
+      "speaker": "M3"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_da709d92ae6c",
+      "pred": "happy",
+      "speaker": "M3"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_db3594ccce27",
+      "pred": "neutral",
+      "speaker": "M3"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_decf8315dd04",
+      "pred": "happy",
+      "speaker": "M3"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_e40f39d87dbd",
+      "pred": "neutral",
+      "speaker": "M3"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_eaaadb74686d",
+      "pred": "angry",
+      "speaker": "M3"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_f1014ed71d95",
+      "pred": "neutral",
+      "speaker": "M3"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_f4aa37c0bffc",
+      "pred": "happy",
+      "speaker": "M3"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_fb8899fffa4c",
+      "pred": "happy",
+      "speaker": "M3"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_00ba9f68e868",
+      "pred": "sad",
+      "speaker": "M4"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_032f46c8573f",
+      "pred": "happy",
+      "speaker": "M4"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_0891a2a04622",
+      "pred": "sad",
+      "speaker": "M4"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_0bf14900611f",
+      "pred": "angry",
+      "speaker": "M4"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_0c6f04dc641d",
+      "pred": "happy",
+      "speaker": "M4"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_0e82efd46d80",
+      "pred": "sad",
+      "speaker": "M4"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_119121edc887",
+      "pred": "angry",
+      "speaker": "M4"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_12bad70477e5",
+      "pred": "happy",
+      "speaker": "M4"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_132253bae3e6",
+      "pred": "sad",
+      "speaker": "M4"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_13f844b2d237",
+      "pred": "sad",
+      "speaker": "M4"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_157c021eab3f",
+      "pred": "sad",
+      "speaker": "M4"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_15dbc4b6646d",
+      "pred": "happy",
+      "speaker": "M4"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_15ff0b98c1f8",
+      "pred": "sad",
+      "speaker": "M4"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_17dd58d26c5f",
+      "pred": "sad",
+      "speaker": "M4"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_1e2492c897e5",
+      "pred": "happy",
+      "speaker": "M4"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_1f0878d07874",
+      "pred": "sad",
+      "speaker": "M4"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_29ab91d4e4e7",
+      "pred": "sad",
+      "speaker": "M4"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_34a3f8e7c8e4",
+      "pred": "angry",
+      "speaker": "M4"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_397a1814cfda",
+      "pred": "sad",
+      "speaker": "M4"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_3aa1d0be5e90",
+      "pred": "happy",
+      "speaker": "M4"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_3fd56229e926",
+      "pred": "angry",
+      "speaker": "M4"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_4190d1e1df41",
+      "pred": "sad",
+      "speaker": "M4"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_4770b5b971ac",
+      "pred": "happy",
+      "speaker": "M4"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_4f7e941d522e",
+      "pred": "angry",
+      "speaker": "M4"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_507bbc34238d",
+      "pred": "sad",
+      "speaker": "M4"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_50ab9ad926a6",
+      "pred": "happy",
+      "speaker": "M4"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_56a40e5fece7",
+      "pred": "neutral",
+      "speaker": "M4"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_571aec763e93",
+      "pred": "neutral",
+      "speaker": "M4"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_5abbf5f51255",
+      "pred": "angry",
+      "speaker": "M4"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_5bb519a11dba",
+      "pred": "angry",
+      "speaker": "M4"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_66cf737ef4c1",
+      "pred": "sad",
+      "speaker": "M4"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_68b0abc28c43",
+      "pred": "angry",
+      "speaker": "M4"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_74c36e9e9183",
+      "pred": "angry",
+      "speaker": "M4"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_74ccb3ca9a6a",
+      "pred": "happy",
+      "speaker": "M4"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_7c589ef19977",
+      "pred": "neutral",
+      "speaker": "M4"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_8fe11216f4d1",
+      "pred": "sad",
+      "speaker": "M4"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_92b373062e38",
+      "pred": "neutral",
+      "speaker": "M4"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_a248b7fee9a5",
+      "pred": "happy",
+      "speaker": "M4"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_a71a73581762",
+      "pred": "neutral",
+      "speaker": "M4"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_a88ad507fecd",
+      "pred": "happy",
+      "speaker": "M4"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_b42981e3acd4",
+      "pred": "angry",
+      "speaker": "M4"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_b917253d221e",
+      "pred": "angry",
+      "speaker": "M4"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_be8e0dd66875",
+      "pred": "sad",
+      "speaker": "M4"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_c041622dfc3e",
+      "pred": "angry",
+      "speaker": "M4"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_c0509e978064",
+      "pred": "angry",
+      "speaker": "M4"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_c2245d4df4c3",
+      "pred": "sad",
+      "speaker": "M4"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_c6fe913801d3",
+      "pred": "neutral",
+      "speaker": "M4"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_c7f4a40f105c",
+      "pred": "angry",
+      "speaker": "M4"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_c86430c78465",
+      "pred": "happy",
+      "speaker": "M4"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_c8d25cc5c882",
+      "pred": "sad",
+      "speaker": "M4"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_cabb7022f431",
+      "pred": "happy",
+      "speaker": "M4"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_cb553032458d",
+      "pred": "happy",
+      "speaker": "M4"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_cd50459f77c4",
+      "pred": "sad",
+      "speaker": "M4"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_d1fe891b7bcc",
+      "pred": "neutral",
+      "speaker": "M4"
+    },
+    {
+      "gold": "neutral",
+      "id": "hk_d55feab9189d",
+      "pred": "sad",
+      "speaker": "M4"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_d87dc7f17b42",
+      "pred": "neutral",
+      "speaker": "M4"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_dc6a7b44dc9e",
+      "pred": "angry",
+      "speaker": "M4"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_dcfe1d7ae7d8",
+      "pred": "happy",
+      "speaker": "M4"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_df19c5aefc94",
+      "pred": "angry",
+      "speaker": "M4"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_e13399d8f23d",
+      "pred": "neutral",
+      "speaker": "M4"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_e41e34f683cf",
+      "pred": "angry",
+      "speaker": "M4"
+    },
+    {
+      "gold": "angry",
+      "id": "hk_ea0f3b5f8555",
+      "pred": "angry",
+      "speaker": "M4"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_f16c540dd622",
+      "pred": "sad",
+      "speaker": "M4"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_f7c02194eabf",
+      "pred": "sad",
+      "speaker": "M4"
+    },
+    {
+      "gold": "sad",
+      "id": "hk_fba042c9d53f",
+      "pred": "sad",
+      "speaker": "M4"
+    },
+    {
+      "gold": "happy",
+      "id": "hk_feb388e8811e",
+      "pred": "neutral",
+      "speaker": "M4"
+    }
+  ],
+  "usage": {
+    "cached_input_tokens": 12032,
+    "canonical_models": [],
+    "input_tokens": 270504,
+    "output_tokens": 13907,
+    "reasoning_output_tokens": 5970,
+    "reported_cost_usd": 0.0
+  }
+}
