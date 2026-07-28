@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import argparse
+import csv
 import hashlib
 import json
 import os
@@ -18,8 +19,10 @@ ROOT = Path(__file__).resolve().parent
 ORIGINAL_DIR = Path(os.environ.get('KMANNER_ORIGINAL_DIR', ROOT / 'data' / 'original'))
 EXPANDED_DIR = Path(os.environ.get('KMANNER_EXPANDED_DIR', ROOT / 'data' / 'expanded'))
 RESULT_DIR = Path(os.environ.get('KMANNER_RESULT_DIR', ROOT / 'runtime_results'))
-CHECKPOINT_DIR = RESULT_DIR / 'checkpoints'
-LOG_DIR = RESULT_DIR / 'logs'
+DATASET_CSV = Path(os.environ.get('KMANNER_DATASET_CSV', ROOT / 'evaluation_dataset.csv'))
+EXECUTION_MODE = 'server_http_cpu'
+CHECKPOINT_DIR = RESULT_DIR / 'checkpoints' / EXECUTION_MODE
+LOG_DIR = RESULT_DIR / 'logs' / EXECUTION_MODE
 SERVER_BIN = Path(os.environ.get(
     'LLAMA_SERVER_BIN', ROOT / 'llama.cpp' / 'build' / 'bin' / 'llama-server'
 ))
@@ -84,10 +87,10 @@ OUTPUT_SCHEMA = {
     'type': 'object',
     'properties': {
         'prediction_label': {'type': 'string', 'enum': ['잘된 문장', '잘못된 문장']},
-        'feedback': {'type': 'string'},
-        'error_type': {'type': 'string'},
-        'error_span': {'type': 'string'},
-        'correction': {'type': 'string'},
+        'feedback': {'type': 'string', 'maxLength': 300},
+        'error_type': {'type': 'string', 'maxLength': 80},
+        'error_span': {'type': 'string', 'maxLength': 200},
+        'correction': {'type': 'string', 'maxLength': 300},
     },
     'required': ['prediction_label', 'feedback', 'error_type', 'error_span', 'correction'],
     'additionalProperties': False,
@@ -229,6 +232,24 @@ def load_scenario(path):
 
 
 def load_dataset():
+    if DATASET_CSV.exists():
+        with DATASET_CSV.open(encoding='utf-8-sig', newline='') as handle:
+            records = []
+            for row in csv.DictReader(handle):
+                records.append({
+                    'data_id': row['data_id'],
+                    'source_file': row['source_file'],
+                    'source_index': int(row['source_index']),
+                    'speaker': row['speaker'],
+                    'text': row['text'],
+                    'context': row['context'],
+                    'gold_label': row['gold_label'],
+                    'reference_feedback': row.get('reference_feedback', ''),
+                    'gold_error_type': row.get('gold_error_type', ''),
+                    'gold_error_span': row.get('gold_error_span', ''),
+                    'reference_correction': row.get('reference_correction', ''),
+                })
+        return records
     paths = sorted(ORIGINAL_DIR.glob('*.json')) + sorted(EXPANDED_DIR.glob('expanded_scenario_*.json'))
     records = []
     for path in paths:
@@ -265,10 +286,13 @@ def user_prompt(row):
 def parse_json_content(content):
     text = re.sub(r'<think>.*?</think>', '', str(content), flags=re.S).strip()
     text = re.sub(r'^```(?:json)?\s*|\s*```$', '', text, flags=re.I).strip()
-    start, end = text.find('{'), text.rfind('}')
-    if start < 0 or end < start:
+    start = text.find('{')
+    if start < 0:
         raise ValueError(f'JSON 객체가 없습니다: {text[:160]}')
-    parsed = json.loads(text[start:end + 1])
+    try:
+        parsed, _ = json.JSONDecoder().raw_decode(text[start:])
+    except json.JSONDecodeError as error:
+        raise ValueError(f'완전한 JSON 객체가 없습니다: {text[:160]}') from error
     label = str(parsed.get('prediction_label', '')).strip()
     if label not in LABELS:
         normalized = label.replace(' ', '')
@@ -392,7 +416,10 @@ def read_checkpoint(path):
     for line in path.read_text(encoding='utf-8').splitlines():
         if line.strip():
             row = json.loads(line)
-            if not row.get('parse_error'):
+            if (
+                not row.get('parse_error')
+                and row.get('execution_mode') == EXECUTION_MODE
+            ):
                 completed[row['data_id']] = row
     return completed
 
@@ -415,7 +442,12 @@ def evaluate_model(model_name, config, records):
                     client, config['port'], row,
                     strict_schema=config.get('strict_schema', True),
                 )
-                output = {**row, 'model_name': model_name, **result}
+                output = {
+                    **row,
+                    'model_name': model_name,
+                    'execution_mode': EXECUTION_MODE,
+                    **result,
+                }
                 checkpoint.write(json.dumps(output, ensure_ascii=False) + '\n')
                 checkpoint.flush()
                 if number == 1 or number % 10 == 0 or number == len(pending):

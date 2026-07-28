@@ -1,36 +1,19 @@
 #!/usr/bin/env python3
 import json
 import os
-import re
 from pathlib import Path
 
 import pandas as pd
 from sklearn.metrics import accuracy_score, precision_recall_fscore_support
 
 import run_local_cpu_benchmark as runner
+from scoring import feedback_scores
 
 
 ROOT = Path(__file__).resolve().parent
 RESULT_DIR = Path(os.environ.get('KMANNER_RESULT_DIR', ROOT / 'runtime_results'))
-CHECKPOINT_DIR = RESULT_DIR / 'checkpoints'
-
-
-def normalize(text):
-    return re.sub(r'\s+', ' ', str(text).strip().lower())
-
-
-def ngrams(text, n=2):
-    compact = re.sub(r'[^가-힣a-z0-9]', '', normalize(text))
-    if len(compact) < n:
-        return {compact} if compact else set()
-    return {compact[i:i + n] for i in range(len(compact) - n + 1)}
-
-
-def similarity(left, right):
-    a, b = ngrams(left), ngrams(right)
-    if not a or not b:
-        return 0.0
-    return len(a & b) / len(a | b)
+EXECUTION_MODE = os.environ.get('KMANNER_EXECUTION_MODE', 'persistent_cli_cpu')
+CHECKPOINT_DIR = RESULT_DIR / 'checkpoints' / EXECUTION_MODE
 
 
 def markdown_table(frame):
@@ -54,44 +37,6 @@ def load_latest_valid(model_name, selected_ids):
     return latest
 
 
-def component_scores(row):
-    if row['gold_label'] == '잘된 문장':
-        unnecessary = bool(
-            normalize(row['model_error_type']).strip('없음- ') or
-            normalize(row['model_error_span']).strip('없음- ') or
-            normalize(row['model_correction']).strip('없음- ')
-        )
-        return {
-            'error_type_correct': True,
-            'location_correct': True,
-            'explanation_correct': True,
-            'correction_correct': True,
-            'unnecessary_feedback': unnecessary,
-            'overall_feedback_correct': row['prediction_label'] == row['gold_label'] and not unnecessary,
-        }
-    type_score = similarity(row['gold_error_type'], row['model_error_type'])
-    location_score = max(
-        similarity(row['gold_error_span'], row['model_error_span']),
-        similarity(row['gold_error_span'], row['model_feedback']),
-    )
-    explanation_score = similarity(row['reference_feedback'], row['model_feedback'])
-    correction_score = similarity(row['reference_correction'], row['model_correction'])
-    components = {
-        'error_type_correct': type_score >= 0.12,
-        'location_correct': location_score >= 0.10,
-        'explanation_correct': explanation_score >= 0.06,
-        'correction_correct': correction_score >= 0.06,
-        'unnecessary_feedback': False,
-    }
-    passed = sum(components[key] for key in [
-        'error_type_correct', 'location_correct', 'explanation_correct', 'correction_correct'
-    ])
-    components['overall_feedback_correct'] = (
-        row['prediction_label'] == row['gold_label'] and passed >= 2
-    )
-    return components
-
-
 def main():
     RESULT_DIR.mkdir(parents=True, exist_ok=True)
     all_records = runner.load_dataset()
@@ -107,7 +52,7 @@ def main():
             row = latest[source['data_id']]
             row = dict(row)
             row['classification_correct'] = row['gold_label'] == row['prediction_label']
-            row.update(component_scores(row))
+            row.update(feedback_scores(row))
             detailed.append(row)
 
     frame = pd.DataFrame(detailed)
@@ -128,7 +73,7 @@ def main():
             'feedback_accuracy': group['overall_feedback_correct'].mean(),
             'average_seconds': group['elapsed_seconds'].mean(),
             'average_tokens_per_second': group['tokens_per_second'].mean(),
-            'json_success_rate': 1.0,
+            'final_output_coverage': len(group) / len(selected_ids),
         })
     summary = pd.DataFrame(summary_rows).sort_values(
         ['accuracy', 'feedback_accuracy', 'average_seconds'], ascending=[False, False, True]
@@ -154,7 +99,7 @@ def main():
         summary['feedback_accuracy'] == best_feedback_score, 'model'
     ].tolist()
     table = summary.copy()
-    for column in ['accuracy', 'precision', 'recall', 'f1_score', 'feedback_accuracy', 'json_success_rate']:
+    for column in ['accuracy', 'precision', 'recall', 'f1_score', 'feedback_accuracy', 'final_output_coverage']:
         table[column] = table[column].map(lambda value: f'{value:.1%}')
     table['average_seconds'] = table['average_seconds'].map(lambda value: f'{value:.2f}')
     table['average_tokens_per_second'] = table['average_tokens_per_second'].map(lambda value: f'{value:.1f}')

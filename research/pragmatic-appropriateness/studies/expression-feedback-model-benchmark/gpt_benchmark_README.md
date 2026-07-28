@@ -6,7 +6,7 @@ GPT 계열 모델 구성 3종으로 평가한 결과다. 목적은 한국어 대
 
 ## 평가 범위
 
-- 평가 데이터: 상위 디렉터리의 [`evaluation_dataset.csv`](../evaluation_dataset.csv)
+- 평가 데이터: [`evaluation_dataset.csv`](evaluation_dataset.csv)
 - 정답 분포: 잘된 문장 778개, 잘못된 문장 160개
 - Positive 클래스: `잘못된 문장`
 - 입력 맥락: 장소, 상황, 화자·청자 관계, 기본 말투, 직전 발화
@@ -57,7 +57,16 @@ GPT 계열 모델 구성 3종으로 평가한 결과다. 목적은 한국어 대
 
 ## 재현 참고
 
-실행 코드는 실험 당시 사용한 로직을 보존한 것이다. 실행하려면 Codex CLI에서
-평가 당시 모델 식별자를 사용할 수 있어야 하며, 입력·정답 JSONL을 실행 코드가
-기대하는 구조로 준비해야 한다. 원본 938문장은 상위 디렉터리의
-`evaluation_dataset.csv`에서 확인할 수 있다.
+실행하려면 Codex CLI에서 평가 당시 모델 식별자를 사용할 수 있어야 한다.
+실행기와 분석기는 저장소에 포함된 CSV를 직접 읽으므로 별도의 비공개 JSONL이나
+체크포인트 없이 입력을 재구성하고 공개 결과의 지표를 다시 계산할 수 있다.
+
+```bash
+python run_gpt_benchmark.py --dataset-csv evaluation_dataset.csv
+python analyze_gpt_benchmark.py \
+  --detailed-results gpt_detailed_results.csv \
+  --require-complete
+```
+
+로컬·GPT 분석기는 공통 [`scoring.py`](scoring.py)를 사용하며, 오류 유형·위치·설명·
+수정문의 문자 n-gram 임계값과 빈 값 판정 규칙을 공유한다.

@@ -7,23 +7,26 @@ import argparse
 import csv
 import json
 import math
-import re
+import os
 from collections import defaultdict
 from pathlib import Path
 from statistics import mean, median
 from typing import Any
 
+from scoring import feedback_scores
+
 
 ROOT = Path(__file__).resolve().parent
-DATA_ROOT = ROOT.parent / "k_manner_benchmark_data"
-GOLD_PATH = DATA_ROOT / "datasets/comparable_938/detection/gold.jsonl"
-RESULT_DIR = ROOT / "results"
+RUNTIME_DIR = Path(
+    os.environ.get("KMANNER_GPT_RUNTIME_DIR", ROOT / "runtime_results" / "codex_cli")
+)
+RESULT_DIR = Path(os.environ.get("KMANNER_GPT_RESULT_DIR", ROOT))
 EXPECTED_COUNT = 938
 
 MODELS = {
-    "GPT-5.6 Sol / medium": ROOT / "checkpoints/gpt-5.6-sol_medium.jsonl",
-    "GPT-5.6 Terra / medium": ROOT / "checkpoints/gpt-5.6-terra_medium.jsonl",
-    "GPT-5.6 Luna / low": ROOT / "checkpoints/gpt-5.6-luna_low.jsonl",
+    "GPT-5.6 Sol / medium": RUNTIME_DIR / "checkpoints/gpt-5.6-sol_medium.jsonl",
+    "GPT-5.6 Terra / medium": RUNTIME_DIR / "checkpoints/gpt-5.6-terra_medium.jsonl",
+    "GPT-5.6 Luna / low": RUNTIME_DIR / "checkpoints/gpt-5.6-luna_low.jsonl",
 }
 
 
@@ -37,84 +40,9 @@ def read_jsonl(path: Path) -> list[dict[str, Any]]:
     ]
 
 
-def normalize(text: Any) -> str:
-    return re.sub(r"\s+", " ", str(text or "").strip().lower())
-
-
-def ngrams(text: Any, n: int = 2) -> set[str]:
-    compact = re.sub(r"[^가-힣a-z0-9]", "", normalize(text))
-    if len(compact) < n:
-        return {compact} if compact else set()
-    return {compact[index : index + n] for index in range(len(compact) - n + 1)}
-
-
-def similarity(left: Any, right: Any) -> float:
-    a, b = ngrams(left), ngrams(right)
-    if not a or not b:
-        return 0.0
-    return len(a & b) / len(a | b)
-
-
-def is_nonempty(value: Any) -> bool:
-    compact = re.sub(r"[\s\-_.]", "", str(value or "").lower())
-    return compact not in {"", "없음", "해당없음", "none", "null"}
-
-
-def feedback_scores(row: dict[str, Any]) -> dict[str, bool]:
-    if row["gold_label"] == "잘된 문장":
-        unnecessary = bool(
-            normalize(row.get("model_error_type")).strip("없음- ")
-            or normalize(row.get("model_error_span")).strip("없음- ")
-            or normalize(row.get("model_correction")).strip("없음- ")
-        )
-        return {
-            "error_type_correct": True,
-            "location_correct": True,
-            "explanation_correct": True,
-            "correction_correct": True,
-            "unnecessary_feedback": unnecessary,
-            "overall_feedback_correct": (
-                row["prediction_label"] == row["gold_label"] and not unnecessary
-            ),
-            "error_omitted": False,
-        }
-
-    type_score = similarity(row.get("gold_error_type"), row.get("model_error_type"))
-    location_score = max(
-        similarity(row.get("gold_error_span"), row.get("model_error_span")),
-        similarity(row.get("gold_error_span"), row.get("model_feedback")),
-    )
-    explanation_score = similarity(
-        row.get("reference_feedback"), row.get("model_feedback")
-    )
-    correction_score = similarity(
-        row.get("reference_correction"), row.get("model_correction")
-    )
-    components = {
-        "error_type_correct": type_score >= 0.12,
-        "location_correct": location_score >= 0.10,
-        "explanation_correct": explanation_score >= 0.06,
-        "correction_correct": correction_score >= 0.06,
-        "unnecessary_feedback": False,
-    }
-    passed = sum(
-        components[key]
-        for key in (
-            "error_type_correct",
-            "location_correct",
-            "explanation_correct",
-            "correction_correct",
-        )
-    )
-    components["overall_feedback_correct"] = (
-        row["prediction_label"] == row["gold_label"] and passed >= 2
-    )
-    components["error_omitted"] = (
-        row["prediction_label"] != "잘못된 문장"
-        or len(str(row.get("model_feedback", "")).strip()) < 8
-        or not is_nonempty(row.get("model_correction"))
-    )
-    return components
+def read_csv(path: Path) -> list[dict[str, Any]]:
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        return list(csv.DictReader(handle))
 
 
 def safe_div(numerator: float, denominator: float) -> float:
@@ -249,13 +177,21 @@ def report_table(rows: list[dict[str, Any]]) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--require-complete", action="store_true")
+    parser.add_argument(
+        "--detailed-results",
+        type=Path,
+        default=ROOT / "gpt_detailed_results.csv",
+        help="Published detailed CSV; falls back to runtime checkpoints if absent.",
+    )
     args = parser.parse_args()
-    gold_ids = {row["item_id"] for row in read_jsonl(GOLD_PATH)}
     grouped_rows: dict[str, list[dict[str, Any]]] = defaultdict(list)
     metric_rows = []
-    for model_name, path in MODELS.items():
-        latest = latest_valid(path)
-        selected = [row for item_id, row in latest.items() if item_id in gold_ids]
+    published_rows = read_csv(args.detailed_results) if args.detailed_results.exists() else []
+    for model_name, checkpoint_path in MODELS.items():
+        if published_rows:
+            selected = [row for row in published_rows if row.get("model_name") == model_name]
+        else:
+            selected = list(latest_valid(checkpoint_path).values())
         if args.require_complete and len(selected) != EXPECTED_COUNT:
             raise RuntimeError(f"{model_name}: {len(selected)}/{EXPECTED_COUNT}")
         if selected:

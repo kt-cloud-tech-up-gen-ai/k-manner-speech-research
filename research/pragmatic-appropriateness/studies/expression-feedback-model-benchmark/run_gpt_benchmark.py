@@ -9,7 +9,9 @@ checkpoints immediately.
 from __future__ import annotations
 
 import argparse
+import csv
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -20,16 +22,14 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parent
-DATA_ROOT = ROOT.parent / "k_manner_benchmark_data"
-FULL_INPUT = DATA_ROOT / "datasets/comparable_938/detection/inputs.jsonl"
-FULL_GOLD = DATA_ROOT / "datasets/comparable_938/detection/gold.jsonl"
-PILOT_INPUT = DATA_ROOT / "datasets/comparable_938/pilot_30/inputs.jsonl"
-PILOT_GOLD = DATA_ROOT / "datasets/comparable_938/pilot_30/gold.jsonl"
-
-CHECKPOINT_DIR = ROOT / "checkpoints"
-LOG_DIR = ROOT / "logs"
-SCHEMA_DIR = ROOT / "schemas"
-STATUS_PATH = ROOT / "pipeline_status.json"
+DATASET_CSV = Path(os.environ.get("KMANNER_DATASET_CSV", ROOT / "evaluation_dataset.csv"))
+RUNTIME_DIR = Path(
+    os.environ.get("KMANNER_GPT_RUNTIME_DIR", ROOT / "runtime_results" / "codex_cli")
+)
+CHECKPOINT_DIR = RUNTIME_DIR / "checkpoints"
+LOG_DIR = RUNTIME_DIR / "logs"
+SCHEMA_DIR = RUNTIME_DIR / "schemas"
+STATUS_PATH = RUNTIME_DIR / "pipeline_status.json"
 
 MODELS = {
     "sol": {
@@ -83,6 +83,43 @@ def read_jsonl(path: Path) -> list[dict[str, Any]]:
             if line.strip():
                 rows.append(json.loads(line))
     return rows
+
+
+def read_dataset_csv(path: Path) -> tuple[list[dict[str, Any]], dict[str, dict[str, Any]]]:
+    """Build model inputs and gold records from the committed evaluation CSV."""
+
+    inputs: list[dict[str, Any]] = []
+    gold_by_id: dict[str, dict[str, Any]] = {}
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        for row in csv.DictReader(handle):
+            item_id = row["data_id"]
+            inputs.append(
+                {
+                    "item_id": item_id,
+                    "source_file": row["source_file"],
+                    "context_text": row["context"],
+                    "target": {
+                        "turn_index": int(row["source_index"]) + 1,
+                        "speaker": row["speaker"],
+                        "text": row["text"],
+                    },
+                }
+            )
+            gold_by_id[item_id] = {
+                "item_id": item_id,
+                "original_label": row["gold_label"],
+                "reference_feedback": row.get("reference_feedback", ""),
+                "error_type": row.get("gold_error_type", ""),
+                "error_span": row.get("gold_error_span", ""),
+                "reference_correction": row.get("reference_correction", ""),
+            }
+    return inputs, gold_by_id
+
+
+def select_pilot(inputs: list[dict[str, Any]], gold_by_id: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+    bad = [row for row in inputs if gold_by_id[row["item_id"]]["original_label"] == "잘못된 문장"]
+    good = [row for row in inputs if gold_by_id[row["item_id"]]["original_label"] == "잘된 문장"]
+    return bad[:15] + good[:15]
 
 
 def write_status(**values: Any) -> None:
@@ -371,7 +408,7 @@ def evaluate_batch(
             model_key,
             inputs[:midpoint],
             gold_by_id,
-            batch_number * 10 + 1,
+            batch_number * 100 + 1,
             timeout,
             max_retries,
         )
@@ -380,7 +417,7 @@ def evaluate_batch(
             model_key,
             inputs[midpoint:],
             gold_by_id,
-            batch_number * 10 + 2,
+            batch_number * 100 + 2,
             timeout,
             max_retries,
         )
@@ -396,17 +433,19 @@ def main() -> None:
     parser.add_argument("--batch-size", type=int, default=10)
     parser.add_argument("--timeout", type=int, default=900)
     parser.add_argument("--max-retries", type=int, default=3)
+    parser.add_argument("--dataset-csv", type=Path, default=DATASET_CSV)
     args = parser.parse_args()
 
     codex_bin = shutil.which("codex")
     if not codex_bin:
         raise FileNotFoundError("codex CLI is unavailable")
-    input_path = PILOT_INPUT if args.pilot else FULL_INPUT
-    gold_path = PILOT_GOLD if args.pilot else FULL_GOLD
-    inputs = read_jsonl(input_path)
+    if not args.dataset_csv.exists():
+        raise FileNotFoundError(f"evaluation CSV is unavailable: {args.dataset_csv}")
+    inputs, gold_by_id = read_dataset_csv(args.dataset_csv)
+    if args.pilot:
+        inputs = select_pilot(inputs, gold_by_id)
     if args.limit:
         inputs = inputs[: args.limit]
-    gold_by_id = {row["item_id"]: row for row in read_jsonl(gold_path)}
     missing_gold = [row["item_id"] for row in inputs if row["item_id"] not in gold_by_id]
     if missing_gold:
         raise ValueError(f"gold missing for {missing_gold[:5]}")

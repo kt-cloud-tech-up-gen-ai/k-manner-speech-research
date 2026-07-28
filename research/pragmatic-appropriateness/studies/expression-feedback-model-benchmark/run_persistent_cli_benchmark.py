@@ -13,10 +13,9 @@ import time
 from pathlib import Path
 
 from run_local_cpu_benchmark import (
-    CHECKPOINT_DIR,
-    LOG_DIR,
     MODEL_CONFIGS,
     OUTPUT_SCHEMA,
+    RESULT_DIR,
     SYSTEM_PROMPT,
     load_dataset,
     parse_json_content,
@@ -26,6 +25,9 @@ from run_local_cpu_benchmark import (
 
 
 ROOT = Path(__file__).resolve().parent
+EXECUTION_MODE = "persistent_cli_cpu"
+CHECKPOINT_DIR = RESULT_DIR / "checkpoints" / EXECUTION_MODE
+LOG_DIR = RESULT_DIR / "logs" / EXECUTION_MODE
 CLI_BIN = Path(os.environ.get(
     "LLAMA_COMPLETION_BIN", ROOT / "llama.cpp" / "build" / "bin" / "llama-completion"
 ))
@@ -137,6 +139,26 @@ class PersistentCli:
                 self.stdout_buffer = self.stdout_buffer[marker_index + len(PROMPT_MARKER):]
                 return ANSI_RE.sub("", content.decode("utf-8", errors="replace")).strip()
             if self.process.poll() is not None:
+                # 컨텍스트 한도 등으로 CLI가 프롬프트를 다시 표시하지 못하고
+                # 종료돼도, 이미 완성된 첫 JSON 객체가 있으면 복구할 수 있게
+                # PTY에 남은 stdout까지 비운 뒤 분석기로 넘긴다.
+                while True:
+                    readable, _, _ = select.select([fd], [], [], 0)
+                    if not readable:
+                        break
+                    try:
+                        chunk = os.read(fd, 65536)
+                    except OSError:
+                        break
+                    if not chunk:
+                        break
+                    self.stdout_buffer += chunk
+                if self.stdout_buffer:
+                    content = self.stdout_buffer
+                    self.stdout_buffer = b""
+                    return ANSI_RE.sub(
+                        "", content.decode("utf-8", errors="replace")
+                    ).strip()
                 raise RuntimeError(f"모델 프로세스가 종료되었습니다: {self.process.returncode}")
             remaining = deadline - time.monotonic()
             if remaining <= 0:
@@ -154,6 +176,7 @@ class PersistentCli:
 
     def ask(self, row, max_retries=2):
         last_error = None
+        last_raw = ""
         # Gemma 계열 템플릿은 system 역할을 별도 턴으로 넣으면 user/user 역할
         # 충돌이 날 수 있어, 공통 지시문을 매 독립 사용자 프롬프트에 포함한다.
         compact_prompt = " ".join(f"{SYSTEM_PROMPT}\n\n{user_prompt(row)}".splitlines())
@@ -162,9 +185,13 @@ class PersistentCli:
             try:
                 self._write_line(compact_prompt)
                 raw = self._read_until_prompt(timeout=240)
+                last_raw = raw
                 elapsed = time.perf_counter() - started
                 parsed = parse_json_content(raw)
-                self.clear()
+                if self.process is not None and self.process.poll() is None:
+                    self.clear()
+                else:
+                    self.restart()
                 parsed.update({
                     "elapsed_seconds": round(elapsed, 4),
                     "wall_seconds": round(elapsed, 4),
@@ -174,7 +201,7 @@ class PersistentCli:
                     "tokens_per_second": 0,
                     "raw_response": raw,
                     "parse_error": "",
-                    "execution_mode": "persistent_cli_cpu",
+                    "execution_mode": EXECUTION_MODE,
                 })
                 return parsed
             except Exception as error:
@@ -197,9 +224,9 @@ class PersistentCli:
             "prompt_tokens": 0,
             "completion_tokens": 0,
             "tokens_per_second": 0,
-            "raw_response": "",
+            "raw_response": last_raw,
             "parse_error": repr(last_error),
-            "execution_mode": "persistent_cli_cpu",
+            "execution_mode": EXECUTION_MODE,
         }
 
 
@@ -211,7 +238,10 @@ def read_completed(checkpoint_path):
         if not line.strip():
             continue
         item = json.loads(line)
-        if not item.get("parse_error"):
+        if (
+            not item.get("parse_error")
+            and item.get("execution_mode") == EXECUTION_MODE
+        ):
             completed[item["data_id"]] = item
     return completed
 

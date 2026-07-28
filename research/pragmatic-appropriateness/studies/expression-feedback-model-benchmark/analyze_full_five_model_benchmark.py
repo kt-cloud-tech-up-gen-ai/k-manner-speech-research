@@ -2,9 +2,7 @@
 """5개 모델의 전체 938문장 결과를 정량화하고 보고서/그래프를 생성한다."""
 
 import json
-import math
 import os
-import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -25,11 +23,13 @@ from sklearn.metrics import (
 )
 
 import run_local_cpu_benchmark as runner
-from analyze_smoke_test import component_scores, markdown_table
+from analyze_smoke_test import markdown_table
+from scoring import feedback_scores
 
 
 RESULT_DIR = Path(os.environ.get("KMANNER_RESULT_DIR", ROOT / "runtime_results"))
-CHECKPOINT_DIR = RESULT_DIR / "checkpoints"
+EXECUTION_MODE = os.environ.get("KMANNER_EXECUTION_MODE", "persistent_cli_cpu")
+CHECKPOINT_DIR = RESULT_DIR / "checkpoints" / EXECUTION_MODE
 CLASS_NAMES = ["잘된 문장", "잘못된 문장"]
 
 
@@ -42,42 +42,13 @@ def load_latest_valid(model_name, expected_ids):
         if not line.strip():
             continue
         row = json.loads(line)
-        if row.get("data_id") in expected_ids and not row.get("parse_error"):
+        if (
+            row.get("data_id") in expected_ids
+            and not row.get("parse_error")
+            and row.get("execution_mode") == EXECUTION_MODE
+        ):
             latest[row["data_id"]] = row
     return latest
-
-
-def is_nonempty(value):
-    normalized = re.sub(r"[\s\-_.]", "", str(value or "").lower())
-    return normalized not in {"", "없음", "해당없음", "none", "null"}
-
-
-def add_feedback_scores(row):
-    scored = component_scores(row)
-    gold_bad = row["gold_label"] == "잘못된 문장"
-    pred_bad = row["prediction_label"] == "잘못된 문장"
-    if gold_bad:
-        scored["error_omitted"] = (
-            not pred_bad
-            or len(str(row.get("model_feedback", "")).strip()) < 8
-            or not is_nonempty(row.get("model_correction", ""))
-        )
-    else:
-        scored["error_omitted"] = False
-        scored["unnecessary_feedback"] = (
-            pred_bad
-            or scored["unnecessary_feedback"]
-            or is_nonempty(row.get("model_correction", ""))
-        )
-        scored["overall_feedback_correct"] = (
-            row["prediction_label"] == row["gold_label"]
-            and not scored["unnecessary_feedback"]
-        )
-    scored["classification_correct_feedback_wrong"] = (
-        row["prediction_label"] == row["gold_label"]
-        and not scored["overall_feedback_correct"]
-    )
-    return scored
 
 
 def safe_rate(numerator, denominator):
@@ -137,7 +108,6 @@ def make_metrics(group):
         "average_response_seconds": elapsed[elapsed > 0].mean(),
         "median_response_seconds": elapsed[elapsed > 0].median(),
         "p95_response_seconds": elapsed[elapsed > 0].quantile(0.95),
-        "json_success_rate": 1.0,
     }
 
 
@@ -264,10 +234,10 @@ def build_report(frame, metrics):
         "피드백 정확도": metrics.loc[
             metrics["feedback_accuracy_rule_based"].idxmax(), "model"
         ],
-        "정상 문장 과잉 지적": metrics.loc[
+        "최다 정상 문장 과잉 지적": metrics.loc[
             metrics["false_positive_rate"].idxmax(), "model"
         ],
-        "실제 오류 누락": metrics.loc[
+        "최다 실제 오류 누락": metrics.loc[
             metrics["false_negative_rate"].idxmax(), "model"
         ],
         "평균 응답속도": metrics.loc[
@@ -306,14 +276,17 @@ def build_report(frame, metrics):
 - Positive 클래스: `잘못된 문장`
 - 모델: {", ".join(runner.MODEL_CONFIGS)}
 - 동일 조건: GGUF Q4_K_M, temperature=0, seed=42, 동일 프롬프트와 JSON 스키마
+- 결과 실행기: `run_persistent_cli_benchmark.py` (`persistent_cli_cpu` 전용 체크포인트)
 - 실행 환경: Apple M4 Pro CPU + Apple Accelerate
 
 ## 종합 순위
 
 {markdown_table(display)}
 
-종합점수는 잘못된 문장 F1 30%, Macro F1 15%, 규칙 기반 피드백 정확도 30%,
-정상 문장 비오탐률 10%, 오류 비누락률 5%, JSON 안정성 5%, 상대 응답속도 5%를 반영했습니다.
+종합점수는 잘못된 문장 F1 35%, Macro F1 15%, 규칙 기반 피드백 정확도 30%,
+정상 문장 비오탐률 10%, 오류 비누락률 5%, 상대 응답속도 5%를 반영했습니다.
+전체 분석은 모델별 938개의 유효 출력이 모두 있을 때만 실행되므로, 상수인 JSON 성공률이나
+출력 커버리지는 종합점수에 포함하지 않았습니다.
 
 ## 항목별 비교
 
@@ -363,7 +336,7 @@ def main():
         for source in records:
             row = dict(latest[source["data_id"]])
             row["classification_correct"] = row["gold_label"] == row["prediction_label"]
-            row.update(add_feedback_scores(row))
+            row.update(feedback_scores(row))
             detailed.append(row)
     if missing_messages:
         raise RuntimeError("전체 평가가 아직 완료되지 않았습니다. " + ", ".join(missing_messages))
@@ -375,12 +348,11 @@ def main():
     max_seconds = metrics["average_response_seconds"].max()
     speed_score = 1 - (metrics["average_response_seconds"] / max_seconds)
     metrics["composite_score"] = (
-        metrics["f1_bad"] * 0.30
+        metrics["f1_bad"] * 0.35
         + metrics["macro_f1"] * 0.15
         + metrics["feedback_accuracy_rule_based"] * 0.30
         + (1 - metrics["false_positive_rate"]) * 0.10
         + (1 - metrics["error_omission_rate_bad_only"]) * 0.05
-        + metrics["json_success_rate"] * 0.05
         + speed_score * 0.05
     )
     metrics = metrics.sort_values(
@@ -411,10 +383,19 @@ def main():
     )
 
     sns.set_theme(style="white")
-    korean_font_path = "/System/Library/Fonts/Supplemental/AppleGothic.ttf"
-    font_manager.fontManager.addfont(korean_font_path)
-    korean_font_name = font_manager.FontProperties(fname=korean_font_path).get_name()
-    plt.rcParams["font.family"] = korean_font_name
+    font_candidates = [
+        Path("/System/Library/Fonts/Supplemental/AppleGothic.ttf"),
+        Path("/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc"),
+        Path("/usr/share/fonts/truetype/nanum/NanumGothic.ttf"),
+    ]
+    korean_font_path = next((path for path in font_candidates if path.exists()), None)
+    if korean_font_path:
+        font_manager.fontManager.addfont(str(korean_font_path))
+        plt.rcParams["font.family"] = font_manager.FontProperties(
+            fname=str(korean_font_path)
+        ).get_name()
+    else:
+        plt.rcParams["font.family"] = "sans-serif"
     plt.rcParams["axes.unicode_minus"] = False
     draw_confusion_matrices(frame, normalized=False)
     draw_confusion_matrices(frame, normalized=True)

@@ -1,6 +1,6 @@
 # 한국어 표현 피드백 모델 8종 벤치마크
 
-한국어 대화의 화용 적절성을 판정하고 구체적인 표현 피드백을 생성하는 로컬 LLM 5종과 GPT 계열 3종을 동일한 938문장에서 비교한다. 로컬 모델 평가는 후보를 2개로 압축하기 위한 1차 평가이며, GPT 결과는 같은 데이터와 평가 규칙을 사용한 추가 비교 트랙이다.
+한국어 대화의 화용 적절성을 판정하고 구체적인 표현 피드백을 생성하는 로컬 LLM 5종과 GPT 계열 3종을 동일한 938문장에서 비교한다. 로컬 모델 평가는 후보를 2개로 압축하기 위한 1차 평가이며, GPT 결과는 같은 데이터와 공통 채점 규칙을 사용한 추가 비교 트랙이다.
 
 ## 연구 질문
 
@@ -42,13 +42,13 @@
 | GPT-5.6 Terra / medium | Codex CLI | 99.7% | 99.1% | 99.7% | 0.39% | 1.65초 |
 | GPT-5.6 Luna / low | Codex CLI | 99.7% | 99.1% | 99.4% | 0.39% | 1.74초 |
 | GPT-5.6 Sol / medium | Codex CLI | 99.6% | 98.8% | 99.3% | 0.51% | 1.94초 |
-| Kanana-1.5-8B-Instruct-2505 | 로컬 CPU | 88.8% | 75.3% | 82.7% | 13.5% | 6.74초 |
-| Qwen3-4B-Instruct-2507 | 로컬 CPU | 69.5% | 52.6% | 62.8% | 36.6% | 4.35초 |
-| EXAONE-3.5-7.8B-Instruct | 로컬 CPU | 52.2% | 41.7% | 46.4% | 57.6% | 6.44초 |
-| Gemma-3-4B-IT | 로컬 CPU | 41.4% | 36.8% | 24.4% | 70.7% | 3.65초 |
-| Qwen3.5-4B | 로컬 CPU | 26.1% | 31.6% | 21.2% | 89.1% | 5.60초 |
+| Kanana-1.5-8B-Instruct-2505 | 로컬 CPU | 88.8% | 75.3% | 82.6% | 13.5% | 6.78초 |
+| Qwen3-4B-Instruct-2507 | 로컬 CPU | 69.4% | 52.6% | 62.7% | 36.8% | 4.36초 |
+| EXAONE-3.5-7.8B-Instruct | 로컬 CPU | 52.2% | 41.7% | 46.5% | 57.6% | 6.43초 |
+| Gemma-3-4B-IT | 로컬 CPU | 41.2% | 36.7% | 24.2% | 71.0% | 3.65초 |
+| Qwen3.5-4B | 로컬 CPU | 22.7% | 30.6% | 17.9% | 93.2% | 5.55초 |
 
-분류·피드백 지표는 동일한 938문장과 같은 자동 평가 규칙을 사용했다. 다만 로컬 CPU와 Codex CLI는 실행 환경이 다르므로 응답시간은 각 트랙 내부의 참고값이며 직접 비교하지 않는다. GPT 모델명은 평가 당시 Codex 환경의 식별자로, OpenAI API 모델 제공 여부나 API 성능을 뜻하지 않는다.
+분류·피드백 지표는 동일한 938문장과 [`scoring.py`](scoring.py)의 공통 자동 평가 규칙을 사용했다. 로컬 표의 공개 결과는 `run_persistent_cli_benchmark.py`의 `persistent_cli_cpu` 전용 체크포인트만으로 생성했다. `run_local_cpu_benchmark.py`는 대안인 HTTP 서버 실행기이며 결과와 체크포인트를 공유하지 않는다. 로컬 CPU와 Codex CLI는 실행 환경이 다르므로 응답시간은 각 트랙 내부의 참고값이며 직접 비교하지 않는다. GPT 모델명은 평가 당시 Codex 환경의 식별자로, OpenAI API 모델 제공 여부나 API 성능을 뜻하지 않는다.
 
 ## 결론
 
@@ -67,9 +67,12 @@
 - [평가 입력 938문장](evaluation_dataset.csv)
 - [실제 개수 컨퓨전 매트릭스](confusion_matrices_counts.png)
 - [행 기준 정규화 컨퓨전 매트릭스](confusion_matrices_normalized.png)
-- [전체 실행기](run_persistent_cli_benchmark.py)
-- [서버 방식 및 공통 평가 로직](run_local_cpu_benchmark.py)
-- [결과 분석기](analyze_full_five_model_benchmark.py)
+- [공통 채점 규칙](scoring.py)
+- [공통 채점 테스트](test_scoring.py)
+- [실행기 JSON 복구 테스트](test_runner_parsing.py)
+- [공개 결과 실행기](run_persistent_cli_benchmark.py)
+- [대안 HTTP 서버 실행기](run_local_cpu_benchmark.py)
+- [로컬 결과 분석기](analyze_full_five_model_benchmark.py)
 - [GPT 3종 평가 설명](gpt_benchmark_README.md)
 - [GPT 모델별 성능 지표](gpt_model_metrics.csv)
 - [GPT 전체 문장별 결과](gpt_detailed_results.csv)
@@ -79,13 +82,12 @@
 
 ## 재현
 
-Python 3.12 이상과 `llama.cpp`의 `llama-completion` 실행 파일 및 각 모델의 GGUF Q4_K_M 가중치가 필요하다.
+Python 3.12 이상과 `llama.cpp`의 `llama-completion` 실행 파일 및 각 모델의 GGUF Q4_K_M 가중치가 필요하다. 입력은 저장소의 `evaluation_dataset.csv`에서 직접 읽으며 비공개 원본 시나리오 디렉터리는 필요하지 않다.
 
 ```bash
 python -m pip install -r requirements.txt
 export LLAMA_COMPLETION_BIN=/path/to/llama-completion
-export KMANNER_ORIGINAL_DIR=/path/to/original-scenarios
-export KMANNER_EXPANDED_DIR=/path/to/expanded-scenarios
+export KMANNER_DATASET_CSV=/path/to/evaluation_dataset.csv
 export QWEN35_GGUF=/path/to/Qwen3.5-4B-Q4_K_M.gguf
 export QWEN3_GGUF=/path/to/Qwen3-4B-Instruct-2507-Q4_K_M.gguf
 export KANANA_GGUF=/path/to/kanana-1.5-8b-instruct-2505-q4_k_m.gguf
@@ -95,4 +97,12 @@ python run_persistent_cli_benchmark.py
 python analyze_full_five_model_benchmark.py
 ```
 
-업로드된 실행 코드는 실험 당시 사용한 로직의 보존본이다. 데이터셋·모델·`llama.cpp` 경로는 위 환경변수로 지정한다. 모델 가중치는 라이선스와 용량 문제로 저장소에 포함하지 않는다.
+GPT 보존 결과는 공개 CSV에서 바로 다시 분석할 수 있다.
+
+```bash
+python analyze_gpt_benchmark.py \
+  --detailed-results gpt_detailed_results.csv \
+  --require-complete
+```
+
+업로드된 실행 코드는 실험 당시 사용한 로직의 보존본이다. 모델·`llama.cpp` 경로는 환경변수로 지정하며, 모델 가중치는 라이선스와 용량 문제로 저장소에 포함하지 않는다.
