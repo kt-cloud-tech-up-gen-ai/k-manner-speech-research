@@ -10,6 +10,7 @@
 | 감정 인식 | [한국어 운율·감정 데이터셋 조사](research/emotion-recognition/studies/prosody-emotion-dataset-survey/README.md) | 완료 | 데이터셋 조사 보고서 |
 | 감정 인식 | [한국어 감정 음성 모델 벤치마크](research/emotion-recognition/studies/ser-model-benchmark/README.md) | 완료 | 코드, 공개 입력, 평가 결과 |
 | 화용 적절성 | [맥락 기반 전달 태도 적절성](research/pragmatic-appropriateness/studies/contextual-delivery-appropriateness/README.md) | 완료 | 평가 모델 및 PoC 설계 |
+| 화용 적절성 | [한국어 표현 피드백 모델 8종 벤치마크](research/pragmatic-appropriateness/studies/expression-feedback-model-benchmark/README.md) | 완료 | 평가 보고서, 지표, 데이터, 재현 코드 |
 
 기계가 읽을 수 있는 전체 목록은
 [`research/registry.yaml`](research/registry.yaml)에 있다.

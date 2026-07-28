@@ -5,7 +5,9 @@ __pycache__/
 *.py[cod]
 
 research/**/.hf-cache/
+research/**/.cache/
 research/**/runs/
+research/**/runtime_results/
 datasets/raw/
 datasets/downloads/
 datasets/manifests/

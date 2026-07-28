@@ -1,0 +1,42 @@
+id: expression-feedback-model-benchmark
+title: 한국어 표현 피드백 모델 8종 벤치마크
+topic: pragmatic-appropriateness
+status: completed
+documented_at: "2026-07-27"
+questions:
+  - 잘못된 문장을 놓치지 않으면서 정상 문장의 과잉 교정을 최소화하는 모델은 무엇인가?
+  - 판정 정확도, 피드백 품질과 응답시간을 함께 고려한 후속 검증 후보는 무엇인가?
+datasets: []
+outputs:
+  - README.md
+  - requirements.txt
+  - scoring.py
+  - test_scoring.py
+  - test_runner_parsing.py
+  - run_local_cpu_benchmark.py
+  - run_persistent_cli_benchmark.py
+  - analyze_smoke_test.py
+  - analyze_full_five_model_benchmark.py
+  - full_evaluation_report.md
+  - full_model_metrics.csv
+  - full_model_comparison.csv
+  - full_detailed_results.csv
+  - evaluation_dataset.csv
+  - confusion_matrices_counts.png
+  - confusion_matrices_normalized.png
+  - gpt_benchmark_README.md
+  - gpt_evaluation_report.md
+  - gpt_model_metrics.csv
+  - gpt_detailed_results.csv
+  - run_gpt_benchmark.py
+  - analyze_gpt_benchmark.py
+  - llama-server-top3/README.md
+  - llama-server-top3/full_evaluation_report.md
+  - llama-server-top3/full_model_metrics.csv
+  - llama-server-top3/full_model_comparison.csv
+  - llama-server-top3/full_detailed_results.csv
+  - llama-server-top3/representative_examples.csv
+  - llama-server-top3/confusion_matrices_counts.png
+  - llama-server-top3/confusion_matrices_normalized.png
+  - llama-server-top3/run_top3_server_benchmark.py
+  - llama-server-top3/analyze_top3_server_benchmark.py
