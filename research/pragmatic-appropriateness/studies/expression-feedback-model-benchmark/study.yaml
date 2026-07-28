@@ -30,3 +30,13 @@ outputs:
   - gpt_detailed_results.csv
   - run_gpt_benchmark.py
   - analyze_gpt_benchmark.py
+  - llama-server-top3/README.md
+  - llama-server-top3/full_evaluation_report.md
+  - llama-server-top3/full_model_metrics.csv
+  - llama-server-top3/full_model_comparison.csv
+  - llama-server-top3/full_detailed_results.csv
+  - llama-server-top3/representative_examples.csv
+  - llama-server-top3/confusion_matrices_counts.png
+  - llama-server-top3/confusion_matrices_normalized.png
+  - llama-server-top3/run_top3_server_benchmark.py
+  - llama-server-top3/analyze_top3_server_benchmark.py

@@ -58,6 +58,16 @@
 
 피드백 정확도는 오류 유형·위치·설명·수정문에 대한 문자 n-gram 유사도를 결합한 자동 보조 지표다. 의미가 같은 다른 표현을 낮게 평가할 수 있으므로 절대적인 사람 평가 점수로 해석하지 않는다.
 
+## 후속 상위 3개 동일 서버 재평가
+
+기존 로컬 평가의 `persistent_cli_cpu` 실행 조건과 모델별 인터페이스 차이를 제거하기 위해 Qwen3-4B-Instruct-2507, Kanana-1.5-8B-Instruct-2505, HyperCLOVAX-SEED-Vision-Instruct-3B를 동일 `llama-server` Chat API 조건으로 다시 평가했다.
+
+재평가에서는 Qwen이 Accuracy 86.5%, 잘못된 문장 F1 71.3%로 1위였고, Kanana는 Accuracy 85.7%, F1 70.5%였다. HyperCLOVA는 평균 1.71초로 가장 빨랐지만 정상 문장 오탐률이 25.7%로 가장 높았다. 실행 방식에 따라 Qwen 결과가 크게 달라졌으므로 기존 CLI 트랙과 이번 서버 트랙의 점수를 직접 합산하거나 동일 순위표로 해석하지 않는다.
+
+- [상위 3개 동일 `llama-server` 재평가](llama-server-top3/README.md)
+- [재평가 상세 보고서](llama-server-top3/full_evaluation_report.md)
+- [재평가 모델 지표](llama-server-top3/full_model_metrics.csv)
+
 ## 산출물
 
 - [전체 평가 보고서](full_evaluation_report.md)
