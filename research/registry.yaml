@@ -1,5 +1,4 @@
 version: 1
-
 studies:
   - id: prosody-emotion-dataset-survey
     topic: emotion-recognition
@@ -8,7 +7,6 @@ studies:
     documented_at: "2026-07-23"
     path: emotion-recognition/studies/prosody-emotion-dataset-survey
     primary_output: emotion-recognition/studies/prosody-emotion-dataset-survey/report.md
-
   - id: ser-model-benchmark
     topic: emotion-recognition
     title: 한국어 억양·감정 모델 벤치마크
@@ -16,7 +14,6 @@ studies:
     documented_at: "2026-07-23"
     path: emotion-recognition/studies/ser-model-benchmark
     primary_output: emotion-recognition/studies/ser-model-benchmark/reports/final-report.md
-
   - id: contextual-delivery-appropriateness
     topic: pragmatic-appropriateness
     title: 맥락 기반 억양·전달 태도 적절성 평가
@@ -24,10 +21,9 @@ studies:
     documented_at: "2026-07-22"
     path: pragmatic-appropriateness/studies/contextual-delivery-appropriateness
     primary_output: pragmatic-appropriateness/studies/contextual-delivery-appropriateness/report.md
-
   - id: expression-feedback-model-benchmark
     topic: pragmatic-appropriateness
-    title: 한국어 표현 피드백 모델 5종 벤치마크
+    title: 한국어 표현 피드백 모델 8종 벤치마크
     status: completed
     documented_at: "2026-07-27"
     path: pragmatic-appropriateness/studies/expression-feedback-model-benchmark
