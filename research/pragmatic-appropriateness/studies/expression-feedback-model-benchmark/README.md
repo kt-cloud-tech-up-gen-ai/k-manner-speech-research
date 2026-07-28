@@ -48,7 +48,17 @@
 | Gemma-3-4B-IT | 로컬 CPU | 41.2% | 36.7% | 24.2% | 71.0% | 3.65초 |
 | Qwen3.5-4B | 로컬 CPU | 22.7% | 30.6% | 17.9% | 93.2% | 5.55초 |
 
-분류·피드백 지표는 동일한 938문장과 [`scoring.py`](scoring.py)의 공통 자동 평가 규칙을 사용했다. 로컬 표의 공개 결과는 `run_persistent_cli_benchmark.py`의 `persistent_cli_cpu` 전용 체크포인트만으로 생성했다. `run_local_cpu_benchmark.py`는 대안인 HTTP 서버 실행기이며 결과와 체크포인트를 공유하지 않는다. 로컬 CPU와 Codex CLI는 실행 환경이 다르므로 응답시간은 각 트랙 내부의 참고값이며 직접 비교하지 않는다. GPT 모델명은 평가 당시 Codex 환경의 식별자로, OpenAI API 모델 제공 여부나 API 성능을 뜻하지 않는다.
+### 동일 `llama-server` 상위 3개 재평가 결과
+
+| 모델 | 실행 트랙 | Accuracy | 잘못된 문장 F1 | 규칙 기반 피드백 정확도 | 정상 문장 오탐률 | 평균 응답시간 |
+|---|---|---:|---:|---:|---:|---:|
+| Qwen3-4B-Instruct-2507 | `llama-server` CPU | 86.5% | 71.3% | 78.3% | 16.1% | 3.29초 |
+| Kanana-1.5-8B-Instruct-2505 | `llama-server` CPU | 85.7% | 70.5% | 78.5% | 17.2% | 3.93초 |
+| HyperCLOVAX-SEED-Vision-Instruct-3B | `llama-server` CPU | 78.7% | 61.5% | 59.6% | 25.7% | 1.71초 |
+
+[상위 3개 동일 서버 재평가의 상세 결과와 재현 코드](llama-server-top3/README.md)
+
+분류·피드백 지표는 동일한 938문장과 [`scoring.py`](scoring.py)의 공통 자동 평가 규칙을 사용했다. 첫 번째 표의 로컬 공개 결과는 `run_persistent_cli_benchmark.py`의 `persistent_cli_cpu` 전용 체크포인트로 생성했고, 두 번째 표는 동일 Chat API 조건의 `llama-server` 재평가 결과다. 실행 인터페이스가 다르므로 두 로컬 트랙의 순위와 응답시간을 직접 합산하지 않는다. 로컬 CPU와 Codex CLI 역시 실행 환경이 다르므로 응답시간은 각 트랙 내부의 참고값이다. GPT 모델명은 평가 당시 Codex 환경의 식별자로, OpenAI API 모델 제공 여부나 API 성능을 뜻하지 않는다.
 
 ## 결론
 
