@@ -42,7 +42,22 @@ gemini_track:
   raw_dir: artifacts/results/raw
 
 openmodel_track:
-  # T3 후보 조사 완료 후 채운다. `protocol/candidate-survey.md` 참조.
-  models: []
+  # T3 선정 결과. 근거·완화 사유는 `protocol/candidate-survey.md`.
+  models:
+    - repo_id: firdhokk/speech-emotion-recognition-with-openai-whisper-large-v3
+      loader: transformers
+      license: apache-2.0
+    - repo_id: Discidius/Speech-Emotion-Classification
+      loader: transformers
+      license: apache-2.0
+    - repo_id: Dpngtm/wav2vec2-emotion-recognition
+      loader: transformers
+      license: mit
+    - repo_id: 3loi/SER-Odyssey-Baseline-WavLM-Categorical
+      loader: transformers
+      license: mit
+    - repo_id: emotion2vec/emotion2vec_plus_large
+      loader: funasr  # model.pt + config.yaml, transformers 포맷이 아니다
+      license: funasr-model-license
   device: auto  # mps > cpu
   target_sample_rate: 16000

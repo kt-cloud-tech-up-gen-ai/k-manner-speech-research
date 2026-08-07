@@ -30,4 +30,5 @@ packages = ["src/k_manner_ser_audit"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+markers = ["network: 외부 네트워크(HF Hub, Gemini API)가 필요한 테스트"]
 pythonpath = ["src"]
