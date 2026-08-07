@@ -45,7 +45,7 @@ studies:
   - id: aihub263-ser-model-audit
     topic: emotion-recognition
     title: AI-Hub 263 음원+정답지 기반 감정분류 AI 성능평가
-    status: active
+    status: completed
     documented_at: "2026-08-07"
     path: emotion-recognition/studies/aihub263-ser-model-audit
     primary_output: emotion-recognition/studies/aihub263-ser-model-audit/reports/final-report.md

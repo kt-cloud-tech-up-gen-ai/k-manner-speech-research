@@ -30,3 +30,168 @@
   gemini-3.5-flash-lite: 500/1000 (실패 492)
   gemini-3.5-flash-lite: 600/1000 (실패 590)
   gemini-3.5-flash-lite: 700/1000 (실패 690)
+[gemini-3.6-flash] 1000건
+  -> {"model": "gemini-3.6-flash", "items": 1000, "parse_failures": 0, "total_tokens": 0, "wall_sec": 0.02, "median_latency_sec": null, "items_per_sec": null}
+[gemini-3.5-flash] 1000건
+  gemini-3.5-flash: 700/1000 (실패 27)
+  gemini-3.5-flash: 800/1000 (실패 48)
+  gemini-3.5-flash: 900/1000 (실패 73)
+  gemini-3.5-flash: 1000/1000 (실패 93)
+  -> {"model": "gemini-3.5-flash", "items": 1000, "parse_failures": 93, "total_tokens": 228148, "wall_sec": 121.09, "median_latency_sec": 3.172, "items_per_sec": 2.494}
+[gemini-3.5-flash-lite] 1000건
+  gemini-3.5-flash-lite: 100/1000 (실패 0)
+  gemini-3.5-flash-lite: 200/1000 (실패 0)
+  gemini-3.5-flash-lite: 300/1000 (실패 0)
+  gemini-3.5-flash-lite: 400/1000 (실패 0)
+  gemini-3.5-flash-lite: 500/1000 (실패 0)
+  gemini-3.5-flash-lite: 600/1000 (실패 0)
+  gemini-3.5-flash-lite: 700/1000 (실패 0)
+  gemini-3.5-flash-lite: 800/1000 (실패 0)
+  gemini-3.5-flash-lite: 900/1000 (실패 0)
+  gemini-3.5-flash-lite: 1000/1000 (실패 0)
+  -> {"model": "gemini-3.5-flash-lite", "items": 1000, "parse_failures": 0, "total_tokens": 380894, "wall_sec": 385.41, "median_latency_sec": 2.944, "items_per_sec": 2.5635}
+[gemini-3.1-pro-preview] 1000건
+  gemini-3.1-pro-preview: 100/1000 (실패 55)
+  gemini-3.1-pro-preview: 200/1000 (실패 122)
+  gemini-3.1-pro-preview: 300/1000 (실패 192)
+  gemini-3.1-pro-preview: 400/1000 (실패 247)
+  gemini-3.1-pro-preview: 500/1000 (실패 323)
+  gemini-3.1-pro-preview: 600/1000 (실패 419)
+  gemini-3.1-pro-preview: 700/1000 (실패 519)
+  gemini-3.1-pro-preview: 800/1000 (실패 619)
+  gemini-3.1-pro-preview: 900/1000 (실패 719)
+  gemini-3.1-pro-preview: 1000/1000 (실패 819)
+  -> {"model": "gemini-3.1-pro-preview", "items": 1000, "parse_failures": 819, "total_tokens": 182104, "wall_sec": 1047.93, "median_latency_sec": 6.392, "items_per_sec": 0.2367}
+[gemini-2.5-flash] 1000건
+  gemini-2.5-flash: 100/1000 (실패 76)
+  gemini-2.5-flash: 200/1000 (실패 160)
+  gemini-2.5-flash: 300/1000 (실패 244)
+  gemini-2.5-flash: 400/1000 (실패 326)
+  gemini-2.5-flash: 500/1000 (실패 405)
+  gemini-2.5-flash: 600/1000 (실패 478)
+  gemini-2.5-flash: 700/1000 (실패 555)
+  gemini-2.5-flash: 800/1000 (실패 638)
+  gemini-2.5-flash: 900/1000 (실패 722)
+  gemini-2.5-flash: 1000/1000 (실패 801)
+  -> {"model": "gemini-2.5-flash", "items": 1000, "parse_failures": 801, "total_tokens": 837079, "wall_sec": 681.79, "median_latency_sec": 5.353, "items_per_sec": 1.4667}
+[
+  {
+    "model": "gemini-3.6-flash",
+    "items": 1000,
+    "parse_failures": 0,
+    "total_tokens": 0,
+    "wall_sec": 0.02,
+    "median_latency_sec": null,
+    "items_per_sec": null
+  },
+  {
+    "model": "gemini-3.5-flash",
+    "items": 1000,
+    "parse_failures": 93,
+    "total_tokens": 228148,
+    "wall_sec": 121.09,
+    "median_latency_sec": 3.172,
+    "items_per_sec": 2.494
+  },
+  {
+    "model": "gemini-3.5-flash-lite",
+    "items": 1000,
+    "parse_failures": 0,
+    "total_tokens": 380894,
+    "wall_sec": 385.41,
+    "median_latency_sec": 2.944,
+    "items_per_sec": 2.5635
+  },
+  {
+    "model": "gemini-3.1-pro-preview",
+    "items": 1000,
+    "parse_failures": 819,
+    "total_tokens": 182104,
+    "wall_sec": 1047.93,
+    "median_latency_sec": 6.392,
+    "items_per_sec": 0.2367
+  },
+  {
+    "model": "gemini-2.5-flash",
+    "items": 1000,
+    "parse_failures": 801,
+    "total_tokens": 837079,
+    "wall_sec": 681.79,
+    "median_latency_sec": 5.353,
+    "items_per_sec": 1.4667
+  }
+]
+[gemini-3.6-flash] 1000건
+  -> {"model": "gemini-3.6-flash", "items": 1000, "parse_failures": 0, "total_tokens": 0, "wall_sec": 0.03, "median_latency_sec": null, "items_per_sec": null}
+[gemini-3.5-flash] 1000건
+  gemini-3.5-flash: 1000/1000 (실패 3)
+  -> {"model": "gemini-3.5-flash", "items": 1000, "parse_failures": 3, "total_tokens": 99223, "wall_sec": 74.61, "median_latency_sec": 3.601, "items_per_sec": 1.4341}
+[gemini-3.5-flash-lite] 1000건
+  -> {"model": "gemini-3.5-flash-lite", "items": 1000, "parse_failures": 0, "total_tokens": 0, "wall_sec": 0.03, "median_latency_sec": null, "items_per_sec": null}
+[gemini-3.1-pro-preview] 1000건
+  gemini-3.1-pro-preview: 100/1000 (실패 55)
+  gemini-3.1-pro-preview: 300/1000 (실패 192)
+  gemini-3.1-pro-preview: 400/1000 (실패 247)
+  gemini-3.1-pro-preview: 500/1000 (실패 321)
+  gemini-3.1-pro-preview: 600/1000 (실패 419)
+  gemini-3.1-pro-preview: 700/1000 (실패 519)
+  gemini-3.1-pro-preview: 800/1000 (실패 619)
+  gemini-3.1-pro-preview: 900/1000 (실패 719)
+  gemini-3.1-pro-preview: 1000/1000 (실패 819)
+  -> {"model": "gemini-3.1-pro-preview", "items": 1000, "parse_failures": 819, "total_tokens": 0, "wall_sec": 1195.19, "median_latency_sec": null, "items_per_sec": null}
+[gemini-2.5-flash] 1000건
+  gemini-2.5-flash: 300/1000 (실패 0)
+  gemini-2.5-flash: 400/1000 (실패 0)
+  gemini-2.5-flash: 500/1000 (실패 0)
+  gemini-2.5-flash: 700/1000 (실패 0)
+  gemini-2.5-flash: 800/1000 (실패 0)
+  gemini-2.5-flash: 900/1000 (실패 0)
+  gemini-2.5-flash: 1000/1000 (실패 0)
+  -> {"model": "gemini-2.5-flash", "items": 1000, "parse_failures": 0, "total_tokens": 899785, "wall_sec": 899.2, "median_latency_sec": 6.583, "items_per_sec": 0.8908}
+[
+  {
+    "model": "gemini-3.6-flash",
+    "items": 1000,
+    "parse_failures": 0,
+    "total_tokens": 0,
+    "wall_sec": 0.03,
+    "median_latency_sec": null,
+    "items_per_sec": null
+  },
+  {
+    "model": "gemini-3.5-flash",
+    "items": 1000,
+    "parse_failures": 3,
+    "total_tokens": 99223,
+    "wall_sec": 74.61,
+    "median_latency_sec": 3.601,
+    "items_per_sec": 1.4341
+  },
+  {
+    "model": "gemini-3.5-flash-lite",
+    "items": 1000,
+    "parse_failures": 0,
+    "total_tokens": 0,
+    "wall_sec": 0.03,
+    "median_latency_sec": null,
+    "items_per_sec": null
+  },
+  {
+    "model": "gemini-3.1-pro-preview",
+    "items": 1000,
+    "parse_failures": 819,
+    "total_tokens": 0,
+    "wall_sec": 1195.19,
+    "median_latency_sec": null,
+    "items_per_sec": null
+  },
+  {
+    "model": "gemini-2.5-flash",
+    "items": 1000,
+    "parse_failures": 0,
+    "total_tokens": 899785,
+    "wall_sec": 899.2,
+    "median_latency_sec": 6.583,
+    "items_per_sec": 0.8908
+  }
+]

@@ -6,7 +6,7 @@ AI-Hub 263 감성대화의 7감정 멀티라벨 정답지를 얼마나 재현하
 
 - 프로토콜: [`protocol/evaluation-plan.md`](protocol/evaluation-plan.md), [`protocol/sampling-plan.md`](protocol/sampling-plan.md), [`protocol/candidate-survey.md`](protocol/candidate-survey.md)
 - 표본: `artifacts/manifests/audit-1k.jsonl` (1,000개, seed=42)
-- 최종 리포트: `reports/final-report.md`
+- 최종 리포트: [`reports/final-report.md`](reports/final-report.md)
 
 ## 진행 상태
 
@@ -15,10 +15,10 @@ AI-Hub 263 감성대화의 7감정 멀티라벨 정답지를 얼마나 재현하
 | T1 스캐폴딩·데이터 계약 | 완료 |
 | T2 층화 audit manifest (1,000) | 완료 |
 | T3 공개 SER 후보 5개 확정 | 완료 |
-| T4 Gemini 오디오 트랙 | 미착수 |
-| T5 공개 SER 로컬 추론 | 미착수 |
-| T6 채점·지표 | 미착수 |
-| T7 실패 분석·최종 리포트 | 미착수 |
+| T4 Gemini 오디오 트랙 | 완료 (4/5 전량, 3.1-pro-preview 181/1000 — 일일 쿼터) |
+| T5 공개 SER 로컬 추론 | 완료 |
+| T6 채점·지표 | 완료 |
+| T7 실패 분석·최종 리포트 | 완료 |
 
 ## 실행
 
@@ -53,6 +53,8 @@ uv run pytest -q
 | 층화 축 = release × 감정 양성 여부 | 멀티라벨이라 파티션이 아님 | `release × single_label` 비례배분 + 감정별 양성 ≥20 보충 |
 | 대조군 `gemini-2.5-pro` | 이 API 키에서 HTTP 404 (신규 사용자 제공 종료) | 2.5 세대 대조를 `gemini-2.5-flash` 로 대체 |
 | T3 선정 기준 (a)+(c) 동시 만족 | HF 205개 후보 중 해당 모델 없음. (c) 엄격 적용 시 오픈 SER 최고 수준이 전부 탈락 | 사용자 승인 하에 하이브리드 완화, 사유를 `candidate-survey.md` 에 항목별 기록 |
+| T4 "1,000 × 확정 모델 수 전량 추론" | `gemini-3.1-pro-preview` 는 일일 250건 쿼터라 하루 최대 250건 | 181건 부분 수집으로 종료하고 주 랭킹에서 분리 표기 |
+| T24 "실패는 성능의 일부" | HTTP 429(크레딧 소진)·`maxOutputTokens` 설정 오류로 죽은 건은 모델 성능이 아님 | `failure_kind` 로 `api_error` / `parse_failure` 분리, 설정 오류분은 재실행 |
 | 라벨 상수 재사용 | `gemini-ser-audit` 는 `angry`, gold 는 `anger` | `contract.LABELS` 단일 출처, 튜플 복사 금지 |
 
 ## 알려진 한계

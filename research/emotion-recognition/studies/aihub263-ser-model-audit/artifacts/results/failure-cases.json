@@ -1,0 +1,181 @@
+{
+  "false_positive": {
+    "total": 162,
+    "examples": [
+      {
+        "item_id": "5e437bde0b3f160367c20c6f",
+        "model": "gemini-3.6-flash",
+        "emotion": "neutral",
+        "expected": "negative",
+        "actual_score": 0.9,
+        "votes": 0,
+        "human_mean": 0.0,
+        "single_label": "sadness"
+      },
+      {
+        "item_id": "5e3d3a9633e9ad176cc9bdf8",
+        "model": "gemini-3.6-flash",
+        "emotion": "neutral",
+        "expected": "negative",
+        "actual_score": 0.9,
+        "votes": 0,
+        "human_mean": 0.0,
+        "single_label": "sadness"
+      },
+      {
+        "item_id": "5e38f517ee8206179943d20a",
+        "model": "gemini-3.6-flash",
+        "emotion": "neutral",
+        "expected": "negative",
+        "actual_score": 0.85,
+        "votes": 0,
+        "human_mean": 0.0,
+        "single_label": "sadness"
+      }
+    ]
+  },
+  "false_negative": {
+    "total": 567,
+    "examples": [
+      {
+        "item_id": "5e397c07dbc4b7182a6aa7b3",
+        "model": "gemini-3.6-flash",
+        "emotion": "disgust",
+        "expected": "positive",
+        "actual_score": 0.0,
+        "votes": 5,
+        "human_mean": 1.0,
+        "single_label": "disgust"
+      },
+      {
+        "item_id": "5f850a029e04b149046cc8dd",
+        "model": "gemini-3.6-flash",
+        "emotion": "fear",
+        "expected": "positive",
+        "actual_score": 0.0,
+        "votes": 5,
+        "human_mean": 1.0,
+        "single_label": "fear"
+      },
+      {
+        "item_id": "5e4689c7c38c123b9ec6d6d6",
+        "model": "gemini-3.6-flash",
+        "emotion": "disgust",
+        "expected": "positive",
+        "actual_score": 0.0,
+        "votes": 5,
+        "human_mean": 1.0,
+        "single_label": "disgust"
+      }
+    ]
+  },
+  "label_space_mismatch": {
+    "total": 239,
+    "examples": [
+      {
+        "item_id": "5f708754f8fac448cc0a61ba",
+        "model": "Dpngtm/wav2vec2-emotion-recognition",
+        "emotion": "neutral",
+        "expected": "positive",
+        "actual_score": 0.0,
+        "reason": "모델 라벨 공간에 neutral 이 없다(unmapped_target). 점수 0.0 고정",
+        "votes": 2,
+        "calm_native_prob": 0.012035943567752838
+      },
+      {
+        "item_id": "5e36705f7995ef170fc0e8e7",
+        "model": "Dpngtm/wav2vec2-emotion-recognition",
+        "emotion": "neutral",
+        "expected": "positive",
+        "actual_score": 0.0,
+        "reason": "모델 라벨 공간에 neutral 이 없다(unmapped_target). 점수 0.0 고정",
+        "votes": 2,
+        "calm_native_prob": 0.04177653416991234
+      },
+      {
+        "item_id": "5f78123c111dfd48d40fd59d",
+        "model": "Dpngtm/wav2vec2-emotion-recognition",
+        "emotion": "neutral",
+        "expected": "positive",
+        "actual_score": 0.0,
+        "reason": "모델 라벨 공간에 neutral 이 없다(unmapped_target). 점수 0.0 고정",
+        "votes": 2,
+        "calm_native_prob": 0.007156487554311752
+      }
+    ]
+  },
+  "parse_failure": {
+    "total": 3,
+    "examples": [
+      {
+        "item_id": "5f66126b9e04b149046cb628",
+        "model": "gemini-3.5-flash",
+        "error": "JSONDecodeError: Expecting ',' delimiter: line 1 column 3701 (char 3700)",
+        "finish_reason": "MAX_TOKENS",
+        "usage": {
+          "candidatesTokenCount": 3648,
+          "promptTokenCount": 346,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 161
+            },
+            {
+              "modality": "AUDIO",
+              "tokenCount": 185
+            }
+          ],
+          "serviceTier": "standard",
+          "thoughtsTokenCount": 433,
+          "totalTokenCount": 4427
+        }
+      },
+      {
+        "item_id": "5fbcc326576e9378b67ad048",
+        "model": "gemini-3.5-flash",
+        "error": "JSONDecodeError: Expecting ',' delimiter: line 1 column 3686 (char 3685)",
+        "finish_reason": "MAX_TOKENS",
+        "usage": {
+          "candidatesTokenCount": 3633,
+          "promptTokenCount": 244,
+          "promptTokensDetails": [
+            {
+              "modality": "AUDIO",
+              "tokenCount": 83
+            },
+            {
+              "modality": "TEXT",
+              "tokenCount": 161
+            }
+          ],
+          "serviceTier": "standard",
+          "thoughtsTokenCount": 448,
+          "totalTokenCount": 4325
+        }
+      },
+      {
+        "item_id": "5f924d619e04b149046cdc61",
+        "model": "gemini-3.5-flash",
+        "error": "JSONDecodeError: Expecting ',' delimiter: line 1 column 3778 (char 3777)",
+        "finish_reason": "MAX_TOKENS",
+        "usage": {
+          "candidatesTokenCount": 3725,
+          "promptTokenCount": 246,
+          "promptTokensDetails": [
+            {
+              "modality": "TEXT",
+              "tokenCount": 161
+            },
+            {
+              "modality": "AUDIO",
+              "tokenCount": 85
+            }
+          ],
+          "serviceTier": "standard",
+          "thoughtsTokenCount": 356,
+          "totalTokenCount": 4327
+        }
+      }
+    ]
+  }
+}

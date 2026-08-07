@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
 import json
 import os
 import time
@@ -48,6 +49,9 @@ RESPONSE_SCHEMA: dict[str, Any] = {
 }
 
 
+PROMPT_SHA = hashlib.sha256(PROMPT.encode("utf-8")).hexdigest()[:12]
+
+
 class AudioContractError(ValueError):
     """WAV 가 기대한 포맷이 아니면 조용히 보내지 않는다."""
 
@@ -74,10 +78,15 @@ def read_wav(path: Path) -> bytes:
     return path.read_bytes()
 
 
-# 7개 실수 필드짜리 JSON 은 100 토큰이면 충분하다. 상한을 두지 않으면 모델이
-# 0.000...0 을 수만 자리 뱉는 퇴화 디코딩에 빠져 한 건에 65,000 토큰을 태운다
-# (실측: gemini-3.5-flash 14건, 이 버그가 API 크레딧을 소진시켰다).
-MAX_OUTPUT_TOKENS = 512
+# 상한이 없으면 모델이 0.000...0 을 수만 자리 뱉는 퇴화 디코딩에 빠져 한 건에
+# 65,000 토큰을 태운다(실측: gemini-3.5-flash 14건).
+#
+# 그렇다고 512 로 조이면 안 된다. thinking 토큰이 이 예산을 함께 먹는다.
+# 실측 thoughtsTokenCount 는 ~490 이라 정답에 6~8 토큰만 남아 JSON 이 잘렸다
+# (2.5-flash 801건, 3.5-flash 107건, 3.1-pro 67건이 이렇게 죽었다).
+# thinkingBudget=0 은 3.6-flash·3.5-flash-lite 가 HTTP 400 으로 거부하므로
+# 5개 모델 공통 조건이 될 수 없다. 사고를 남기고 상한만 넉넉히 둔다.
+MAX_OUTPUT_TOKENS = 4096
 
 
 def build_payload(wav_bytes: bytes, temperature: float) -> dict[str, Any]:
@@ -179,7 +188,12 @@ def run_one(
     if target.exists():
         return None
     payload = build_payload(read_wav(audio_root / row["wav_path"]), temperature)
-    record: dict[str, Any] = {"model": model, "item_id": row["item_id"]}
+    record: dict[str, Any] = {
+        "model": model,
+        "item_id": row["item_id"],
+        "prompt_sha": PROMPT_SHA,
+        "max_output_tokens": MAX_OUTPUT_TOKENS,
+    }
     try:
         response, elapsed = call_with_retry(model, key, payload, timeout, max_retries)
         record["latency_sec"] = elapsed
