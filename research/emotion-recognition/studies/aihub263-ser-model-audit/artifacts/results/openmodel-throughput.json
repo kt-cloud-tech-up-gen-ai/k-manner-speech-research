@@ -1,0 +1,27 @@
+[
+  {
+    "coverage": "7/7",
+    "device": "cpu",
+    "failures": 0,
+    "items": 2,
+    "items_per_sec": 0.8241,
+    "mapped_emotions": [
+      "anger",
+      "disgust",
+      "fear",
+      "happiness",
+      "neutral",
+      "sadness",
+      "surprise"
+    ],
+    "repo_id": "emotion2vec/emotion2vec_plus_large",
+    "sec_per_item": 0.5026,
+    "source_labels": 9,
+    "unmapped_source_labels": [
+      "<unk>",
+      "其他/other"
+    ],
+    "unmapped_targets": [],
+    "wall_sec": 2.43
+  }
+]

@@ -3,3 +3,13 @@
   gemini-3.6-flash: 200/1000 (실패 0)
   gemini-3.6-flash: 300/1000 (실패 0)
   gemini-3.6-flash: 400/1000 (실패 0)
+  gemini-3.6-flash: 500/1000 (실패 0)
+  gemini-3.6-flash: 600/1000 (실패 0)
+  gemini-3.6-flash: 700/1000 (실패 0)
+  gemini-3.6-flash: 800/1000 (실패 0)
+  gemini-3.6-flash: 900/1000 (실패 0)
+  gemini-3.6-flash: 1000/1000 (실패 0)
+  -> {"model": "gemini-3.6-flash", "items": 1000, "parse_failures": 0, "total_tokens": 640644, "wall_sec": 774.11, "median_latency_sec": 5.913, "items_per_sec": 1.2918}
+[gemini-3.5-flash] 1000건
+  gemini-3.5-flash: 100/1000 (실패 0)
+  gemini-3.5-flash: 200/1000 (실패 0)

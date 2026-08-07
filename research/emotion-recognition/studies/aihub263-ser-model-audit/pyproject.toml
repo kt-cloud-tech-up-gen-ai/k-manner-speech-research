@@ -20,6 +20,7 @@ openmodel = [
     "llvmlite>=0.44",
     "numba>=0.61",
     "torch>=2.6",
+    "torchaudio>=2.11.0",
     "transformers>=4.51,<5",
 ]
 
