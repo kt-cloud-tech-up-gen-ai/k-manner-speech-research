@@ -15,3 +15,7 @@ datasets/manifests/
 *.wav
 *.zip
 *.npz
+
+.env
+.env.*
+!.env.example

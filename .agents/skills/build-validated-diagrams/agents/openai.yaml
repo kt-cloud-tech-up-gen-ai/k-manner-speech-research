@@ -1,0 +1,4 @@
+interface:
+  display_name: "검증형 다이어그램 설계"
+  short_description: "요구사항 원장과 렌더 QA로 기술 다이어그램 제작"
+  default_prompt: "Use $build-validated-diagrams to design or revise a technical diagram with a frozen constraint ledger and visual QA."

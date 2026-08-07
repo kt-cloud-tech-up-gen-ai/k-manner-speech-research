@@ -1,0 +1,11 @@
+# Codex 프로젝트 로컬 설정 — 이 저장소에서만 적용된다.
+# ~/.codex/config.toml 위에 얹히며, 전역 설정은 건드리지 않는다.
+# 신뢰(trusted) 등록된 저장소에서만 로드된다. 미신뢰 디렉터리에서는 무시됨(2026-08-03 실측).
+
+# 신뢰 저장소의 기본값과 동일하지만, 의도를 명시해 둔다.
+sandbox_mode = "workspace-write"
+
+[sandbox_workspace_write]
+# Claude Code(`claude -p`)를 서브프로세스로 호출하려면 필요.
+# 없으면 api.anthropic.com DNS 조회가 막혀 `API Error: ... (ENOTFOUND)`로 실패한다.
+network_access = true
