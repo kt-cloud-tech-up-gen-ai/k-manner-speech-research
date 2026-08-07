@@ -166,3 +166,30 @@ def test_parse_failures_are_imputed_not_dropped(tmp_path) -> None:
     assert matrix[1] == pytest.approx(baseline[1])
     assert matrix[2] == pytest.approx(baseline[2])
     assert matrix[0, LABELS.index("anger")] == pytest.approx(1.0)
+
+
+def test_small_subgroups_are_skipped_not_quoted() -> None:
+    """몇 건짜리 슬라이스는 지표 대신 skipped 마커를 낸다."""
+    rows = make_rows([("anger", ["anger"])] * 40 + [("sadness", ["sadness"])] * 5)
+    for row in rows[40:]:
+        row["release"] = "release_5"
+    gold = score.gold_arrays(rows)
+    scores = score.prevalence_scores(gold["positive"], gold["mask"])
+    out = score.subgroup_metrics(scores, gold, rows, "release", THRESHOLD)
+    assert out["release_4"]["n"] == 40
+    assert "class_macro_brier" in out["release_4"]
+    assert out["release_5"]["n"] == 5
+    assert out["release_5"]["skipped_small_subgroup"] is True
+    assert "class_macro_brier" not in out["release_5"]
+
+
+def test_subgroup_records_labels_without_positives() -> None:
+    """양성이 0인 감정은 macro-mAP 에서 조용히 빠진다 — 어떤 감정인지 남긴다."""
+    rows = make_rows([("anger", ["anger"])] * 30)
+    gold = score.gold_arrays(rows)
+    scores = score.prevalence_scores(gold["positive"], gold["mask"])
+    out = score.subgroup_metrics(scores, gold, rows, "release", THRESHOLD)
+    entry = out["release_4"]
+    assert entry["n_positives"]["anger"] == 30
+    assert entry["n_positives"]["sadness"] == 0
+    assert set(entry["labels_without_positives"]) == set(LABELS) - {"anger"}

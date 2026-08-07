@@ -55,10 +55,14 @@ openmodel_track:
       loader: transformers
       license: mit
     - repo_id: 3loi/SER-Odyssey-Baseline-WavLM-Categorical
-      loader: transformers
+      # 커스텀 SERModel. config.mean/std 정규화 + forward(x, mask) 가 필요하다.
+      loader: ser_odyssey
       license: mit
     - repo_id: emotion2vec/emotion2vec_plus_large
       loader: funasr  # model.pt + config.yaml, transformers 포맷이 아니다
       license: funasr-model-license
   device: auto  # mps > cpu
   target_sample_rate: 16000
+  # Gemini 트랙과 디렉터리를 분리한다. 두 트랙이 같은 루트를 쓰면
+  # 한쪽 설정만 바뀌었을 때 결과가 조용히 갈라진다.
+  raw_dir: artifacts/results/raw-openmodel

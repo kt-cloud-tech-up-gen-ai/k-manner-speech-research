@@ -149,6 +149,38 @@ def load_predictions(
     return matrix, missing, failures
 
 
+# 이보다 작은 서브그룹은 지표를 내지 않는다. 몇 건짜리 슬라이스에서 나온 수치가
+# 전체 지표와 같은 표에 실리면 리포트가 그것을 근거로 읽히기 때문이다.
+MIN_SUBGROUP_N = 30
+
+
+def positives_per_label(gold: dict[str, np.ndarray]) -> dict[str, int]:
+    return {
+        label: int((gold["positive"][:, i] & gold["mask"][:, i]).sum())
+        for i, label in enumerate(LABELS)
+    }
+
+
+def _subgroup_entry(
+    scores: np.ndarray,
+    gold: dict[str, np.ndarray],
+    idx: np.ndarray,
+    threshold: float,
+) -> dict[str, Any]:
+    subset = {k: v[idx] for k, v in gold.items()}
+    positives = positives_per_label(subset)
+    entry: dict[str, Any] = {"n": int(len(idx)), "n_positives": positives}
+    if len(idx) < MIN_SUBGROUP_N:
+        entry["skipped_small_subgroup"] = True
+        return entry
+    zero = [label for label, count in positives.items() if count == 0]
+    if zero:
+        # macro-mAP 이 해당 감정을 조용히 빼고 평균낸다. 어떤 감정이 빠졌는지 남긴다.
+        entry["labels_without_positives"] = zero
+    entry.update(evaluate(scores[idx], subset, threshold))
+    return entry
+
+
 def subgroup_metrics(
     scores: np.ndarray,
     gold: dict[str, np.ndarray],
@@ -159,8 +191,7 @@ def subgroup_metrics(
     out: dict[str, Any] = {}
     for value in sorted({r[field] for r in rows}):
         idx = np.array([i for i, r in enumerate(rows) if r[field] == value])
-        subset = {k: v[idx] for k, v in gold.items()}
-        out[str(value)] = {"n": int(len(idx)), **evaluate(scores[idx], subset, threshold)}
+        out[str(value)] = _subgroup_entry(scores, gold, idx, threshold)
     return out
 
 
@@ -175,8 +206,7 @@ def fold_subgroup_metrics(
         per_fold: dict[str, Any] = {}
         for value in sorted({r["fold_membership"][fold] for r in rows}):
             idx = np.array([i for i, r in enumerate(rows) if r["fold_membership"][fold] == value])
-            subset = {k: v[idx] for k, v in gold.items()}
-            per_fold[value] = {"n": int(len(idx)), **evaluate(scores[idx], subset, threshold)}
+            per_fold[value] = _subgroup_entry(scores, gold, idx, threshold)
         out.append(per_fold)
     return out
 
@@ -185,7 +215,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=STUDY_ROOT / "configs" / "default.yaml")
     parser.add_argument("--manifest", type=Path, default=None)
-    parser.add_argument("--raw-dir", type=Path, default=None)
+    parser.add_argument("--raw-dir", type=Path, default=None, help="두 트랙 공통 루트로 강제")
     parser.add_argument("--models", nargs="*", default=None)
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--out", type=Path, default=None)
@@ -196,7 +226,11 @@ def main() -> None:
 
     config = yaml.safe_load(args.config.read_text(encoding="utf-8"))
     manifest = args.manifest or (STUDY_ROOT / config["manifest"]["out"])
-    raw_dir = args.raw_dir or (STUDY_ROOT / config["gemini_track"]["raw_dir"])
+    # 트랙마다 raw 루트가 다르다. 모델 id -> 루트로 해석한다.
+    gemini_root = args.raw_dir or (STUDY_ROOT / config["gemini_track"]["raw_dir"])
+    openmodel_root = args.raw_dir or (STUDY_ROOT / config["openmodel_track"]["raw_dir"])
+    root_of = {m: gemini_root for m in config["gemini_track"]["models"]}
+    root_of.update({m["repo_id"]: openmodel_root for m in config["openmodel_track"]["models"]})
     threshold = float(config["evaluation"]["f2_threshold"])
 
     rows = load_manifest(manifest)
@@ -214,6 +248,8 @@ def main() -> None:
         "n_items": len(rows),
         "f2_threshold": threshold,
         "manifest": str(manifest.relative_to(STUDY_ROOT)),
+        "n_positives_per_label": positives_per_label(gold),
+        "min_subgroup_n": MIN_SUBGROUP_N,
         "baseline_prevalence": {
             "scores": {e: float(baseline[0, i]) for i, e in enumerate(LABELS)},
             **evaluate(baseline, gold, threshold),
@@ -222,6 +258,7 @@ def main() -> None:
     }
 
     for model in models:
+        raw_dir = root_of.get(model, gemini_root)
         if not (raw_dir / model).exists():
             continue
         scores, missing, failures = load_predictions(raw_dir, model, rows, baseline)
