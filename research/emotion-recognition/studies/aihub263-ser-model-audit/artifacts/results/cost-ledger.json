@@ -50,6 +50,21 @@
         }
       ],
       "track": "gemini"
+    },
+    {
+      "items": 3,
+      "models": [
+        {
+          "items": 3,
+          "items_per_sec": 0.554,
+          "median_latency_sec": 3.598,
+          "model": "gemini-3.5-flash-lite",
+          "parse_failures": 0,
+          "total_tokens": 873,
+          "wall_sec": 3.61
+        }
+      ],
+      "track": "gemini"
     }
   ]
 }

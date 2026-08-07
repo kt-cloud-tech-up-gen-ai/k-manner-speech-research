@@ -1,10 +1,10 @@
 [
   {
     "coverage": "7/7",
-    "device": "cpu",
+    "device": "mps",
     "failures": 0,
-    "items": 2,
-    "items_per_sec": 0.8241,
+    "items": 1000,
+    "items_per_sec": 0.5399,
     "mapped_emotions": [
       "anger",
       "disgust",
@@ -14,14 +14,84 @@
       "sadness",
       "surprise"
     ],
-    "repo_id": "emotion2vec/emotion2vec_plus_large",
-    "sec_per_item": 0.5026,
-    "source_labels": 9,
+    "repo_id": "firdhokk/speech-emotion-recognition-with-openai-whisper-large-v3",
+    "sec_per_item": 1.8367,
+    "source_labels": 7,
+    "unmapped_source_labels": [],
+    "unmapped_targets": [],
+    "wall_sec": 1852.21
+  },
+  {
+    "coverage": "7/7",
+    "device": "mps",
+    "failures": 0,
+    "items": 1000,
+    "items_per_sec": 9.7603,
+    "mapped_emotions": [
+      "anger",
+      "disgust",
+      "fear",
+      "happiness",
+      "neutral",
+      "sadness",
+      "surprise"
+    ],
+    "repo_id": "Discidius/Speech-Emotion-Classification",
+    "sec_per_item": 0.1019,
+    "source_labels": 8,
     "unmapped_source_labels": [
-      "<unk>",
-      "其他/other"
+      "CAL"
     ],
     "unmapped_targets": [],
-    "wall_sec": 2.43
+    "wall_sec": 102.46
+  },
+  {
+    "coverage": "6/7",
+    "device": "mps",
+    "failures": 0,
+    "items": 1000,
+    "items_per_sec": 10.5317,
+    "mapped_emotions": [
+      "anger",
+      "disgust",
+      "fear",
+      "happiness",
+      "sadness",
+      "surprise"
+    ],
+    "repo_id": "Dpngtm/wav2vec2-emotion-recognition",
+    "sec_per_item": 0.0943,
+    "source_labels": 7,
+    "unmapped_source_labels": [
+      "calm"
+    ],
+    "unmapped_targets": [
+      "neutral"
+    ],
+    "wall_sec": 94.95
+  },
+  {
+    "coverage": "7/7",
+    "device": "mps",
+    "failures": 0,
+    "items": 1000,
+    "items_per_sec": 1.5459,
+    "mapped_emotions": [
+      "anger",
+      "disgust",
+      "fear",
+      "happiness",
+      "neutral",
+      "sadness",
+      "surprise"
+    ],
+    "repo_id": "3loi/SER-Odyssey-Baseline-WavLM-Categorical",
+    "sec_per_item": 0.6463,
+    "source_labels": 8,
+    "unmapped_source_labels": [
+      "Contempt"
+    ],
+    "unmapped_targets": [],
+    "wall_sec": 646.87
   }
 ]

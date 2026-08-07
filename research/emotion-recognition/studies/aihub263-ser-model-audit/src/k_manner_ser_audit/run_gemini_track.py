@@ -34,6 +34,7 @@ PROMPT = (
     "emotion in this utterance. Multiple emotions can score high at the same time, and "
     "all of them can be low. Do not normalise the scores to sum to 1.\n"
     "Emotions: " + ", ".join(LABELS) + ".\n"
+    "Use at most two decimal places for every score (e.g. 0.0, 0.35, 1.0).\n"
     "Reply with JSON only."
 )
 
@@ -73,6 +74,12 @@ def read_wav(path: Path) -> bytes:
     return path.read_bytes()
 
 
+# 7개 실수 필드짜리 JSON 은 100 토큰이면 충분하다. 상한을 두지 않으면 모델이
+# 0.000...0 을 수만 자리 뱉는 퇴화 디코딩에 빠져 한 건에 65,000 토큰을 태운다
+# (실측: gemini-3.5-flash 14건, 이 버그가 API 크레딧을 소진시켰다).
+MAX_OUTPUT_TOKENS = 512
+
+
 def build_payload(wav_bytes: bytes, temperature: float) -> dict[str, Any]:
     """요청 body. 오디오와 라벨 집합 외의 어떤 항목 메타데이터도 넣지 않는다."""
     return {
@@ -93,6 +100,7 @@ def build_payload(wav_bytes: bytes, temperature: float) -> dict[str, Any]:
             "temperature": temperature,
             "responseMimeType": "application/json",
             "responseSchema": RESPONSE_SCHEMA,
+            "maxOutputTokens": MAX_OUTPUT_TOKENS,
         },
     }
 
@@ -180,12 +188,18 @@ def run_one(
         try:
             record["scores"] = parse_scores(response)
             record["parse_failure"] = None
+            record["failure_kind"] = None
         except (ValueError, TypeError, json.JSONDecodeError) as error:
+            # 모델이 낸 응답을 우리가 못 읽은 것 — 모델 성능의 일부다.
             record["scores"] = None
             record["parse_failure"] = f"{type(error).__name__}: {error}"
-    except Exception as error:  # 네트워크·HTTP 최종 실패도 성능의 일부로 기록한다
+            record["failure_kind"] = "parse_failure"
+    except Exception as error:
+        # HTTP·네트워크 장애는 우리 인프라 문제이지 모델 성능이 아니다.
+        # 별도 종류로 남겨 채점에서 분리 집계하고, 재실행 대상으로 삼는다.
         record["scores"] = None
         record["parse_failure"] = f"{type(error).__name__}: {error}"
+        record["failure_kind"] = "api_error"
     target.write_text(
         json.dumps(record, ensure_ascii=False, sort_keys=True), encoding="utf-8"
     )

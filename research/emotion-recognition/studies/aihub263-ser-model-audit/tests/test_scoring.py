@@ -159,8 +159,11 @@ def test_parse_failures_are_imputed_not_dropped(tmp_path) -> None:
     )
     # rows[2] 는 파일 자체가 없다.
 
-    matrix, missing, failures = score.load_predictions(tmp_path / "raw", "m", rows, baseline)
-    assert len(failures) == 2
+    matrix, missing, failures, api_errors = score.load_predictions(
+        tmp_path / "raw", "m", rows, baseline
+    )
+    assert len(failures) == 1  # 모델 응답 문제
+    assert len(api_errors) == 1  # 파일 부재
     assert missing == [rows[2]["item_id"]]
     assert matrix.shape == (3, len(LABELS))  # 행이 삭제되지 않는다
     assert matrix[1] == pytest.approx(baseline[1])
@@ -193,3 +196,31 @@ def test_subgroup_records_labels_without_positives() -> None:
     assert entry["n_positives"]["anger"] == 30
     assert entry["n_positives"]["sadness"] == 0
     assert set(entry["labels_without_positives"]) == set(LABELS) - {"anger"}
+
+
+def test_api_errors_are_separated_from_parse_failures(tmp_path) -> None:
+    """HTTP 429 는 모델 성능이 아니라 우리 인프라 장애다."""
+    import json
+
+    rows = make_rows([("anger", ["anger"]), ("sadness", ["sadness"])])
+    gold = score.gold_arrays(rows)
+    baseline = score.prevalence_scores(gold["positive"], gold["mask"])
+    raw = tmp_path / "raw" / "m"
+    raw.mkdir(parents=True)
+    (raw / f"{rows[0]['item_id']}.json").write_text(
+        json.dumps({"scores": None, "parse_failure": "RuntimeError: HTTP 429: credits depleted"})
+    )
+    (raw / f"{rows[1]['item_id']}.json").write_text(
+        json.dumps({"scores": None, "parse_failure": "ValueError: 라벨 누락"})
+    )
+    _, _, failures, api_errors = score.load_predictions(tmp_path / "raw", "m", rows, baseline)
+    assert list(api_errors) == [rows[0]["item_id"]]
+    assert list(failures) == [rows[1]["item_id"]]
+
+
+def test_classify_failure_prefers_explicit_kind() -> None:
+    assert score.classify_failure({"failure_kind": "api_error"}) == "api_error"
+    assert score.classify_failure({"failure_kind": "parse_failure"}) == "parse_failure"
+    # 필드가 없던 시절 파일은 메시지로 추론한다.
+    assert score.classify_failure({"parse_failure": "RuntimeError: HTTP 429: x"}) == "api_error"
+    assert score.classify_failure({"parse_failure": "JSONDecodeError: x"}) == "parse_failure"

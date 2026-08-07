@@ -128,25 +128,51 @@ def evaluate(
     }
 
 
+API_ERROR_PREFIXES = ("RuntimeError: HTTP", "URLError", "TimeoutError", "ConnectionError")
+
+
+def classify_failure(record: dict[str, Any]) -> str:
+    """`parse_failure`(모델 성능) 와 `api_error`(우리 인프라) 를 가른다.
+
+    계획서 T24 의 "실패도 성능의 일부" 규정은 모델의 거부·깨진 응답을 뜻한다.
+    HTTP 429(크레딧 소진)나 네트워크 장애는 모델 역량과 무관하므로 같이 세면
+    지표가 우리 결제 상태를 측정하게 된다.
+    """
+    kind = record.get("failure_kind")
+    if kind:
+        return kind
+    message = record.get("parse_failure") or ""
+    return "api_error" if message.startswith(API_ERROR_PREFIXES) else "parse_failure"
+
+
 def load_predictions(
     raw_dir: Path, model: str, rows: list[dict[str, Any]], fallback: np.ndarray
-) -> tuple[np.ndarray, list[str], dict[str, str]]:
-    """모델 예측 행렬. 파싱 실패 항목은 prevalence 값으로 대체하고 사유를 기록한다."""
+) -> tuple[np.ndarray, list[str], dict[str, str], dict[str, str]]:
+    """모델 예측 행렬.
+
+    `parse_failure` 는 prevalence 로 대체해 지표에 남긴다(성능의 일부).
+    `api_error` 와 결과 파일 부재도 대체하되 별도로 세어 리포트에서 분리한다.
+    """
     matrix = fallback.copy()
     failures: dict[str, str] = {}
+    api_errors: dict[str, str] = {}
     missing: list[str] = []
     for index, row in enumerate(rows):
         path = raw_dir / model / f"{row['item_id']}.json"
         if not path.exists():
             missing.append(row["item_id"])
-            failures[row["item_id"]] = "missing_response_file"
+            api_errors[row["item_id"]] = "missing_response_file"
             continue
         record = json.loads(path.read_text(encoding="utf-8"))
         if record.get("scores"):
             matrix[index] = [float(record["scores"][e]) for e in LABELS]
+            continue
+        message = record.get("parse_failure") or "unknown"
+        if classify_failure(record) == "api_error":
+            api_errors[row["item_id"]] = message
         else:
-            failures[row["item_id"]] = record.get("parse_failure") or "unknown"
-    return matrix, missing, failures
+            failures[row["item_id"]] = message
+    return matrix, missing, failures, api_errors
 
 
 # 이보다 작은 서브그룹은 지표를 내지 않는다. 몇 건짜리 슬라이스에서 나온 수치가
@@ -261,17 +287,30 @@ def main() -> None:
         raw_dir = root_of.get(model, gemini_root)
         if not (raw_dir / model).exists():
             continue
-        scores, missing, failures = load_predictions(raw_dir, model, rows, baseline)
+        scores, missing, failures, api_errors = load_predictions(raw_dir, model, rows, baseline)
+        scored = len(rows) - len(api_errors)
         entry: dict[str, Any] = {
             **evaluate(scores, gold, threshold),
             "parse_failure_count": len(failures),
             "parse_failure_rate": len(failures) / len(rows),
-            "missing_response_count": len(missing),
             "parse_failure_kinds": dict(
                 Counter(v.split(":")[0] for v in failures.values())
             ),
-            "imputed_with_prevalence": len(failures),
+            # 인프라 장애는 모델 성능이 아니다. 분리해 세고 지표 해석에 경고를 남긴다.
+            "api_error_count": len(api_errors),
+            "api_error_kinds": dict(
+                Counter(v.split(":")[0] for v in api_errors.values())
+            ),
+            "missing_response_count": len(missing),
+            "scored_items": scored,
+            "coverage": scored / len(rows),
+            "imputed_with_prevalence": len(failures) + len(api_errors),
         }
+        if api_errors:
+            entry["warning"] = (
+                f"{len(api_errors)}/{len(rows)}건이 API 장애로 미수집이며 prevalence 로 "
+                "대체됐다. 이 모델의 지표는 베이스라인 쪽으로 끌려 있어 다른 모델과 직접 비교할 수 없다."
+            )
         if args.subgroups:
             entry["by_release"] = subgroup_metrics(scores, gold, rows, "release", threshold)
             entry["by_quality"] = subgroup_metrics(scores, gold, rows, "quality_decision", threshold)
