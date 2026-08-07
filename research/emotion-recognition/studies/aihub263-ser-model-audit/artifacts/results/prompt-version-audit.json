@@ -1,0 +1,36 @@
+{
+  "cutoff_unix": 1786076909.0,
+  "discriminator": "file mtime vs commit 82916cb (프롬프트에 소수점 문구 추가)",
+  "models": {
+    "gemini-2.5-flash": {
+      "new_prompt": 1000,
+      "old_prompt": 0,
+      "total": 1000
+    },
+    "gemini-3.1-pro-preview": {
+      "new_prompt": 1000,
+      "old_prompt": 0,
+      "total": 1000
+    },
+    "gemini-3.5-flash": {
+      "new_prompt": 313,
+      "old_prompt": 687,
+      "total": 1000
+    },
+    "gemini-3.5-flash-lite": {
+      "new_prompt": 988,
+      "old_prompt": 12,
+      "total": 1000
+    },
+    "gemini-3.6-flash": {
+      "new_prompt": 0,
+      "old_prompt": 1000,
+      "total": 1000
+    }
+  },
+  "new_prompt_sha": "de29d5488395",
+  "totals": {
+    "new_prompt": 3301,
+    "old_prompt": 1699
+  }
+}

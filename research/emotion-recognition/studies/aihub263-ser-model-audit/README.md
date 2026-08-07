@@ -29,7 +29,8 @@ uv sync --group dev
 # T2: 표본 재생성 (결정적 — 기존 파일과 바이트 동일해야 한다)
 uv run python -m k_manner_ser_audit.build_manifest
 
-uv run pytest -q
+uv run pytest -q            # 59건 (리포트 수치 출처 양방향 검증 포함)
+uv run pytest -q -m network # HF/Gemini 실측 대조
 ```
 
 ## 원천 데이터와의 관계

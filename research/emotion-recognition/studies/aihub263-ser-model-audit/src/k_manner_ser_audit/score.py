@@ -259,6 +259,7 @@ def main() -> None:
     root_of.update({m["repo_id"]: openmodel_root for m in config["openmodel_track"]["models"]})
     threshold = float(config["evaluation"]["f2_threshold"])
 
+    manifest = manifest.resolve()
     rows = load_manifest(manifest)
     if args.limit:
         rows = rows[: args.limit]
@@ -273,7 +274,11 @@ def main() -> None:
     report: dict[str, Any] = {
         "n_items": len(rows),
         "f2_threshold": threshold,
-        "manifest": str(manifest.relative_to(STUDY_ROOT)),
+        "manifest": str(
+            manifest.relative_to(STUDY_ROOT)
+            if manifest.is_relative_to(STUDY_ROOT)
+            else manifest
+        ),
         "n_positives_per_label": positives_per_label(gold),
         "min_subgroup_n": MIN_SUBGROUP_N,
         "baseline_prevalence": {

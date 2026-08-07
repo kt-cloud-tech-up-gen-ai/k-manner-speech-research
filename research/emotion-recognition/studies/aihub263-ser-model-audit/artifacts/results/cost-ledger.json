@@ -1,42 +1,60 @@
 {
+  "discarded_attempts": {
+    "discarded_records": {
+      "config_bug_max_tokens_512": 975,
+      "http_429_credits_depleted": 1058
+    },
+    "max_single_call_cause": "maxOutputTokens 상한 없이 responseSchema NUMBER 필드에서 퇴화 디코딩 발생 (0.000...0 을 수만 자리 출력). gemini-3.5-flash.",
+    "max_single_call_tokens_observed": 65909,
+    "note": "폐기된 시도의 실측 집계. 해당 응답 파일은 purge 로 삭제돼 재계산이 불가능하며, 아래는 삭제 직전 시점에 집계한 값이다. 실제 과금 물량은 grand_total_tokens 보다 크다.",
+    "tally_at_first_stop_tokens": 2145498,
+    "tally_at_second_stop_tokens": 3774596
+  },
+  "files_total": 5000,
   "grand_total_tokens": 3038602,
   "models": {
     "gemini-2.5-flash": {
       "candidates": 55321,
-      "items_recorded": 1000,
+      "files": 1000,
       "prompt": 356789,
+      "successful_items": 1000,
       "thoughts": 642204,
       "total": 1054314
     },
     "gemini-3.1-pro-preview": {
       "candidates": 13628,
-      "items_recorded": 1000,
+      "files": 1000,
       "prompt": 54141,
+      "successful_items": 181,
       "thoughts": 57851,
       "total": 125620
     },
     "gemini-3.5-flash": {
       "candidates": 147286,
-      "items_recorded": 1000,
+      "files": 1000,
       "prompt": 292848,
+      "successful_items": 997,
       "thoughts": 393055,
       "total": 833189
     },
     "gemini-3.5-flash-lite": {
       "candidates": 71093,
-      "items_recorded": 1000,
+      "files": 1000,
       "prompt": 313742,
+      "successful_items": 1000,
       "thoughts": 0,
       "total": 384835
     },
     "gemini-3.6-flash": {
       "candidates": 58121,
-      "items_recorded": 1000,
+      "files": 1000,
       "prompt": 283052,
+      "successful_items": 1000,
       "thoughts": 299471,
       "total": 640644
     }
   },
   "note": "실측 토큰 사용량. 단가는 계약별로 달라 금액 환산은 하지 않는다.",
+  "successful_items_total": 4178,
   "track": "gemini"
 }
