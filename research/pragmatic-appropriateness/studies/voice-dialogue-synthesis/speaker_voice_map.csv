@@ -1,0 +1,201 @@
+﻿source_file,speaker,gender,age_group,voice,confidence,rationale
+doyoon_youngik_scenario_01.json,도윤,남성,20~30대,onyx,high,관계 설명 '잘생겼다' 언급
+doyoon_youngik_scenario_01.json,영익,남성,20~30대,ash,high,남성 이름 전형
+doyoon_youngik_scenario_02.json,도윤,남성,20~30대,onyx,high,관계 설명 '잘생겼다' 언급
+doyoon_youngik_scenario_02.json,영익,남성,20~30대,ash,high,남성 이름 전형
+doyoon_youngik_scenario_03.json,도윤,남성,20~30대,onyx,high,관계 설명 '잘생겼다' 언급
+doyoon_youngik_scenario_03.json,영익,남성,20~30대,ash,high,남성 이름 전형
+doyoon_youngik_scenario_04.json,도윤,남성,20~30대,onyx,high,관계 설명 '잘생겼다' 언급
+doyoon_youngik_scenario_04.json,영익,남성,20~30대,ash,high,남성 이름 전형
+doyoon_youngik_scenario_05.json,도윤,남성,20~30대,onyx,high,관계 설명 '잘생겼다' 언급
+doyoon_youngik_scenario_05.json,영익,남성,20~30대,ash,high,남성 이름 전형
+doyoon_youngik_scenario_06.json,도윤,남성,20~30대,onyx,high,관계 설명 '잘생겼다' 언급
+doyoon_youngik_scenario_06.json,영익,남성,20~30대,ash,high,남성 이름 전형
+doyoon_youngik_scenario_07.json,도윤,남성,20~30대,onyx,high,관계 설명 '잘생겼다' 언급
+doyoon_youngik_scenario_07.json,영익,남성,20~30대,ash,high,남성 이름 전형
+doyoon_youngik_scenario_08.json,도윤,남성,20~30대,onyx,high,관계 설명 '잘생겼다' 언급
+doyoon_youngik_scenario_08.json,영익,남성,20~30대,ash,high,남성 이름 전형
+doyoon_youngik_scenario_09.json,도윤,남성,20~30대,onyx,high,관계 설명 '잘생겼다' 언급
+doyoon_youngik_scenario_09.json,영익,남성,20~30대,ash,high,남성 이름 전형
+doyoon_youngik_scenario_10.json,도윤,남성,20~30대,onyx,high,관계 설명 '잘생겼다' 언급
+doyoon_youngik_scenario_10.json,영익,남성,20~30대,ash,high,남성 이름 전형
+expanded_scenario_001.json,서연,여성,20~30대,nova,high,이름 전형성
+expanded_scenario_001.json,준호,남성,20~30대,echo,high,이름 전형성
+expanded_scenario_002.json,민재,남성,20~30대,echo,high,이름 전형성
+expanded_scenario_002.json,하은,여성,20~30대,sage,high,이름 전형성
+expanded_scenario_003.json,지우,여성,20~30대,nova,low,유니섹스 이름
+expanded_scenario_003.json,현수,남성,20~30대,ash,high,이름 전형성
+expanded_scenario_004.json,수빈,여성,20~30대,coral,low,유니섹스 이름
+expanded_scenario_004.json,예린,여성,20~30대,nova,high,이름 전형성
+expanded_scenario_005.json,나연,여성,20~30대,shimmer,high,이름 전형성
+expanded_scenario_005.json,태호,남성,20~30대,echo,high,이름 전형성
+expanded_scenario_006.json,다은,여성,20~30대,shimmer,high,이름 전형성
+expanded_scenario_006.json,시우,남성,20~30대,verse,high,이름 전형성
+expanded_scenario_007.json,건우,남성,20~30대,ash,high,이름 전형성
+expanded_scenario_007.json,유진,여성,20~30대,shimmer,low,유니섹스 이름
+expanded_scenario_008.json,소민,여성,20~30대,sage,high,이름 전형성
+expanded_scenario_008.json,재민,남성,20~30대,echo,high,이름 전형성
+expanded_scenario_009.json,도현,남성,20~30대,verse,high,이름 전형성
+expanded_scenario_009.json,은채,여성,20~30대,nova,high,이름 전형성
+expanded_scenario_010.json,서아,여성,20~30대,shimmer,high,이름 전형성
+expanded_scenario_010.json,지훈,남성,20~30대,onyx,high,이름 전형성
+expanded_scenario_011.json,예준,남성,20~30대,echo,high,이름 전형성
+expanded_scenario_011.json,채원,여성,20~30대,sage,high,이름 전형성
+expanded_scenario_012.json,민서,여성,20~30대,shimmer,low,유니섹스 이름
+expanded_scenario_012.json,하준,남성,20~30대,ash,high,이름 전형성
+expanded_scenario_013.json,수아,여성,20~30대,coral,high,이름 전형성
+expanded_scenario_013.json,정우,남성,20~30대,echo,high,이름 전형성
+expanded_scenario_014.json,동현,남성,20~30대,ash,high,이름 전형성
+expanded_scenario_014.json,아린,여성,20~30대,nova,high,이름 전형성
+expanded_scenario_015.json,성민,남성,20~30대,ash,high,이름 전형성
+expanded_scenario_015.json,유나,여성,20~30대,sage,high,이름 전형성
+expanded_scenario_016.json,민규,남성,20~30대,verse,high,이름 전형성
+expanded_scenario_016.json,혜진,여성,20~30대,nova,high,이름 전형성
+expanded_scenario_017.json,가은,여성,20~30대,sage,high,이름 전형성
+expanded_scenario_017.json,준서,남성,20~30대,verse,high,이름 전형성
+expanded_scenario_018.json,지민,여성,20~30대,nova,low,유니섹스 이름
+expanded_scenario_018.json,태윤,남성,20~30대,onyx,high,이름 전형성
+expanded_scenario_019.json,미영,여성,40~50대,coral,high,이름 전형성
+expanded_scenario_019.json,주원,남성,40~50대,verse,low,유니섹스 이름
+expanded_scenario_020.json,다희,여성,20~30대,shimmer,high,이름 전형성
+expanded_scenario_020.json,상호,남성,20~30대,verse,high,이름 전형성
+expanded_scenario_021.json,세은,여성,20~30대,sage,high,이름 전형성
+expanded_scenario_021.json,윤호,남성,20~30대,onyx,high,이름 전형성
+expanded_scenario_022.json,보라,여성,20~30대,shimmer,high,이름 전형성
+expanded_scenario_022.json,승현,남성,20~30대,echo,high,이름 전형성
+expanded_scenario_023.json,광수,남성,20~30대,verse,high,이름 전형성
+expanded_scenario_023.json,지연,여성,20~30대,shimmer,high,이름 전형성
+expanded_scenario_024.json,나희,여성,20~30대,sage,high,이름 전형성
+expanded_scenario_024.json,우진,남성,20~30대,onyx,high,이름 전형성
+expanded_scenario_025.json,소라,여성,20~30대,shimmer,high,이름 전형성
+expanded_scenario_025.json,찬영,남성,20~30대,onyx,high,이름 전형성
+expanded_scenario_026.json,도경,남성,20~30대,echo,low,유니섹스 이름
+expanded_scenario_026.json,현아,여성,20~30대,shimmer,high,이름 전형성
+expanded_scenario_027.json,성호,남성,20~30대,onyx,high,이름 전형성
+expanded_scenario_027.json,지수,여성,20~30대,coral,low,유니섹스 이름
+expanded_scenario_028.json,수경,여성,20~30대,sage,high,이름 전형성
+expanded_scenario_028.json,정민,남성,20~30대,verse,low,유니섹스 이름
+expanded_scenario_029.json,라희,여성,20~30대,shimmer,high,이름 전형성
+expanded_scenario_029.json,은호,남성,20~30대,ash,high,이름 전형성
+expanded_scenario_030.json,재영,남성,20~30대,onyx,low,유니섹스 이름
+expanded_scenario_030.json,혜원,여성,20~30대,sage,high,이름 전형성
+expanded_scenario_031.json,다정,여성,20~30대,shimmer,high,이름 전형성
+expanded_scenario_031.json,민호,남성,20~30대,verse,high,이름 전형성
+expanded_scenario_032.json,기태,남성,40~50대,verse,high,이름 전형성
+expanded_scenario_032.json,선희,여성,40~50대,coral,high,이름 전형성
+expanded_scenario_033.json,유림,여성,20~30대,shimmer,high,이름 전형성
+expanded_scenario_033.json,태경,남성,20~30대,verse,low,유니섹스 이름
+expanded_scenario_034.json,준혁,남성,40~50대,ash,high,이름 전형성
+expanded_scenario_034.json,지안,여성,40~50대,coral,high,이름 전형성
+expanded_scenario_035.json,정연,여성,20~30대,sage,low,유니섹스 이름
+expanded_scenario_035.json,하린,여성,20~30대,shimmer,high,이름 전형성
+expanded_scenario_036.json,민아,여성,40~50대,coral,high,이름 전형성
+expanded_scenario_036.json,은정,여성,40~50대,nova,high,이름 전형성
+expanded_scenario_037.json,서준,남성,20~30대,ash,high,관계 설명 '형'
+expanded_scenario_037.json,지혜,여성,20~30대,nova,low,이름은 여성 전형이나 관계 표기 '형-동생'과 충돌 — 검수 필요
+expanded_scenario_038.json,민지,여성,20~30대,shimmer,high,이름 전형성
+expanded_scenario_038.json,소영,여성,20~30대,coral,high,이름 전형성
+expanded_scenario_039.json,예진,여성,20~30대,sage,high,관계 설명 '예비신부'
+expanded_scenario_039.json,현우,남성,20~30대,echo,high,관계 설명 '예비신랑'
+expanded_scenario_040.json,수현,남성,20~30대,verse,low,유니섹스 이름 — 자녀 관계로 성별 단서 없음
+expanded_scenario_040.json,지원,여성,20~30대,sage,low,유니섹스 이름 — 자녀 관계로 성별 단서 없음
+expanded_scenario_041.json,다솔,여성,20~30대,nova,low,유니섹스 이름
+expanded_scenario_041.json,윤재,남성,20~30대,echo,high,이름 전형성
+expanded_scenario_042.json,진우,남성,20~30대,onyx,high,이름 전형성
+expanded_scenario_042.json,채린,여성,20~30대,shimmer,high,이름 전형성
+expanded_scenario_043.json,건희,남성,20~30대,ash,low,유니섹스 이름
+expanded_scenario_043.json,유미,여성,20~30대,shimmer,high,이름 전형성
+expanded_scenario_044.json,영숙,여성,40~50대,shimmer,high,관계 설명 '이모'
+expanded_scenario_044.json,혜림,여성,40~50대,nova,high,이름 전형성
+expanded_scenario_045.json,민경,여성,20~30대,nova,high,이름 전형성
+expanded_scenario_045.json,지환,남성,20~30대,ash,high,이름 전형성
+expanded_scenario_046.json,준영,남성,20~30대,ash,high,이름 전형성
+expanded_scenario_046.json,하나,여성,20~30대,shimmer,high,이름 전형성
+expanded_scenario_047.json,수진,여성,20~30대,coral,high,이름 전형성
+expanded_scenario_047.json,철민,남성,20~30대,onyx,high,이름 전형성
+expanded_scenario_048.json,나경,여성,20~30대,coral,high,이름 전형성
+expanded_scenario_048.json,동욱,남성,20~30대,ash,high,이름 전형성
+expanded_scenario_049.json,예지,여성,20~30대,coral,high,이름 전형성
+expanded_scenario_049.json,태성,남성,20~30대,echo,high,이름 전형성
+expanded_scenario_050.json,세진,여성,20~30대,sage,low,유니섹스 이름
+expanded_scenario_050.json,아영,여성,20~30대,coral,high,이름 전형성
+expanded_scenario_051.json,미라,여성,20~30대,shimmer,high,이름 전형성
+expanded_scenario_051.json,희준,남성,20~30대,ash,high,이름 전형성
+expanded_scenario_052.json,윤서,여성,40~50대,sage,high,이름 전형성
+expanded_scenario_052.json,재호,남성,40~50대,echo,high,이름 전형성
+expanded_scenario_053.json,상민,남성,40~50대,ash,high,이름 전형성
+expanded_scenario_053.json,은비,여성,40~50대,sage,high,이름 전형성
+expanded_scenario_054.json,주희,여성,20~30대,shimmer,high,이름 전형성
+expanded_scenario_054.json,혜성,남성,20~30대,onyx,low,유니섹스 이름
+expanded_scenario_055.json,로하,여성,20~30대,shimmer,low,드문 이름
+expanded_scenario_055.json,민석,남성,20~30대,echo,high,이름 전형성
+expanded_scenario_056.json,수연,여성,20~30대,sage,high,이름 전형성
+expanded_scenario_056.json,재원,남성,20~30대,onyx,low,유니섹스 이름
+expanded_scenario_057.json,동하,남성,20~30대,echo,high,이름 전형성
+expanded_scenario_057.json,세라,여성,20~30대,sage,high,이름 전형성
+expanded_scenario_058.json,규민,남성,20~30대,onyx,low,유니섹스 이름
+expanded_scenario_058.json,다인,여성,20~30대,sage,high,이름 전형성
+expanded_scenario_059.json,가람,여성,20~30대,nova,low,유니섹스 이름
+expanded_scenario_059.json,윤지,여성,20~30대,coral,high,이름 전형성
+expanded_scenario_060.json,보미,여성,20~30대,shimmer,high,이름 전형성
+expanded_scenario_060.json,정호,남성,20~30대,echo,high,이름 전형성
+expanded_scenario_061.json,소희,여성,20~30대,shimmer,high,이름 전형성
+expanded_scenario_061.json,해준,남성,20~30대,onyx,high,이름 전형성
+expanded_scenario_062.json,아라,여성,20~30대,sage,high,이름 전형성
+expanded_scenario_062.json,진석,남성,20~30대,onyx,high,이름 전형성
+expanded_scenario_063.json,미정,여성,40~50대,nova,high,이름 전형성
+expanded_scenario_063.json,현정,여성,40~50대,sage,high,이름 전형성
+expanded_scenario_064.json,우성,남성,20~30대,verse,high,이름 전형성
+expanded_scenario_064.json,정아,여성,20~30대,sage,high,이름 전형성
+expanded_scenario_065.json,미소,여성,20~30대,nova,high,이름 전형성
+expanded_scenario_065.json,형준,남성,20~30대,onyx,high,이름 전형성
+expanded_scenario_066.json,승우,남성,20~30대,ash,high,이름 전형성
+expanded_scenario_066.json,예은,여성,20~30대,nova,high,이름 전형성
+expanded_scenario_067.json,규리,여성,20~30대,shimmer,high,이름 전형성
+expanded_scenario_067.json,태민,남성,20~30대,verse,high,이름 전형성
+expanded_scenario_068.json,선우,남성,20~30대,ash,low,유니섹스 이름
+expanded_scenario_068.json,은주,여성,20~30대,coral,high,이름 전형성
+expanded_scenario_069.json,도희,여성,20~30대,nova,high,이름 전형성
+expanded_scenario_069.json,재석,남성,20~30대,ash,high,이름 전형성
+expanded_scenario_070.json,민찬,남성,20~30대,verse,high,이름 전형성
+expanded_scenario_070.json,하영,여성,20~30대,shimmer,low,유니섹스 이름
+expanded_scenario_071.json,석진,남성,20~30대,verse,high,이름 전형성
+expanded_scenario_071.json,윤아,여성,20~30대,nova,high,이름 전형성
+expanded_scenario_072.json,주미,여성,20~30대,sage,high,이름 전형성
+expanded_scenario_072.json,현진,여성,20~30대,coral,low,유니섹스 이름
+expanded_scenario_073.json,예슬,여성,20~30대,nova,high,이름 전형성
+expanded_scenario_073.json,창수,남성,20~30대,ash,high,이름 전형성
+expanded_scenario_074.json,명진,남성,20~30대,verse,low,유니섹스 이름
+expanded_scenario_074.json,시현,여성,20~30대,sage,low,유니섹스 이름
+expanded_scenario_075.json,경민,남성,20~30대,ash,low,유니섹스 이름
+expanded_scenario_075.json,수희,여성,20~30대,coral,high,이름 전형성
+expanded_scenario_076.json,원준,남성,20~30대,verse,high,이름 전형성
+expanded_scenario_076.json,지영,여성,20~30대,sage,high,이름 전형성
+expanded_scenario_077.json,다빈,여성,20~30대,shimmer,low,유니섹스 이름
+expanded_scenario_077.json,수정,여성,20~30대,coral,high,이름 전형성
+expanded_scenario_078.json,병철,남성,20~30대,echo,high,이름 전형성
+expanded_scenario_078.json,연희,여성,20~30대,sage,high,이름 전형성
+expanded_scenario_079.json,가현,여성,20~30대,coral,high,이름 전형성
+expanded_scenario_079.json,은성,남성,20~30대,onyx,low,유니섹스 이름
+expanded_scenario_080.json,민구,남성,20~30대,echo,high,이름 전형성
+expanded_scenario_080.json,혜나,여성,20~30대,coral,high,이름 전형성
+expanded_scenario_081.json,소정,여성,20~30대,coral,high,이름 전형성
+expanded_scenario_081.json,진호,남성,20~30대,echo,high,이름 전형성
+expanded_scenario_082.json,우람,남성,20~30대,verse,high,이름 전형성
+expanded_scenario_082.json,지선,여성,20~30대,coral,high,이름 전형성
+expanded_scenario_083.json,나래,여성,20~30대,nova,high,이름 전형성
+expanded_scenario_083.json,해성,남성,20~30대,echo,low,유니섹스 이름
+expanded_scenario_084.json,서현,여성,20~30대,nova,high,이름 전형성
+expanded_scenario_084.json,태일,남성,20~30대,ash,high,이름 전형성
+expanded_scenario_085.json,범수,남성,20~30대,echo,high,이름 전형성
+expanded_scenario_085.json,유정,여성,20~30대,nova,high,이름 전형성
+expanded_scenario_086.json,민혁,남성,20~30대,onyx,high,이름 전형성
+expanded_scenario_086.json,찬미,여성,20~30대,coral,high,이름 전형성
+expanded_scenario_087.json,기원,남성,20~30대,echo,low,유니섹스 이름
+expanded_scenario_087.json,승아,여성,20~30대,shimmer,high,이름 전형성
+expanded_scenario_088.json,윤성,남성,20~30대,verse,high,이름 전형성
+expanded_scenario_088.json,재희,여성,20~30대,coral,low,유니섹스 이름
+expanded_scenario_089.json,나영,여성,20~30대,nova,high,이름 전형성
+expanded_scenario_089.json,도훈,남성,20~30대,ash,high,이름 전형성
+expanded_scenario_090.json,정수,남성,20~30대,onyx,low,유니섹스 이름
+expanded_scenario_090.json,해인,여성,20~30대,nova,low,유니섹스 이름
