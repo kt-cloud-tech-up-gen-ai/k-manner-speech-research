@@ -39,6 +39,7 @@ gemini_track:
   temperature: 0.0
   timeout_sec: 180
   max_retries: 3
+  concurrency: 8
   raw_dir: artifacts/results/raw
 
 openmodel_track:

@@ -1,0 +1,311 @@
+{
+  "baseline_prevalence": {
+    "class_macro_brier": 0.07435714285714286,
+    "macro_f2": 0.11904761904761905,
+    "macro_map": 0.5111111111111111,
+    "per_label": {
+      "average_precision": {
+        "anger": 0.45,
+        "disgust": NaN,
+        "fear": NaN,
+        "happiness": NaN,
+        "neutral": 0.75,
+        "sadness": 0.3333333333333333,
+        "surprise": NaN
+      },
+      "brier": {
+        "anger": 0.168,
+        "disgust": 0.0,
+        "fear": 0.008000000000000002,
+        "happiness": 0.0,
+        "neutral": 0.186,
+        "sadness": 0.1505,
+        "surprise": 0.008000000000000002
+      },
+      "f1": {
+        "anger": 0.0,
+        "disgust": 0.0,
+        "fear": 0.0,
+        "happiness": 0.0,
+        "neutral": 0.5714285714285714,
+        "sadness": 0.0,
+        "surprise": 0.0
+      },
+      "f2": {
+        "anger": 0.0,
+        "disgust": 0.0,
+        "fear": 0.0,
+        "happiness": 0.0,
+        "neutral": 0.8333333333333334,
+        "sadness": 0.0,
+        "surprise": 0.0
+      }
+    },
+    "scores": {
+      "anger": 0.4,
+      "disgust": 0.0,
+      "fear": 0.0,
+      "happiness": 0.0,
+      "neutral": 0.5,
+      "sadness": 0.25,
+      "surprise": 0.0
+    },
+    "single_label_accuracy": 0.4,
+    "single_label_macro_f1": 0.08163265306122448
+  },
+  "f2_threshold": 0.5,
+  "manifest": "artifacts/manifests/audit-1k.jsonl",
+  "models": {
+    "gemini-2.5-flash": {
+      "class_macro_brier": 0.024285714285714292,
+      "imputed_with_prevalence": 0,
+      "macro_f2": 0.36507936507936506,
+      "macro_map": 0.9166666666666666,
+      "missing_response_count": 0,
+      "parse_failure_count": 0,
+      "parse_failure_kinds": {},
+      "parse_failure_rate": 0.0,
+      "per_label": {
+        "average_precision": {
+          "anger": 0.75,
+          "disgust": NaN,
+          "fear": NaN,
+          "happiness": NaN,
+          "neutral": 1.0,
+          "sadness": 1.0,
+          "surprise": NaN
+        },
+        "brier": {
+          "anger": 0.05900000000000001,
+          "disgust": 0.0030000000000000005,
+          "fear": 0.006000000000000001,
+          "happiness": 0.021,
+          "neutral": 0.0385,
+          "sadness": 0.028499999999999998,
+          "surprise": 0.014000000000000004
+        },
+        "f1": {
+          "anger": 0.6666666666666666,
+          "disgust": 0.0,
+          "fear": 0.0,
+          "happiness": 0.0,
+          "neutral": 0.8,
+          "sadness": 1.0,
+          "surprise": 0.0
+        },
+        "f2": {
+          "anger": 0.5555555555555556,
+          "disgust": 0.0,
+          "fear": 0.0,
+          "happiness": 0.0,
+          "neutral": 1.0,
+          "sadness": 1.0,
+          "surprise": 0.0
+        }
+      },
+      "single_label_accuracy": 0.8,
+      "single_label_macro_f1": 0.3523809523809524
+    },
+    "gemini-3.1-pro-preview": {
+      "class_macro_brier": 0.026285714285714284,
+      "imputed_with_prevalence": 0,
+      "macro_f2": 0.36507936507936506,
+      "macro_map": 0.9444444444444443,
+      "missing_response_count": 0,
+      "parse_failure_count": 0,
+      "parse_failure_kinds": {},
+      "parse_failure_rate": 0.0,
+      "per_label": {
+        "average_precision": {
+          "anger": 0.8333333333333333,
+          "disgust": NaN,
+          "fear": NaN,
+          "happiness": NaN,
+          "neutral": 1.0,
+          "sadness": 1.0,
+          "surprise": NaN
+        },
+        "brier": {
+          "anger": 0.05200000000000001,
+          "disgust": 0.004500000000000001,
+          "fear": 0.0065000000000000014,
+          "happiness": 0.004000000000000001,
+          "neutral": 0.018499999999999996,
+          "sadness": 0.09049999999999998,
+          "surprise": 0.008000000000000002
+        },
+        "f1": {
+          "anger": 0.6666666666666666,
+          "disgust": 0.0,
+          "fear": 0.0,
+          "happiness": 0.0,
+          "neutral": 1.0,
+          "sadness": 0.6666666666666666,
+          "surprise": 0.0
+        },
+        "f2": {
+          "anger": 0.5555555555555556,
+          "disgust": 0.0,
+          "fear": 0.0,
+          "happiness": 0.0,
+          "neutral": 1.0,
+          "sadness": 1.0,
+          "surprise": 0.0
+        }
+      },
+      "single_label_accuracy": 0.8,
+      "single_label_macro_f1": 0.3333333333333333
+    },
+    "gemini-3.5-flash": {
+      "class_macro_brier": 0.03936857142857143,
+      "imputed_with_prevalence": 0,
+      "macro_f2": 0.2857142857142857,
+      "macro_map": 0.9166666666666666,
+      "missing_response_count": 0,
+      "parse_failure_count": 0,
+      "parse_failure_kinds": {},
+      "parse_failure_rate": 0.0,
+      "per_label": {
+        "average_precision": {
+          "anger": 0.75,
+          "disgust": NaN,
+          "fear": NaN,
+          "happiness": NaN,
+          "neutral": 1.0,
+          "sadness": 1.0,
+          "surprise": NaN
+        },
+        "brier": {
+          "anger": 0.0975,
+          "disgust": 0.0035000000000000005,
+          "fear": 0.035080000000000014,
+          "happiness": 0.009,
+          "neutral": 0.03799999999999999,
+          "sadness": 0.0845,
+          "surprise": 0.008000000000000004
+        },
+        "f1": {
+          "anger": 0.6666666666666666,
+          "disgust": 0.0,
+          "fear": 0.0,
+          "happiness": 0.0,
+          "neutral": 1.0,
+          "sadness": 0.6666666666666666,
+          "surprise": 0.0
+        },
+        "f2": {
+          "anger": 0.0,
+          "disgust": 0.0,
+          "fear": 0.0,
+          "happiness": 0.0,
+          "neutral": 1.0,
+          "sadness": 1.0,
+          "surprise": 0.0
+        }
+      },
+      "single_label_accuracy": 0.8,
+      "single_label_macro_f1": 0.3333333333333333
+    },
+    "gemini-3.5-flash-lite": {
+      "class_macro_brier": 0.12787428571428575,
+      "imputed_with_prevalence": 0,
+      "macro_f2": 0.07142857142857142,
+      "macro_map": 0.6777777777777777,
+      "missing_response_count": 0,
+      "parse_failure_count": 0,
+      "parse_failure_kinds": {},
+      "parse_failure_rate": 0.0,
+      "per_label": {
+        "average_precision": {
+          "anger": 0.45,
+          "disgust": NaN,
+          "fear": NaN,
+          "happiness": NaN,
+          "neutral": 0.5833333333333333,
+          "sadness": 1.0,
+          "surprise": NaN
+        },
+        "brier": {
+          "anger": 0.23500000000000004,
+          "disgust": 0.08852000000000002,
+          "fear": 0.004580000000000002,
+          "happiness": 0.1445,
+          "neutral": 0.23800000000000004,
+          "sadness": 0.18002,
+          "surprise": 0.0045
+        },
+        "f1": {
+          "anger": 0.4,
+          "disgust": 0.0,
+          "fear": 0.0,
+          "happiness": 0.0,
+          "neutral": 0.0,
+          "sadness": 0.0,
+          "surprise": 0.0
+        },
+        "f2": {
+          "anger": 0.5,
+          "disgust": 0.0,
+          "fear": 0.0,
+          "happiness": 0.0,
+          "neutral": 0.0,
+          "sadness": 0.0,
+          "surprise": 0.0
+        }
+      },
+      "single_label_accuracy": 0.2,
+      "single_label_macro_f1": 0.05714285714285715
+    },
+    "gemini-3.6-flash": {
+      "class_macro_brier": 0.03214285714285715,
+      "imputed_with_prevalence": 0,
+      "macro_f2": 0.2857142857142857,
+      "macro_map": 0.9444444444444443,
+      "missing_response_count": 0,
+      "parse_failure_count": 0,
+      "parse_failure_kinds": {},
+      "parse_failure_rate": 0.0,
+      "per_label": {
+        "average_precision": {
+          "anger": 0.8333333333333333,
+          "disgust": NaN,
+          "fear": NaN,
+          "happiness": NaN,
+          "neutral": 1.0,
+          "sadness": 1.0,
+          "surprise": NaN
+        },
+        "brier": {
+          "anger": 0.08550000000000002,
+          "disgust": 0.0010000000000000002,
+          "fear": 0.012000000000000002,
+          "happiness": 0.0305,
+          "neutral": 0.03950000000000001,
+          "sadness": 0.05249999999999999,
+          "surprise": 0.004000000000000001
+        },
+        "f1": {
+          "anger": 0.6666666666666666,
+          "disgust": 0.0,
+          "fear": 0.0,
+          "happiness": 0.0,
+          "neutral": 1.0,
+          "sadness": 0.6666666666666666,
+          "surprise": 0.0
+        },
+        "f2": {
+          "anger": 0.0,
+          "disgust": 0.0,
+          "fear": 0.0,
+          "happiness": 0.0,
+          "neutral": 1.0,
+          "sadness": 1.0,
+          "surprise": 0.0
+        }
+      },
+      "single_label_accuracy": 0.8,
+      "single_label_macro_f1": 0.3333333333333333
+    }
+  },
+  "n_items": 5
+}

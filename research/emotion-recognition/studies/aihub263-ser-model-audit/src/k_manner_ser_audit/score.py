@@ -1,0 +1,254 @@
+"""채점 — 주지표(Brier/F2/mAP) + 부지표(단일라벨) + prevalence 베이스라인.
+
+정의는 `protocol/evaluation-plan.md`. 제로샷 감사이므로 임계값 탐색을 하지 않고 τ=0.5 로 고정한다.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from collections import Counter
+from pathlib import Path
+from typing import Any
+
+import numpy as np
+
+from k_manner_ser_audit.contract import LABELS
+
+STUDY_ROOT = Path(__file__).resolve().parents[2]
+
+
+def load_manifest(path: Path) -> list[dict[str, Any]]:
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+
+
+def gold_arrays(rows: list[dict[str, Any]]) -> dict[str, np.ndarray]:
+    return {
+        "soft": np.array([[r["human_mean"][e] for e in LABELS] for r in rows], dtype=float),
+        "positive": np.array([[r["hard_positive"][e] for e in LABELS] for r in rows], dtype=bool),
+        "mask": np.array([[r["hard_mask"][e] for e in LABELS] for r in rows], dtype=bool),
+        "single": np.array([r["single_label"] for r in rows]),
+    }
+
+
+def class_macro_brier(scores: np.ndarray, soft: np.ndarray) -> tuple[float, dict[str, float]]:
+    """감정별 평균제곱오차의 macro 평균. mask 를 적용하지 않는다."""
+    per = ((scores - soft) ** 2).mean(axis=0)
+    return float(per.mean()), {e: float(v) for e, v in zip(LABELS, per, strict=True)}
+
+
+def _fbeta(tp: float, fp: float, fn: float, beta: float) -> float:
+    denominator = (1 + beta**2) * tp + (beta**2) * fn + fp
+    return float((1 + beta**2) * tp / denominator) if denominator else 0.0
+
+
+def macro_f2(
+    scores: np.ndarray, positive: np.ndarray, mask: np.ndarray, threshold: float
+) -> tuple[float, dict[str, float]]:
+    per: dict[str, float] = {}
+    for index, label in enumerate(LABELS):
+        keep = mask[:, index]
+        truth = positive[keep, index]
+        predicted = scores[keep, index] >= threshold
+        per[label] = _fbeta(
+            float(np.sum(predicted & truth)),
+            float(np.sum(predicted & ~truth)),
+            float(np.sum(~predicted & truth)),
+            beta=2.0,
+        )
+    return float(np.mean(list(per.values()))), per
+
+
+def average_precision(truth: np.ndarray, score: np.ndarray) -> float:
+    """계단식 AP (sklearn `average_precision_score` 와 동일 정의)."""
+    if truth.sum() == 0:
+        return float("nan")
+    order = np.argsort(-score, kind="stable")
+    truth = truth[order]
+    tp = np.cumsum(truth)
+    precision = tp / np.arange(1, len(truth) + 1)
+    return float(np.sum(precision * truth) / truth.sum())
+
+
+def macro_map(
+    scores: np.ndarray, positive: np.ndarray, mask: np.ndarray
+) -> tuple[float, dict[str, float]]:
+    per: dict[str, float] = {}
+    for index, label in enumerate(LABELS):
+        keep = mask[:, index]
+        per[label] = average_precision(
+            positive[keep, index].astype(float), scores[keep, index]
+        )
+    values = [v for v in per.values() if not np.isnan(v)]
+    return float(np.mean(values)) if values else float("nan"), per
+
+
+def single_label_metrics(
+    scores: np.ndarray, single: np.ndarray
+) -> tuple[float, float, dict[str, float]]:
+    predicted = np.array([LABELS[i] for i in scores.argmax(axis=1)])
+    accuracy = float((predicted == single).mean())
+    per_f1: dict[str, float] = {}
+    for label in LABELS:
+        tp = float(np.sum((predicted == label) & (single == label)))
+        fp = float(np.sum((predicted == label) & (single != label)))
+        fn = float(np.sum((predicted != label) & (single == label)))
+        per_f1[label] = _fbeta(tp, fp, fn, beta=1.0)
+    return accuracy, float(np.mean(list(per_f1.values()))), per_f1
+
+
+def prevalence_scores(positive: np.ndarray, mask: np.ndarray) -> np.ndarray:
+    """감정별 표본 prevalence 를 모든 항목에 상수로 예측하는 베이스라인."""
+    rates = []
+    for index in range(len(LABELS)):
+        keep = mask[:, index]
+        rates.append(float(positive[keep, index].mean()) if keep.any() else 0.0)
+    return np.tile(np.array(rates, dtype=float), (positive.shape[0], 1))
+
+
+def evaluate(
+    scores: np.ndarray, gold: dict[str, np.ndarray], threshold: float
+) -> dict[str, Any]:
+    brier, brier_per = class_macro_brier(scores, gold["soft"])
+    f2, f2_per = macro_f2(scores, gold["positive"], gold["mask"], threshold)
+    mean_ap, ap_per = macro_map(scores, gold["positive"], gold["mask"])
+    accuracy, macro_f1, f1_per = single_label_metrics(scores, gold["single"])
+    return {
+        "class_macro_brier": brier,
+        "macro_f2": f2,
+        "macro_map": mean_ap,
+        "single_label_accuracy": accuracy,
+        "single_label_macro_f1": macro_f1,
+        "per_label": {
+            "brier": brier_per,
+            "f2": f2_per,
+            "average_precision": ap_per,
+            "f1": f1_per,
+        },
+    }
+
+
+def load_predictions(
+    raw_dir: Path, model: str, rows: list[dict[str, Any]], fallback: np.ndarray
+) -> tuple[np.ndarray, list[str], dict[str, str]]:
+    """모델 예측 행렬. 파싱 실패 항목은 prevalence 값으로 대체하고 사유를 기록한다."""
+    matrix = fallback.copy()
+    failures: dict[str, str] = {}
+    missing: list[str] = []
+    for index, row in enumerate(rows):
+        path = raw_dir / model / f"{row['item_id']}.json"
+        if not path.exists():
+            missing.append(row["item_id"])
+            failures[row["item_id"]] = "missing_response_file"
+            continue
+        record = json.loads(path.read_text(encoding="utf-8"))
+        if record.get("scores"):
+            matrix[index] = [float(record["scores"][e]) for e in LABELS]
+        else:
+            failures[row["item_id"]] = record.get("parse_failure") or "unknown"
+    return matrix, missing, failures
+
+
+def subgroup_metrics(
+    scores: np.ndarray,
+    gold: dict[str, np.ndarray],
+    rows: list[dict[str, Any]],
+    field: str,
+    threshold: float,
+) -> dict[str, Any]:
+    out: dict[str, Any] = {}
+    for value in sorted({r[field] for r in rows}):
+        idx = np.array([i for i, r in enumerate(rows) if r[field] == value])
+        subset = {k: v[idx] for k, v in gold.items()}
+        out[str(value)] = {"n": int(len(idx)), **evaluate(scores[idx], subset, threshold)}
+    return out
+
+
+def fold_subgroup_metrics(
+    scores: np.ndarray,
+    gold: dict[str, np.ndarray],
+    rows: list[dict[str, Any]],
+    threshold: float,
+) -> list[dict[str, Any]]:
+    out = []
+    for fold in range(len(rows[0]["fold_membership"])):
+        per_fold: dict[str, Any] = {}
+        for value in sorted({r["fold_membership"][fold] for r in rows}):
+            idx = np.array([i for i, r in enumerate(rows) if r["fold_membership"][fold] == value])
+            subset = {k: v[idx] for k, v in gold.items()}
+            per_fold[value] = {"n": int(len(idx)), **evaluate(scores[idx], subset, threshold)}
+        out.append(per_fold)
+    return out
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, default=STUDY_ROOT / "configs" / "default.yaml")
+    parser.add_argument("--manifest", type=Path, default=None)
+    parser.add_argument("--raw-dir", type=Path, default=None)
+    parser.add_argument("--models", nargs="*", default=None)
+    parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--out", type=Path, default=None)
+    parser.add_argument("--subgroups", action="store_true", help="release/quality/fold 서브집계 포함")
+    args = parser.parse_args()
+
+    import yaml
+
+    config = yaml.safe_load(args.config.read_text(encoding="utf-8"))
+    manifest = args.manifest or (STUDY_ROOT / config["manifest"]["out"])
+    raw_dir = args.raw_dir or (STUDY_ROOT / config["gemini_track"]["raw_dir"])
+    threshold = float(config["evaluation"]["f2_threshold"])
+
+    rows = load_manifest(manifest)
+    if args.limit:
+        rows = rows[: args.limit]
+    gold = gold_arrays(rows)
+    baseline = prevalence_scores(gold["positive"], gold["mask"])
+
+    models = args.models or [
+        *config["gemini_track"]["models"],
+        *[m["repo_id"] for m in config["openmodel_track"]["models"]],
+    ]
+
+    report: dict[str, Any] = {
+        "n_items": len(rows),
+        "f2_threshold": threshold,
+        "manifest": str(manifest.relative_to(STUDY_ROOT)),
+        "baseline_prevalence": {
+            "scores": {e: float(baseline[0, i]) for i, e in enumerate(LABELS)},
+            **evaluate(baseline, gold, threshold),
+        },
+        "models": {},
+    }
+
+    for model in models:
+        if not (raw_dir / model).exists():
+            continue
+        scores, missing, failures = load_predictions(raw_dir, model, rows, baseline)
+        entry: dict[str, Any] = {
+            **evaluate(scores, gold, threshold),
+            "parse_failure_count": len(failures),
+            "parse_failure_rate": len(failures) / len(rows),
+            "missing_response_count": len(missing),
+            "parse_failure_kinds": dict(
+                Counter(v.split(":")[0] for v in failures.values())
+            ),
+            "imputed_with_prevalence": len(failures),
+        }
+        if args.subgroups:
+            entry["by_release"] = subgroup_metrics(scores, gold, rows, "release", threshold)
+            entry["by_quality"] = subgroup_metrics(scores, gold, rows, "quality_decision", threshold)
+            entry["by_fold"] = fold_subgroup_metrics(scores, gold, rows, threshold)
+        report["models"][model] = entry
+
+    out = args.out or (STUDY_ROOT / "artifacts" / "results" / "metrics.json")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(
+        json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    print(json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True)[:4000])
+
+
+if __name__ == "__main__":
+    main()

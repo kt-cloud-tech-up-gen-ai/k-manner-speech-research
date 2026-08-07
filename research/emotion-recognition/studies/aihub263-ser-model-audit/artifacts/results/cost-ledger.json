@@ -1,0 +1,55 @@
+{
+  "runs": [
+    {
+      "items": 5,
+      "models": [
+        {
+          "items": 5,
+          "items_per_sec": 0.1725,
+          "median_latency_sec": 5.901,
+          "model": "gemini-3.6-flash",
+          "parse_failures": 0,
+          "total_tokens": 3346,
+          "wall_sec": 28.99
+        },
+        {
+          "items": 5,
+          "items_per_sec": 0.2852,
+          "median_latency_sec": 3.43,
+          "model": "gemini-3.5-flash",
+          "parse_failures": 0,
+          "total_tokens": 3892,
+          "wall_sec": 17.53
+        },
+        {
+          "items": 5,
+          "items_per_sec": 0.2925,
+          "median_latency_sec": 3.095,
+          "model": "gemini-3.5-flash-lite",
+          "parse_failures": 0,
+          "total_tokens": 1880,
+          "wall_sec": 17.09
+        },
+        {
+          "items": 5,
+          "items_per_sec": 0.1713,
+          "median_latency_sec": 5.533,
+          "model": "gemini-3.1-pro-preview",
+          "parse_failures": 0,
+          "total_tokens": 4006,
+          "wall_sec": 29.19
+        },
+        {
+          "items": 5,
+          "items_per_sec": 0.1618,
+          "median_latency_sec": 5.637,
+          "model": "gemini-2.5-flash",
+          "parse_failures": 0,
+          "total_tokens": 4990,
+          "wall_sec": 30.89
+        }
+      ],
+      "track": "gemini"
+    }
+  ]
+}
