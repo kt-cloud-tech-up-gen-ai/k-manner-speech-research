@@ -7,6 +7,7 @@
 
 - [한국어 운율·감정 데이터셋 조사](studies/prosody-emotion-dataset-survey/README.md)
 - [한국어 감정 음성 모델 벤치마크](studies/ser-model-benchmark/README.md)
+- [한국어 음성 7감정 멀티라벨 점수화 AI](studies/multilabel-speech-emotion-scoring/README.md)
 
 감정 인식 결과를 곧바로 화용적 적절성 판정으로 해석하지 않는다. 맥락과 상호작용
 목적을 포함한 평가는 [`../pragmatic-appropriateness/`](../pragmatic-appropriateness/)에서

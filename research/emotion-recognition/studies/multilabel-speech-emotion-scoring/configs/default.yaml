@@ -1,0 +1,7 @@
+split_seed: 42
+seeds: [17, 42, 101, 916, 2026]
+max_audio_seconds: 300
+max_audio_bytes: 52428800
+max_window_seconds: 30
+precision_floor: 0.60
+

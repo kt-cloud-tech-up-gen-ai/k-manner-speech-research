@@ -1,0 +1,24 @@
+{
+  "status": "research-complete/model-not-approved",
+  "release_approved": false,
+  "test_access_count": 0,
+  "gates": {
+    "validation_soft_score": false,
+    "all_emotion_thresholds_feasible": false,
+    "locked_test": false,
+    "commercial_evaluation_rights": false,
+    "independent_four_rater_test": false,
+    "privacy_retention_prototype": true,
+    "fixture_infrastructure_load": true,
+    "production_model_latency": false,
+    "clean_commercial_export": false
+  },
+  "notes": {
+    "validation": "acoustic and frozen WavLM-conv mAP improved but class-macro Brier was worse than prevalence in all release folds; no fold had seven feasible thresholds",
+    "panel": "not executed: no independent four-rater annotations obtained",
+    "license": "commercial evaluation rights not established by verified policy; conservatively blocked, not measured-failed",
+    "timeline": "deferred: temporal emotion labels unavailable or ineligible",
+    "load_scope": "infrastructure-only fixture model; not a production-model latency claim",
+    "export": "no model or container digest produced"
+  }
+}

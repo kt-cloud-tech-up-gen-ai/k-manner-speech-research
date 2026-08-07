@@ -1,0 +1,319 @@
+{
+  "evaluation_scope": "validation-only",
+  "feature_cache_used": false,
+  "folds": [
+    {
+      "candidates": {
+        "prevalence": {
+          "class_macro_brier": 0.06013219711637232,
+          "macro_f2": 0.0,
+          "macro_map": 0.21414740112859354,
+          "per_class": {
+            "anger": {
+              "ap": 0.18047276464542653,
+              "f2": 0.0,
+              "masked": 801,
+              "n_valid": 4865,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 878
+            },
+            "disgust": {
+              "ap": 0.08089120835006022,
+              "f2": 0.0,
+              "masked": 684,
+              "n_valid": 4982,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 403
+            },
+            "fear": {
+              "ap": 0.09441888377675535,
+              "f2": 0.0,
+              "masked": 667,
+              "n_valid": 4999,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 472
+            },
+            "happiness": {
+              "ap": 0.1924817949222594,
+              "f2": 0.0,
+              "masked": 585,
+              "n_valid": 5081,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 978
+            },
+            "neutral": {
+              "ap": 0.35323159784560143,
+              "f2": 0.0,
+              "masked": 1210,
+              "n_valid": 4456,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 1574
+            },
+            "sadness": {
+              "ap": 0.5494981751824818,
+              "f2": 0.0,
+              "masked": 1282,
+              "n_valid": 4384,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2409
+            },
+            "surprise": {
+              "ap": 0.048037383177570094,
+              "f2": 0.0,
+              "masked": 316,
+              "n_valid": 5350,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 257
+            }
+          },
+          "per_class_brier": {
+            "anger": 0.06364535375882747,
+            "disgust": 0.02694716173456085,
+            "fear": 0.03705558520224891,
+            "happiness": 0.0833836041955629,
+            "neutral": 0.06335642616581655,
+            "sadness": 0.13121399402602807,
+            "surprise": 0.015323254731561564
+          },
+          "threshold_feasible": {
+            "anger": false,
+            "disgust": false,
+            "fear": false,
+            "happiness": false,
+            "neutral": false,
+            "sadness": false,
+            "surprise": false
+          },
+          "thresholds": {
+            "anger": null,
+            "disgust": null,
+            "fear": null,
+            "happiness": null,
+            "neutral": null,
+            "sadness": null,
+            "surprise": null
+          }
+        }
+      },
+      "held_out_release": "release_4",
+      "n_train": 22276,
+      "n_validation": 5666
+    },
+    {
+      "candidates": {
+        "prevalence": {
+          "class_macro_brier": 0.06244592839945727,
+          "macro_f2": 0.0,
+          "macro_map": 0.2167161772408454,
+          "per_class": {
+            "anger": {
+              "ap": 0.23455186491000185,
+              "f2": 0.0,
+              "masked": 860,
+              "n_valid": 5389,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 1264
+            },
+            "disgust": {
+              "ap": 0.11262617318930405,
+              "f2": 0.0,
+              "masked": 602,
+              "n_valid": 5647,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 636
+            },
+            "fear": {
+              "ap": 0.0703980531896402,
+              "f2": 0.0,
+              "masked": 496,
+              "n_valid": 5753,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 405
+            },
+            "happiness": {
+              "ap": 0.15916230366492146,
+              "f2": 0.0,
+              "masked": 519,
+              "n_valid": 5730,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 912
+            },
+            "neutral": {
+              "ap": 0.3871422813381701,
+              "f2": 0.0,
+              "masked": 1287,
+              "n_valid": 4962,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 1921
+            },
+            "sadness": {
+              "ap": 0.5065173116089613,
+              "f2": 0.0,
+              "masked": 1339,
+              "n_valid": 4910,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 2487
+            },
+            "surprise": {
+              "ap": 0.04661525278491859,
+              "f2": 0.0,
+              "masked": 414,
+              "n_valid": 5835,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 272
+            }
+          },
+          "per_class_brier": {
+            "anger": 0.08414255107768087,
+            "disgust": 0.04570037679731079,
+            "fear": 0.031300033199778234,
+            "happiness": 0.06924363538466469,
+            "neutral": 0.06865724978578475,
+            "sadness": 0.12355374982512497,
+            "surprise": 0.014523902725856547
+          },
+          "threshold_feasible": {
+            "anger": false,
+            "disgust": false,
+            "fear": false,
+            "happiness": false,
+            "neutral": false,
+            "sadness": false,
+            "surprise": false
+          },
+          "thresholds": {
+            "anger": null,
+            "disgust": null,
+            "fear": null,
+            "happiness": null,
+            "neutral": null,
+            "sadness": null,
+            "surprise": null
+          }
+        }
+      },
+      "held_out_release": "release_5",
+      "n_train": 25687,
+      "n_validation": 6249
+    },
+    {
+      "candidates": {
+        "prevalence": {
+          "class_macro_brier": 0.05618387650912408,
+          "macro_f2": 0.1330519674297651,
+          "macro_map": 0.19280933258762833,
+          "per_class": {
+            "anger": {
+              "ap": 0.30846422338568935,
+              "f2": 0.0,
+              "masked": 445,
+              "n_valid": 4584,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 1414
+            },
+            "disgust": {
+              "ap": 0.05714892712980667,
+              "f2": 0.0,
+              "masked": 322,
+              "n_valid": 4707,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 269
+            },
+            "fear": {
+              "ap": 0.10151843817787419,
+              "f2": 0.0,
+              "masked": 419,
+              "n_valid": 4610,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 468
+            },
+            "happiness": {
+              "ap": 0.015529219452390683,
+              "f2": 0.0,
+              "masked": 135,
+              "n_valid": 4894,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 76
+            },
+            "neutral": {
+              "ap": 0.1294060840173829,
+              "f2": 0.0,
+              "masked": 887,
+              "n_valid": 4142,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 536
+            },
+            "sadness": {
+              "ap": 0.7307422149379537,
+              "f2": 0.9313637720083557,
+              "masked": 758,
+              "n_valid": 4271,
+              "precision": 0.7307422149379537,
+              "recall": 1.0,
+              "support": 3121
+            },
+            "surprise": {
+              "ap": 0.006856221012300867,
+              "f2": 0.0,
+              "masked": 70,
+              "n_valid": 4959,
+              "precision": 0.0,
+              "recall": 0.0,
+              "support": 34
+            }
+          },
+          "per_class_brier": {
+            "anger": 0.11993249611231929,
+            "disgust": 0.03155840836296325,
+            "fear": 0.043306930500549304,
+            "happiness": 0.0040031737815240335,
+            "neutral": 0.03253249366446228,
+            "sadness": 0.15955821158053707,
+            "surprise": 0.0023954215615133528
+          },
+          "threshold_feasible": {
+            "anger": false,
+            "disgust": false,
+            "fear": false,
+            "happiness": false,
+            "neutral": false,
+            "sadness": true,
+            "surprise": false
+          },
+          "thresholds": {
+            "anger": null,
+            "disgust": null,
+            "fear": null,
+            "happiness": null,
+            "neutral": null,
+            "sadness": 0.01,
+            "surprise": null
+          }
+        }
+      },
+      "held_out_release": "release_5_2",
+      "n_train": 19306,
+      "n_validation": 5029
+    }
+  ],
+  "test_access_count": 0
+}

@@ -1,0 +1,106 @@
+version: 1
+accessed_at: "2026-08-04"
+available_disk_bytes: 32246075392
+entries:
+  - id: aihub-263
+    category: dataset
+    status: research-restricted
+    source_url: https://aihub.or.kr/aihubdata/data/view.do?aihubDataSe=extrldata&dataSetSn=263
+    terms_url: https://aihub.or.kr/intrcn/guid/usagepolicy.do?currMenu=151&topMenu=105
+    evidence_summary: "공식 페이지는 43,991건, 7감정, 5인 라벨을 확인한다. 표준 정책은 영리·비영리 연구개발과 모델 학습을 허용하지만 데이터 제3자 제공·판매를 금지하고, 상업 평가 용도는 명시하지 않는다."
+    snapshot_sha256: 26d1a66a72c1ae8a551c4f5807f3b8e11555024905ba44876603444887bc7f06
+    commercial_training_allowed: true
+    commercial_evaluation_allowed: false
+    redistribution_allowed: false
+    intensity_semantics_verified: false
+    timeline_eligible: false
+  - id: aihub-286
+    category: dataset
+    status: research-restricted
+    source_url: https://aihub.or.kr/aihubdata/data/view.do?dataSetSn=286
+    terms_url: https://aihub.or.kr/intrcn/guid/usagepolicy.do?currMenu=151&topMenu=105
+    evidence_summary: "공식 페이지는 30대 여성 성우 1인, 7감정 각 3,000발화와 16kHz mono PCM을 확인한다. 표준 AI-Hub 정책 때문에 원본 재배포와 상업 평가 근거는 확보되지 않았다."
+    snapshot_sha256: f4c8adf55096b5b41576bd4a3cef5c5fe171abd51a3358cd1ed41b7c890c7fc0
+    commercial_training_allowed: true
+    commercial_evaluation_allowed: false
+    redistribution_allowed: false
+    intensity_semantics_verified: false
+    timeline_eligible: false
+  - id: hi-kia
+    category: dataset
+    status: commercial-compatible
+    source_url: https://zenodo.org/records/6989810
+    terms_url: https://creativecommons.org/licenses/by/4.0/
+    evidence_summary: "Zenodo 공식 레코드는 488개 wake-up word, 8-fold split, human annotation을 제공하며 저장소 원장에 CC BY 4.0으로 고정되어 있다. 4감정·8화자 sanity 평가에만 사용한다."
+    snapshot_sha256: 19caddeabda91c9c8dd91a6a498ac1156e539f9155ce2e31ffc69bf092ce52cf
+    commercial_training_allowed: true
+    commercial_evaluation_allowed: true
+    redistribution_allowed: true
+    intensity_semantics_verified: false
+    timeline_eligible: false
+  - id: aihub-71631-temporal-candidate
+    category: dataset
+    status: research-restricted
+    source_url: https://aihub.or.kr/aihubdata/data/view.do?dataSetSn=71631
+    terms_url: https://aihub.or.kr/intrcn/guid/usagepolicy.do?currMenu=151&topMenu=105
+    evidence_summary: "공식 페이지는 발화 시작·끝과 발화별 감정·강도 태그를 설명하지만, 현재 로컬 샘플은 실제 변화 파일 50개·7감정별 timed positive 20개·누수 없는 split을 검증하지 못한다."
+    snapshot_sha256: 53b80c3405cec33570972818d4d7c4d6a79bf61f457c58f31344e149007c0605
+    commercial_training_allowed: true
+    commercial_evaluation_allowed: false
+    redistribution_allowed: false
+    intensity_semantics_verified: true
+    timeline_eligible: false
+  - id: google-cloud-tts
+    category: service
+    status: commercial-compatible
+    source_url: https://cloud.google.com/text-to-speech/pricing
+    terms_url: https://docs.cloud.google.com/text-to-speech/docs/data-logging
+    evidence_summary: "공식 가격은 Standard $4/백만자, WaveNet $16/백만자이고 각각 월 400만자·100만자 무료 구간을 설명한다. 공식 data logging 문서는 고객 text/audio를 기록하지 않는다고 명시한다."
+    snapshot_sha256: f78182f4597a4d7b32d0933383d66b6fc4c0c5cae24d2ceb49b2a595b7cb381d
+    commercial_training_allowed: true
+    commercial_evaluation_allowed: true
+    redistribution_allowed: false
+    intensity_semantics_verified: false
+    timeline_eligible: false
+  - id: facebook-wav2vec2-xls-r-300m
+    category: model
+    status: commercial-compatible
+    source_url: https://huggingface.co/facebook/wav2vec2-xls-r-300m
+    terms_url: https://huggingface.co/facebook/wav2vec2-xls-r-300m
+    evidence_summary: "공식 모델 카드는 Apache-2.0, 300M parameters, 128-language pretraining, 16kHz 입력, downstream classification fine-tuning을 명시한다. repository size는 1.27GB다."
+    snapshot_sha256: 3ba4eb9120a0547ced7940b53ab0f295cbddd9d74f64d39b1b2f1aa3395d71ca
+    commercial_training_allowed: true
+    commercial_evaluation_allowed: true
+    redistribution_allowed: true
+    intensity_semantics_verified: false
+    timeline_eligible: false
+    required_model_bytes: 1270000000
+    estimated_working_set_bytes: 17179869184
+  - id: microsoft-wavlm-base-plus
+    category: model
+    status: commercial-compatible
+    source_url: https://huggingface.co/microsoft/wavlm-base-plus
+    terms_url: https://github.com/microsoft/unilm/blob/master/LICENSE
+    evidence_summary: "공식 모델 카드는 16kHz audio-only feature encoder와 378MB weight를 설명하고 원 저장소는 MIT다. 영어 중심 pretraining 한계 때문에 보조 후보로만 둔다."
+    snapshot_sha256: 384a5c79d31d01eb093b7091d2da0d33d08c71a54b15f1241cf3aa0e92b037c3
+    commercial_training_allowed: true
+    commercial_evaluation_allowed: true
+    redistribution_allowed: true
+    intensity_semantics_verified: false
+    timeline_eligible: false
+    required_model_bytes: 378000000
+    estimated_working_set_bytes: 8589934592
+  - id: openai-whisper-small
+    category: model
+    status: excluded
+    source_url: https://huggingface.co/openai/whisper-small
+    terms_url: https://github.com/openai/whisper/blob/main/LICENSE
+    evidence_summary: "라이선스와 한국어 지원은 호환되지만 공식 모델 카드가 주관적 classification을 부적절한 용도로 경고하므로 감정 모델 후보에서 제외한다."
+    snapshot_sha256: ae1c3001df4620437993643a67a32c1661cd25ac444776c64efc91ed76602370
+    commercial_training_allowed: false
+    commercial_evaluation_allowed: false
+    redistribution_allowed: true
+    intensity_semantics_verified: false
+    timeline_eligible: false
+    required_model_bytes: 967000000
+    estimated_working_set_bytes: 12884901888

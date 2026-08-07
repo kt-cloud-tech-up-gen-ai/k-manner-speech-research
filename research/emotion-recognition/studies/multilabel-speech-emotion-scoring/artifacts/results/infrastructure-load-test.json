@@ -1,0 +1,78 @@
+{
+  "all_pass": true,
+  "profiles": [
+    {
+      "concurrency": 5,
+      "duration_sec": 60,
+      "error_rate": 0.0,
+      "mean_sec": 0.037535076669591945,
+      "p95_sec": 0.05565933479228988,
+      "pass": true,
+      "repeat": 1,
+      "requests": 100,
+      "successes": 100,
+      "target_p95_sec": 5.0
+    },
+    {
+      "concurrency": 5,
+      "duration_sec": 300,
+      "error_rate": 0.0,
+      "mean_sec": 0.17353472070026327,
+      "p95_sec": 0.2398330690506555,
+      "pass": true,
+      "repeat": 1,
+      "requests": 20,
+      "successes": 20,
+      "target_p95_sec": 25.0
+    },
+    {
+      "concurrency": 5,
+      "duration_sec": 60,
+      "error_rate": 0.0,
+      "mean_sec": 0.03759855664960923,
+      "p95_sec": 0.042414162496424976,
+      "pass": true,
+      "repeat": 2,
+      "requests": 100,
+      "successes": 100,
+      "target_p95_sec": 5.0
+    },
+    {
+      "concurrency": 5,
+      "duration_sec": 300,
+      "error_rate": 0.0,
+      "mean_sec": 0.15909126455080697,
+      "p95_sec": 0.17442394200406852,
+      "pass": true,
+      "repeat": 2,
+      "requests": 20,
+      "successes": 20,
+      "target_p95_sec": 25.0
+    },
+    {
+      "concurrency": 5,
+      "duration_sec": 60,
+      "error_rate": 0.0,
+      "mean_sec": 0.0383528487001604,
+      "p95_sec": 0.048424157705449035,
+      "pass": true,
+      "repeat": 3,
+      "requests": 100,
+      "successes": 100,
+      "target_p95_sec": 5.0
+    },
+    {
+      "concurrency": 5,
+      "duration_sec": 300,
+      "error_rate": 0.0,
+      "mean_sec": 0.152181318699877,
+      "p95_sec": 0.18087111184868263,
+      "pass": true,
+      "repeat": 3,
+      "requests": 20,
+      "successes": 20,
+      "target_p95_sec": 25.0
+    }
+  ],
+  "scope": "infrastructure-only fixture model; not a production-model latency claim"
+}

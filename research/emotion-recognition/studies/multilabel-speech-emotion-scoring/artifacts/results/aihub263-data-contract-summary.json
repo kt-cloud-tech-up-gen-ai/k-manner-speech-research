@@ -1,0 +1,83 @@
+{
+  "contract_version": "1.0.0",
+  "dataset_id": "AIHub_Conversation_Emotion_Classification",
+  "folds": [
+    {
+      "counts": {
+        "excluded_same_transcript": 1442,
+        "test": 14590,
+        "train": 22276,
+        "validation": 5666
+      },
+      "digest": "0ff383129391f9c6ec455e8ba5d711a56cdf2fb32463911e140155524daddf2a",
+      "held_out_release": "release_4"
+    },
+    {
+      "counts": {
+        "excluded_same_transcript": 2027,
+        "test": 10011,
+        "train": 25687,
+        "validation": 6249
+      },
+      "digest": "abfaf411da07cb5a06d0a503388e9d5da67291277a37c96c0b686ad10736e293",
+      "held_out_release": "release_5"
+    },
+    {
+      "counts": {
+        "excluded_same_transcript": 266,
+        "test": 19373,
+        "train": 19306,
+        "validation": 5029
+      },
+      "digest": "18b7d38db5eac2a2eb7b44492b4029ab4479929afa0f3f97cfa2af40145aee93",
+      "held_out_release": "release_5_2"
+    }
+  ],
+  "gwet_ac1": {
+    "anger": 0.813187274676823,
+    "disgust": 0.9160872066108389,
+    "fear": 0.9180658405804809,
+    "happiness": 0.9126232447203038,
+    "neutral": 0.7047838435712718,
+    "sadness": 0.5536892188731621,
+    "surprise": 0.9589865049704667
+  },
+  "intensity_status": "deferred: official intensity semantics unverified",
+  "private_gold_sha256": "e818a744a9bc3e73732582dff4813337a0980cd7a3c225ff6968fc96ca8fbb71",
+  "quality_counts": {
+    "keep": 28903,
+    "low_quality": 15069,
+    "review": 2
+  },
+  "quarantine": {
+    "metadata_unavailable": 16
+  },
+  "raw_binary_agreement": {
+    "anger": 0.8669168144812844,
+    "disgust": 0.9270796379678902,
+    "fear": 0.9290444353481603,
+    "happiness": 0.9272843043616683,
+    "neutral": 0.7896529767589939,
+    "sadness": 0.7657024605448675,
+    "surprise": 0.9612543775867558
+  },
+  "release_counts": {
+    "release_4": 14590,
+    "release_5": 10011,
+    "release_5_2": 19373
+  },
+  "row_level_public": false,
+  "soft_positive_mass": {
+    "anger": 7656.99999999929,
+    "disgust": 3098.599999999852,
+    "fear": 3175.399999999758,
+    "happiness": 4064.9999999997494,
+    "neutral": 7652.599999999416,
+    "sadness": 17074.000000002805,
+    "surprise": 1251.4000000000597
+  },
+  "source_manifest_sha256": "bb529f380953750ab7f02cc6c75b8a1ad82440257e8b05c89012d5d95c8645cc",
+  "timeline_reason": "temporal emotion labels unavailable or ineligible",
+  "timeline_status": "deferred",
+  "valid_items": 43974
+}

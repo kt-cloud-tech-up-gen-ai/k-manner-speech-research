@@ -1,0 +1,22 @@
+id: multilabel-speech-emotion-scoring
+title: 한국어 음성 7감정 멀티라벨 점수화 AI
+topic: emotion-recognition
+status: active
+documented_at: "2026-08-04"
+deadline: "2026-09-16"
+questions:
+  - 한국어 원시 음성만으로 7개 감정의 독립 점수와 판정을 신뢰성 있게 반환할 수 있는가?
+datasets:
+  - AIHub_Conversation_Emotion_263
+  - AIHub_Emotional_Speech_TTS_286
+  - Hi_KIA
+protocols:
+  - protocol/research-matrix.md
+  - protocol/data-contract.md
+  - protocol/evaluation-plan.md
+  - protocol/api-contract.md
+outputs:
+  - reports/final-report.md
+  - reports/commercial-readiness.md
+  - artifacts/results
+

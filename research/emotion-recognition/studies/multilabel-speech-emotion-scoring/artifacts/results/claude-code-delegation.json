@@ -1,0 +1,54 @@
+{
+  "calls": [
+    {
+      "task": "repository-pattern-inventory",
+      "requested_model": "haiku",
+      "effort": "low",
+      "canonical_models": ["claude-haiku-4-5"],
+      "is_error": false,
+      "total_cost_usd": 0.1684074,
+      "use": "기존 benchmark 모듈 구조와 registry 패턴을 재사용",
+      "limitation": "숨김 계획 파일 Read가 거부되어 T0-T3 세부 판정은 후속 호출로 보완"
+    },
+    {
+      "task": "t0-t3-implementation-design-and-tests",
+      "requested_model": "sonnet",
+      "effort": "high",
+      "canonical_models": ["claude-sonnet-5", "claude-opus-5", "claude-haiku-4-5"],
+      "is_error": false,
+      "total_cost_usd": 1.6837473,
+      "use": "source별 패널 검증, public/private 분리, 결정적 split, 계보 상속, overlap fail-fast를 구현",
+      "rejected": "계획과 충돌한 9인 pooled gold 및 다른 study id 제안"
+    },
+    {
+      "task": "implementation-security-and-metric-review",
+      "requested_model": "sonnet",
+      "effort": "medium",
+      "canonical_models": ["claude-sonnet-5", "claude-opus-5", "claude-haiku-4-5"],
+      "is_error": false,
+      "total_cost_usd": 1.34726125,
+      "use": "합성 transcript test 누수, panel provenance 손실, TTL orphan ciphertext를 발견해 수정",
+      "rejected": "계획상 허용된 신규 multi-panel 0-label 사례를 금지하라는 제안"
+    },
+    {
+      "task": "final-independent-release-gate-audit",
+      "requested_model": "opus",
+      "effort": "high",
+      "canonical_models": ["claude-opus-5", "claude-haiku-4-5"],
+      "is_error": false,
+      "total_cost_usd": 1.9724145,
+      "use": "퇴화 threshold, README의 핵심 실패 누락, 미실행 frozen baseline, load sample 과대해석, license 문구 충돌을 발견",
+      "action": "보수적 threshold amendment를 적용하고 frozen WavLM 전체 baseline을 추가 실행"
+    },
+    {
+      "task": "corrected-artifact-re-audit",
+      "requested_model": "opus",
+      "effort": "high",
+      "canonical_models": ["claude-opus-5", "claude-haiku-4-5"],
+      "is_error": false,
+      "total_cost_usd": 1.93657425,
+      "use": "이전 7개 핵심 지적 해소와 frozen metric 일치를 확인하고 잔여 공시 정밀도 5건을 제시",
+      "verdict": "model-not-approved fully supported; research-complete supported within audited public scope"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "budget_krw": 200000,
+  "external_metered_spend_krw": 0,
+  "status": "open",
+  "claude_subscription_excluded_from_budget": true,
+  "claude_api_equivalent_usd_observed": 7.1084047,
+  "entries": []
+}

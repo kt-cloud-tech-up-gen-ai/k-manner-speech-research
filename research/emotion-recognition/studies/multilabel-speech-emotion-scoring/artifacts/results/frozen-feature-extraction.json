@@ -1,0 +1,13 @@
+{
+  "complete": true,
+  "device": "cpu",
+  "elapsed_sec": 16456.924894041003,
+  "encoder_depth": "conv",
+  "feature_dimensions": 768,
+  "items": 43974,
+  "items_per_sec": 2.6720666396139925,
+  "model_id": "microsoft/wavlm-base-plus",
+  "private_cache_bytes": 126867834,
+  "private_cache_sha256": "6d11fbdb5d6f2b25465b30d650cc69eaec3313df2d6851e61cff1945b8259fcb",
+  "row_level_public": false
+}
