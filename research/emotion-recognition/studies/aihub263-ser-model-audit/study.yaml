@@ -1,0 +1,18 @@
+id: aihub263-ser-model-audit
+title: AI-Hub 263 음원+정답지 기반 감정분류 AI 성능평가
+topic: emotion-recognition
+status: active
+documented_at: "2026-08-07"
+questions:
+  - 원시 한국어 음성만 주었을 때 최신 오디오 LLM과 공개 SER 모델은 7감정 멀티라벨 정답지를 얼마나 재현하는가?
+datasets:
+  - AIHub_Conversation_Emotion_263
+protocols:
+  - protocol/sampling-plan.md
+  - protocol/evaluation-plan.md
+  - protocol/candidate-survey.md
+  - protocol/label-mapping.md
+outputs:
+  - reports/final-report.md
+  - artifacts/manifests/audit-1k.jsonl
+  - artifacts/results/metrics.json

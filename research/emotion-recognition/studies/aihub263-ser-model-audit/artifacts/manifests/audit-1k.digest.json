@@ -1,0 +1,66 @@
+{
+  "fold_membership_counts": [
+    {
+      "excluded_same_transcript": 32,
+      "test": 332,
+      "train": 501,
+      "validation": 135
+    },
+    {
+      "excluded_same_transcript": 53,
+      "test": 227,
+      "train": 578,
+      "validation": 142
+    },
+    {
+      "excluded_same_transcript": 6,
+      "test": 441,
+      "train": 415,
+      "validation": 138
+    }
+  ],
+  "gold_items": 43974,
+  "gold_prevalence": {
+    "anger": 9385,
+    "disgust": 3476,
+    "fear": 3503,
+    "happiness": 4865,
+    "neutral": 10642,
+    "sadness": 20592,
+    "surprise": 1512
+  },
+  "manifest_sha256": "59b1711d153a64877457e248ff108d7cf2fb0a97102a6bd70044ae961679acdb",
+  "min_positive_per_label": 20,
+  "positive_counts": {
+    "anger": 209,
+    "disgust": 79,
+    "fear": 80,
+    "happiness": 111,
+    "neutral": 239,
+    "sadness": 464,
+    "surprise": 33
+  },
+  "quality_counts": {
+    "keep": 661,
+    "low_quality": 339
+  },
+  "release_counts": {
+    "release_4": 332,
+    "release_5": 227,
+    "release_5_2": 441
+  },
+  "seed": 42,
+  "single_label_counts": {
+    "anger": 175,
+    "disgust": 54,
+    "fear": 60,
+    "happiness": 83,
+    "neutral": 175,
+    "sadness": 433,
+    "surprise": 20
+  },
+  "single_label_tied": 98,
+  "size": 1000,
+  "source_folds_sha256": "c71a93fd9b5480bcc5972415f0d3d300000b24546e69dc265df5d20bb8df8632",
+  "source_gold_sha256": "e818a744a9bc3e73732582dff4813337a0980cd7a3c225ff6968fc96ca8fbb71"
+}

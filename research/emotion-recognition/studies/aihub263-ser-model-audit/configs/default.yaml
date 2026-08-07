@@ -1,0 +1,48 @@
+# AI-Hub 263 감정분류 모델 제로샷 감사 — 기본 설정
+# argparse 로 개별 항목을 덮어쓸 수 있다.
+
+seed: 42
+
+manifest:
+  gold: ../multilabel-speech-emotion-scoring/artifacts/manifests/aihub263-gold.jsonl
+  folds: ../multilabel-speech-emotion-scoring/artifacts/manifests/aihub263-folds.json
+  out: artifacts/manifests/audit-1k.jsonl
+  size: 1000
+  min_positive_per_label: 20
+
+audio_root: ../../../../datasets/raw/aihub_263_conversation_emotion
+
+labels:
+  - anger
+  - disgust
+  - fear
+  - happiness
+  - neutral
+  - sadness
+  - surprise
+
+evaluation:
+  # 제로샷 감사이므로 임계값 탐색(fitting)을 하지 않는다. 고정값을 쓴다.
+  f2_threshold: 0.5
+  positive_vote_threshold: 2
+
+gemini_track:
+  # 2026-08-07 `models.list` 로 실측 확인한 id 만 기재한다.
+  # `gemini-2.5-pro` 는 이 API 키에서 404("no longer available to new users")라
+  # 2.5 세대 대조군을 `gemini-2.5-flash` 로 대체했다.
+  models:
+    - gemini-3.6-flash
+    - gemini-3.5-flash
+    - gemini-3.5-flash-lite
+    - gemini-3.1-pro-preview
+    - gemini-2.5-flash
+  temperature: 0.0
+  timeout_sec: 180
+  max_retries: 3
+  raw_dir: artifacts/results/raw
+
+openmodel_track:
+  # T3 후보 조사 완료 후 채운다. `protocol/candidate-survey.md` 참조.
+  models: []
+  device: auto  # mps > cpu
+  target_sample_rate: 16000

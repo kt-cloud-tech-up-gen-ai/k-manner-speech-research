@@ -28,3 +28,24 @@ studies:
     documented_at: "2026-07-27"
     path: pragmatic-appropriateness/studies/expression-feedback-model-benchmark
     primary_output: pragmatic-appropriateness/studies/expression-feedback-model-benchmark/full_evaluation_report.md
+  - id: contextual-delivery-script-corpus
+    topic: pragmatic-appropriateness
+    title: 한국어 맥락·감정 전달 대본 코퍼스
+    status: active
+    documented_at: "2026-08-03"
+    path: pragmatic-appropriateness/studies/contextual-delivery-script-corpus
+    primary_output: pragmatic-appropriateness/studies/contextual-delivery-script-corpus/README.md
+  - id: multilabel-speech-emotion-scoring
+    topic: emotion-recognition
+    title: 한국어 음성 7감정 멀티라벨 점수화 AI
+    status: active
+    documented_at: "2026-08-04"
+    path: emotion-recognition/studies/multilabel-speech-emotion-scoring
+    primary_output: emotion-recognition/studies/multilabel-speech-emotion-scoring/reports/final-report.md
+  - id: aihub263-ser-model-audit
+    topic: emotion-recognition
+    title: AI-Hub 263 음원+정답지 기반 감정분류 AI 성능평가
+    status: active
+    documented_at: "2026-08-07"
+    path: emotion-recognition/studies/aihub263-ser-model-audit
+    primary_output: emotion-recognition/studies/aihub263-ser-model-audit/reports/final-report.md
