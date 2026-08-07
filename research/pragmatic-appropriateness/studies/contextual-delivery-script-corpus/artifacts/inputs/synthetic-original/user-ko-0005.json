@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "script_id": "user-ko-0005",
+  "track": "synthetic_original",
+  "rights": {
+    "author_id": "TODO-author-id",
+    "original_work_attestation": true,
+    "external_text_copied": false,
+    "intended_project_license": null,
+    "rights_status": "author_confirmation_pending"
+  },
+  "context": {
+    "setting": "TODO: 대화가 이루어지는 장소",
+    "situation": "TODO: 두 사람이 대화하게 된 상황과 해결할 일",
+    "relationship": "TODO: 두 사람의 관계",
+    "power": "TODO: equal 또는 관계에 맞는 권력 차이",
+    "closeness": "TODO: 친밀도",
+    "formality": "TODO: haeyoche, hapsyoche 등 주된 말높임",
+    "channel": "in_person",
+    "noise_expected": "low",
+    "communication_distance": "near",
+    "publicness": "private",
+    "urgency": "normal",
+    "speech_acts": ["TODO: request, explanation, apology 등"],
+    "expected_delivery": {
+      "required_stances": ["TODO: 반드시 드러나야 할 태도"],
+      "allowed_stances": ["TODO: 허용되는 태도"],
+      "discouraged_stances": ["TODO: 피해야 할 태도"]
+    }
+  },
+  "speakers": [
+    {"speaker_id": "A", "role": "TODO: 화자 A의 역할"},
+    {"speaker_id": "B", "role": "TODO: 화자 B의 역할"}
+  ],
+  "turns": [
+    {
+      "turn_index": 0,
+      "speaker_id": "A",
+      "text": "TODO: 화자 A의 첫 번째 발화",
+      "intended_emotion": "neutral",
+      "emotion_intensity_1to5": 1,
+      "delivery_style": "TODO: 말하는 태도와 방식"
+    },
+    {
+      "turn_index": 1,
+      "speaker_id": "B",
+      "text": "TODO: 화자 B의 첫 번째 발화",
+      "intended_emotion": "neutral",
+      "emotion_intensity_1to5": 1,
+      "delivery_style": "TODO: 말하는 태도와 방식"
+    },
+    {
+      "turn_index": 2,
+      "speaker_id": "A",
+      "text": "TODO: 화자 A의 두 번째 발화",
+      "intended_emotion": "neutral",
+      "emotion_intensity_1to5": 1,
+      "delivery_style": "TODO: 말하는 태도와 방식"
+    },
+    {
+      "turn_index": 3,
+      "speaker_id": "B",
+      "text": "TODO: 화자 B의 두 번째 발화",
+      "intended_emotion": "neutral",
+      "emotion_intensity_1to5": 1,
+      "delivery_style": "TODO: 말하는 태도와 방식"
+    }
+  ],
+  "review_status": "draft"
+}
+

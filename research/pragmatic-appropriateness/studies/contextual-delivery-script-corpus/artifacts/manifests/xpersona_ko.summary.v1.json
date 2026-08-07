@@ -1,0 +1,58 @@
+{
+  "built_at": "2026-08-03",
+  "candidate_by_split": {
+    "test": 150,
+    "validation": 150
+  },
+  "candidate_count": 300,
+  "candidate_diversity": {
+    "korean_token_count": 18497,
+    "korean_token_type_ratio": 0.2723,
+    "script_character_count": {
+      "max": 345,
+      "mean": 231.02,
+      "min": 122
+    },
+    "unique_exact_turns": 2300,
+    "unique_korean_tokens": 5036,
+    "unique_turn_ratio": 0.9583
+  },
+  "candidate_qc_flags": {
+    "abnormal_spacing": 5,
+    "demographic_detail": 20,
+    "latin_token": 20,
+    "persona_demographic_detail": 33,
+    "translation_naturalness_unreviewed": 300
+  },
+  "candidate_qc_status": {
+    "review": 300
+  },
+  "candidate_utterance_count": 2400,
+  "files": {
+    "inputs/xpersona_ko.source.v1.jsonl": "0bd0c7aff3a9711b62f04bdb56d18536be5af1388cdce76eee7a51b47eaf622e",
+    "inputs/xpersona_ko.tts_candidates.v1.jsonl": "5e93f0f4aff75ff93e73ed6ddec9d7d5bc1fab2355aaefe63dc80860a372065a",
+    "manifests/xpersona_ko.license-ledger.v1.tsv": "f386483e1e54a1435d24b76925ca795782850c409465f0dda5a221cdbd8fae59"
+  },
+  "schema_version": "1.0.0",
+  "selection": {
+    "per_split": 150,
+    "text_modified": false,
+    "window_pairs": 4,
+    "window_turns": 8
+  },
+  "source_by_split": {
+    "test": 300,
+    "validation": 299
+  },
+  "source_dialogue_count": 599,
+  "source_files": {
+    "test": "f7ac6bd2aec7014a28d34bb34dceed653b389ce25d21ca770e77142578dc70a6",
+    "validation": "188470f863f639946bc8248a9f6aa1e589b41ec61792b88b81e7a95c72deeae0"
+  },
+  "source_revision": {
+    "personachat_license_commit": "a29567f7ce76992fd1f03c51ba9e3b155a37ea51",
+    "xpersona_commit": "1da049a1bbf3b01548f98cc23ba75ef871416e50"
+  },
+  "source_utterance_count": 9362,
+  "track": "collected_translated_open_license"
+}

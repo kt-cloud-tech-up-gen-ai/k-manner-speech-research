@@ -1,0 +1,370 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://k-manner.example/schema/contextual-delivery-script-corpus/dialogue.v1.json",
+  "title": "Contextual delivery TTS candidate",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "script_id",
+    "track",
+    "source",
+    "license",
+    "personas",
+    "speakers",
+    "turns",
+    "annotations",
+    "tts_plan",
+    "qc",
+    "candidate_sha256"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "script_id": {"type": "string", "pattern": "^xpersona-ko-(test|validation)-[0-9]{4}-w[0-9]{2}$"},
+    "track": {"const": "collected_translated_open_license"},
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "dataset",
+        "language",
+        "split",
+        "record_index",
+        "source_url",
+        "repository_url",
+        "paper_url",
+        "retrieved_at",
+        "source_file_sha256",
+        "source_record_sha256",
+        "source_dialogue_id",
+        "segment_start_turn",
+        "segment_end_turn_exclusive",
+        "transformation",
+        "selection_rank_within_split"
+      ],
+      "properties": {
+        "dataset": {"const": "XPersona"},
+        "language": {"const": "ko"},
+        "split": {"enum": ["test", "validation"]},
+        "record_index": {"type": "integer", "minimum": 0},
+        "source_url": {
+          "type": "string",
+          "pattern": "^https://raw\\.githubusercontent\\.com/HLTCHKUST/Xpersona/1da049a1bbf3b01548f98cc23ba75ef871416e50/dataset/Ko_persona_split_(test|valid)_human_annotated\\.json$"
+        },
+        "repository_url": {
+          "const": "https://github.com/HLTCHKUST/Xpersona/tree/1da049a1bbf3b01548f98cc23ba75ef871416e50"
+        },
+        "paper_url": {"const": "https://aclanthology.org/2021.nlp4convai-1.10/"},
+        "retrieved_at": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+        "source_file_sha256": {"$ref": "#/$defs/sha256"},
+        "source_record_sha256": {"$ref": "#/$defs/sha256"},
+        "source_dialogue_id": {"type": "string", "pattern": "^xpersona-ko-(test|validation)-[0-9]{4}$"},
+        "segment_start_turn": {"type": "integer", "minimum": 0},
+        "segment_end_turn_exclusive": {"type": "integer", "minimum": 8},
+        "transformation": {"const": "segment_extraction_only"},
+        "selection_rank_within_split": {"type": "integer", "minimum": 1}
+      }
+    },
+    "license": {"$ref": "#/$defs/license"},
+    "personas": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "speakers": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [
+        {"$ref": "#/$defs/speakerA"},
+        {"$ref": "#/$defs/speakerB"}
+      ],
+      "items": false
+    },
+    "turns": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 8,
+      "prefixItems": [
+        {"$ref": "#/$defs/turnA"},
+        {"$ref": "#/$defs/turnB"},
+        {"$ref": "#/$defs/turnA"},
+        {"$ref": "#/$defs/turnB"},
+        {"$ref": "#/$defs/turnA"},
+        {"$ref": "#/$defs/turnB"},
+        {"$ref": "#/$defs/turnA"},
+        {"$ref": "#/$defs/turnB"}
+      ],
+      "items": false
+    },
+    "annotations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["context", "turns", "review_status"],
+      "properties": {
+        "context": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "setting",
+            "situation",
+            "relationship",
+            "power",
+            "closeness",
+            "formality",
+            "channel",
+            "noise_expected",
+            "communication_distance",
+            "publicness",
+            "urgency",
+            "speech_acts",
+            "expected_delivery"
+          ],
+          "properties": {
+            "setting": {"type": ["string", "null"]},
+            "situation": {"type": ["string", "null"]},
+            "relationship": {"type": "string", "minLength": 1},
+            "power": {"type": "string", "minLength": 1},
+            "closeness": {"type": "string", "minLength": 1},
+            "formality": {"type": "string", "minLength": 1},
+            "channel": {"enum": ["unreviewed", "in_person", "phone", "video_call", "voice_message", "other"]},
+            "noise_expected": {"enum": ["unreviewed", "low", "medium", "high", "unknown"]},
+            "communication_distance": {"enum": ["unreviewed", "near", "medium", "far", "remote"]},
+            "publicness": {"enum": ["unreviewed", "private", "semi_public", "public"]},
+            "urgency": {"enum": ["unreviewed", "low", "normal", "high", "immediate"]},
+            "speech_acts": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+            "expected_delivery": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["required_stances", "allowed_stances", "discouraged_stances"],
+              "properties": {
+                "required_stances": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+                "allowed_stances": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+                "discouraged_stances": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true}
+              }
+            }
+          }
+        },
+        "turns": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {"$ref": "#/$defs/turnAnnotation"}
+        },
+        "review_status": {"enum": ["unreviewed", "in_review", "approved", "excluded"]}
+      }
+    },
+    "tts_plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "language_code",
+        "speaker_count",
+        "model",
+        "voice_map",
+        "style_prompt",
+        "prompt_version",
+        "audio_format"
+      ],
+      "properties": {
+        "language_code": {"const": "ko-KR"},
+        "speaker_count": {"const": 2},
+        "model": {"type": "string", "minLength": 1},
+        "voice_map": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["A", "B"],
+          "properties": {
+            "A": {"type": ["string", "null"]},
+            "B": {"type": ["string", "null"]}
+          }
+        },
+        "style_prompt": {"type": ["string", "null"]},
+        "prompt_version": {"type": ["string", "null"]},
+        "audio_format": {"const": "LINEAR16_WAV_24000HZ_MONO"}
+      }
+    },
+    "qc": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "score", "flags", "metrics", "human_approval_required"],
+      "properties": {
+        "status": {"enum": ["pass", "review", "quarantine"]},
+        "score": {"type": "integer", "minimum": 0, "maximum": 100},
+        "flags": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "metrics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["turn_count", "character_count", "mean_hangul_ratio"],
+          "properties": {
+            "turn_count": {"const": 8},
+            "character_count": {"type": "integer", "minimum": 1},
+            "mean_hangul_ratio": {"type": "number", "minimum": 0, "maximum": 1}
+          }
+        },
+        "human_approval_required": {"type": "boolean"}
+      }
+    },
+    "candidate_sha256": {"$ref": "#/$defs/sha256"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "emotion": {
+      "enum": [
+        "neutral",
+        "joy",
+        "sadness",
+        "anger_frustration",
+        "anxiety_fear",
+        "surprise",
+        "warmth_playfulness",
+        "mixed"
+      ]
+    },
+    "emotionOrNull": {
+      "enum": [
+        null,
+        "neutral",
+        "joy",
+        "sadness",
+        "anger_frustration",
+        "anxiety_fear",
+        "surprise",
+        "warmth_playfulness",
+        "mixed"
+      ]
+    },
+    "turnAnnotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "turn_index",
+        "intended_emotion",
+        "emotion_intensity_1to5",
+        "expected_valence",
+        "expected_arousal",
+        "expected_dominance",
+        "delivery_style",
+        "review_status"
+      ],
+      "properties": {
+        "turn_index": {"type": "integer", "minimum": 0, "maximum": 7},
+        "intended_emotion": {"$ref": "#/$defs/emotionOrNull"},
+        "emotion_intensity_1to5": {"type": ["integer", "null"], "minimum": 1, "maximum": 5},
+        "expected_valence": {"type": ["number", "null"], "minimum": -1, "maximum": 1},
+        "expected_arousal": {"type": ["number", "null"], "minimum": -1, "maximum": 1},
+        "expected_dominance": {"type": ["number", "null"], "minimum": -1, "maximum": 1},
+        "delivery_style": {"type": ["string", "null"]},
+        "review_status": {"enum": ["unreviewed", "in_review", "approved", "excluded"]}
+      }
+    },
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "review_basis",
+        "chain",
+        "attribution_text",
+        "modification_notice",
+        "commercial_use_allowed",
+        "derivative_use_allowed",
+        "share_alike_required",
+        "legal_review_status"
+      ],
+      "properties": {
+        "review_basis": {"const": "conservative_combined_notice"},
+        "chain": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "prefixItems": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["component", "license_spdx", "license_url"],
+              "properties": {
+                "component": {"const": "XPersona repository and included toolkit/data"},
+                "license_spdx": {"const": "MIT"},
+                "license_url": {"const": "https://github.com/HLTCHKUST/Xpersona/blob/1da049a1bbf3b01548f98cc23ba75ef871416e50/LICENSE"}
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["component", "license_spdx", "license_url", "paper_url"],
+              "properties": {
+                "component": {"const": "upstream PersonaChat/ConvAI2 material"},
+                "license_spdx": {"const": "CC-BY-4.0"},
+                "license_url": {"const": "https://raw.githubusercontent.com/facebookresearch/ParlAI/a29567f7ce76992fd1f03c51ba9e3b155a37ea51/parlai/tasks/personachat/LICENSE_DOCUMENTATION"},
+                "paper_url": {"const": "https://arxiv.org/abs/1801.07243"}
+              }
+            }
+          ],
+          "items": false
+        },
+        "attribution_text": {
+          "const": "XPersona (Lin et al., 2021), an extension of PersonaChat/ConvAI2; PersonaChat: Zhang, Dinan, Urbanek, Szlam, Kiela, and Weston (2018), Personalizing Dialogue Agents: I have a dog, do you have pets too?; XPersona repository MIT notice and upstream PersonaChat CC BY 4.0 notice retained."
+        },
+        "modification_notice": {"const": "Contiguous eight-turn segment extracted; dialogue text unchanged."},
+        "commercial_use_allowed": {"const": true},
+        "derivative_use_allowed": {"const": true},
+        "share_alike_required": {"const": false},
+        "legal_review_status": {"const": "documented_not_legal_advice"}
+      }
+    },
+    "speakerA": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["speaker_id", "role"],
+      "properties": {
+        "speaker_id": {"const": "A"},
+        "role": {"const": "participant"}
+      }
+    },
+    "speakerB": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["speaker_id", "role"],
+      "properties": {
+        "speaker_id": {"const": "B"},
+        "role": {"const": "participant"}
+      }
+    },
+    "textLayer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "sha256"],
+      "properties": {
+        "text": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "operations": {"type": "array", "items": {"type": "object"}}
+      }
+    },
+    "turnA": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["turn_index", "source_turn_index", "speaker_id", "raw", "norm", "tts_input"],
+      "properties": {
+        "turn_index": {"type": "integer", "minimum": 0, "maximum": 7},
+        "source_turn_index": {"type": "integer", "minimum": 0},
+        "speaker_id": {"const": "A"},
+        "raw": {"$ref": "#/$defs/textLayer"},
+        "norm": {"$ref": "#/$defs/textLayer"},
+        "tts_input": {"$ref": "#/$defs/textLayer"}
+      }
+    },
+    "turnB": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["turn_index", "source_turn_index", "speaker_id", "raw", "norm", "tts_input"],
+      "properties": {
+        "turn_index": {"type": "integer", "minimum": 0, "maximum": 7},
+        "source_turn_index": {"type": "integer", "minimum": 0},
+        "speaker_id": {"const": "B"},
+        "raw": {"$ref": "#/$defs/textLayer"},
+        "norm": {"$ref": "#/$defs/textLayer"},
+        "tts_input": {"$ref": "#/$defs/textLayer"}
+      }
+    }
+  }
+}

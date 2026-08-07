@@ -1,0 +1,30 @@
+id: contextual-delivery-script-corpus
+title: 한국어 맥락·감정 전달 대본 코퍼스
+topic: pragmatic-appropriateness
+status: active
+documented_at: "2026-08-03"
+questions:
+  - 라이선스 근거가 남는 한국어 멀티턴 대본을 300개 이상 확보할 수 있는가?
+  - 의도한 감정과 청자가 지각한 감정을 분리해 Gemini TTS 음성을 평가할 수 있는가?
+datasets:
+  - XPersona_Korean_Human_Annotated
+outputs:
+  - README.md
+  - NOTICE.md
+  - licenses/XPERSONA-MIT.txt
+  - schema/dialogue.schema.json
+  - schema/synthetic-original.schema.json
+  - templates/synthetic_original.example.json
+  - artifacts/inputs/xpersona_ko.source.v1.jsonl
+  - artifacts/inputs/xpersona_ko.tts_candidates.v1.jsonl
+  - artifacts/inputs/synthetic-original/README.md
+  - artifacts/inputs/synthetic-original/user-ko-0001.json
+  - artifacts/inputs/synthetic-original/user-ko-0002.json
+  - artifacts/inputs/synthetic-original/user-ko-0003.json
+  - artifacts/inputs/synthetic-original/user-ko-0004.json
+  - artifacts/inputs/synthetic-original/user-ko-0005.json
+  - artifacts/manifests/xpersona_ko.license-ledger.v1.tsv
+  - artifacts/manifests/xpersona_ko.summary.v1.json
+  - protocol/collection-and-tts-plan.md
+  - protocol/emotion-rubric-v1.md
+  - reports/claude-opus-sample-audit.md
